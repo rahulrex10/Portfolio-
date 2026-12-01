@@ -1,0 +1,5208 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rahul Kumar — Software Engineer | Systems Design, Algorithms &amp; Full-Stack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #0E0E12;
+      --card: #121217;
+      --card-elevated: #17171D;
+      --acc: #FF5C00;
+      --acc-soft: rgba(255, 92, 0, 0.12);
+      --acc-border: rgba(255, 92, 0, 0.42);
+      --tx: #F4F4F6;
+      --mu: #9E9EA9;
+      --dim: #6B6B78;
+      --bd: rgba(255, 255, 255, 0.08);
+      --bd-strong: rgba(255, 255, 255, 0.16);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 74px;
+      background: var(--bg);
+      color-scheme: dark;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--tx);
+      font-family: var(--sans);
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #070709; }
+    ::-webkit-scrollbar-thumb { background: #26262C; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--acc); }
+    /* Subtle Architectural Dot-Matrix & Grid Overlay (CMF / Nothing OS Inspired) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 24px 24px, 72px 72px, 72px 72px;
+      mask-image: radial-gradient(ellipse 86% 76% at 50% 24%, #000 32%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 86% 76% at 50% 24%, #000 32%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Global 3D Particle Canvas & Live HUD Telemetry Pill */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #hud-tag {
+      position: fixed;
+      left: 16px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: rgba(12, 12, 15, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--bd-strong);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mu);
+      pointer-events: none;
+      transition: border-color 0.4s var(--ease);
+    }
+
+    #hud-tag .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--acc);
+      box-shadow: 0 0 8px var(--acc);
+      transition: background 0.45s var(--ease), box-shadow 0.45s var(--ease);
+    }
+
+    #hud-tag.settled .pulse-dot {
+      background: #A1A1AA;
+      box-shadow: none;
+    }
+
+    /* Opening Preloader Curtain */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: #050507;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      transition: transform 0.85s var(--ease);
+    }
+
+    #preloader.done {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    .pre-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--mu);
+    }
+
+    .pre-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .pre-bar-wrap {
+      flex: 1;
+      max-width: 320px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    #pre-bar {
+      height: 100%;
+      width: 8%;
+      background: var(--acc);
+      transition: width 0.12s ease-out;
+    }
+
+    #pre-count {
+      font-size: clamp(64px, 14vw, 124px);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+    }
+
+    /* Sticky Glassmorphic Header & Mobile Navigation */
+    header {
+      position: fixed;
+      top: env(safe-area-inset-top, 0px);
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: rgba(7, 7, 9, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--bd);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+    }
+
+    .brand i {
+      color: var(--acc);
+      font-style: normal;
+      margin-left: 1px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--mu);
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .brand-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    header nav {
+      display: flex;
+      gap: 22px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--mu);
+    }
+
+    header nav a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.25s var(--ease);
+    }
+
+    header nav a:hover,
+    header nav a.active {
+      color: #FFFFFF;
+    }
+
+    header nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--acc);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease);
+    }
+
+    header nav a:hover::after,
+    header nav a.active::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mob-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--bd-strong);
+      color: var(--tx);
+    }
+
+    #mobile-nav-drawer {
+      position: fixed;
+      top: calc(62px + env(safe-area-inset-top, 0px));
+      left: 12px;
+      right: 12px;
+      z-index: 58;
+      background: rgba(14, 14, 18, 0.96);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--bd-strong);
+      border-radius: 16px;
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75);
+    }
+
+    #mobile-nav-drawer.open {
+      display: flex;
+    }
+
+    #mobile-nav-drawer a {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #E4E4E7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #mobile-nav-drawer a span {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--acc);
+    }
+
+    #mobile-nav-drawer a:active,
+    #mobile-nav-drawer a:hover {
+      background: rgba(255, 92, 0, 0.14);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      background: var(--acc);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 24px;
+      border-radius: 99px;
+      box-shadow: 0 8px 24px rgba(255, 92, 0, 0.28);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background 0.25s;
+      will-change: transform;
+      min-height: 44px;
+    }
+
+    .btn:hover {
+      background: #ff6a14;
+      box-shadow: 0 10px 30px rgba(255, 92, 0, 0.42);
+    }
+
+    .btn:active { transform: scale(0.97) !important; }
+
+    .btn.sm {
+      padding: 8px 15px;
+      font-size: 13px;
+      min-height: 38px;
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 45%;
+      left: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      animation: shineSweep 3.8s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shineSweep {
+      0% { left: -60%; }
+      30%, 100% { left: 145%; }
+    }
+
+    .btn.ghost {
+      background: var(--surface);
+      border: 1px solid var(--bd-strong);
+      box-shadow: var(--specular);
+    }
+
+    .btn.ghost:hover {
+      border-color: var(--acc-border);
+      background: var(--card-elevated);
+      box-shadow: var(--specular);
+    }
+
+    .btn.ghost::after { display: none; }
+
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Editorial Section Architecture */
+    section {
+      padding: 92px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sec-header {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--bd);
+      padding-bottom: 22px;
+    }
+
+    .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--acc);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4.8vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.14;
+      margin-bottom: 10px;
+    }
+
+    .w-mask {
+      display: inline-block;
+      overflow: hidden;
+      padding-bottom: 0.14em;
+      margin-bottom: -0.14em;
+      vertical-align: top;
+    }
+
+    .w-mask span {
+      display: inline-block;
+      transform: translateY(112%);
+      transition: transform 0.85s var(--ease);
+    }
+
+    h2.in .w-mask span { transform: translateY(0%); }
+
+    .sub {
+      color: var(--mu);
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 740px;
+    }
+
+    .rv {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+
+    .rv.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .rv.from-left:not(.in) { transform: translateX(-32px); }
+    .rv.from-right:not(.in) { transform: translateX(32px); }
+
+    /* 01. HERO SECTION — SINGLE-SHELL FIBONACCI SPHERE & MOBILE-FIRST SPACING */
+    #hero {
+      max-width: none;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 96px 20px 64px;
+      background: radial-gradient(circle at 50% 34%, rgba(255, 92, 0, 0.13), transparent 52%);
+    }
+
+    #hero-stage {
+      width: min(330px, 72vw);
+      height: min(310px, 68vw);
+      margin: 6px auto 14px;
+      position: relative;
+      pointer-events: none;
+    }
+
+    .shape-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+      margin-top: 2px;
+      position: relative;
+      z-index: 3;
+      padding: 5px;
+      background: rgba(12, 12, 16, 0.94);
+      border: 1px solid var(--bd-strong);
+      border-radius: 14px;
+      backdrop-filter: blur(14px);
+      max-width: 100%;
+      box-shadow: var(--specular);
+    }
+
+    #hero-stage {
+      width: min(350px, 76vw);
+      height: min(330px, 72vw);
+      margin: 4px auto 12px;
+      position: relative;
+      pointer-events: none;
+    }
+
+    .shape-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 2px;
+      position: relative;
+      z-index: 3;
+      padding: 5px;
+      background: rgba(14, 14, 18, 0.90);
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      max-width: 100%;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--mu);
+      transition: all 0.3s var(--ease);
+      min-height: 34px;
+    }
+
+    .pill svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .pill.on, .pill:hover {
+      background: var(--acc);
+      color: #FFFFFF;
+    }
+
+    .role-strip {
+      margin-top: 20px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--mu);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.7s var(--ease) 0.15s, transform 0.7s var(--ease) 0.15s;
+    }
+
+    body.go .role-strip {
+      opacity: 1;
+      transform: none;
+    }
+
+    h1 {
+      font-size: clamp(36px, 7.6vw, 80px);
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      margin-top: 10px;
+      max-width: 960px;
+    }
+
+    h1 .w {
+      display: inline-block;
+      overflow: hidden;
+      padding-bottom: 0.12em;
+      vertical-align: top;
+    }
+
+    h1 .w span {
+      display: inline-block;
+      transform: translateY(112%);
+      transition: transform 0.9s var(--ease);
+    }
+
+    body.go h1 .w span { transform: translateY(0%); }
+
+    h1 .accent-word {
+      color: var(--acc);
+      position: relative;
+    }
+
+    h1 .accent-word::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--acc);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.6s var(--ease) 0.95s;
+    }
+
+    body.go h1 .accent-word::after { transform: scaleX(1); }
+
+    .hero-sub {
+      color: var(--mu);
+      font-size: clamp(14.5px, 1.8vw, 17px);
+      max-width: 690px;
+      margin: 18px auto 28px;
+      line-height: 1.65;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s var(--ease) 0.75s, transform 0.8s var(--ease) 0.75s;
+    }
+
+    body.go .hero-sub {
+      opacity: 1;
+      transform: none;
+    }
+
+    .hero-sub b {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Unified Architectural Spec Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 46px;
+      width: min(1040px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      box-shadow: var(--specular);
+      overflow: hidden;
+    }
+
+    .metric-card {
+      padding: 20px 18px;
+      text-align: left;
+      border-right: 1px solid var(--bd);
+      transition: background 0.3s var(--ease);
+    }
+
+    .metric-card:last-child { border-right: 0; }
+    .metric-card:hover { background: var(--card); }
+
+    .metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .metric-card b {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--tx);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-card:first-child b { color: var(--acc); }
+
+    .metric-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--bd);
+      color: var(--mu);
+      display: grid;
+      place-items: center;
+    }
+
+    .metric-card span {
+      display: block;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--mu);
+    }
+
+    /* Infinite Outline Marquee */
+    .marquee {
+      overflow: hidden;
+      border-block: 1px solid var(--bd);
+      padding: 16px 0;
+      white-space: nowrap;
+      background: var(--surface);
+      position: relative;
+      z-index: 2;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: marqueeScroll 28s linear infinite;
+      font-size: clamp(20px, 4.2vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.30);
+      color: transparent;
+      transition: color 0.35s, -webkit-text-stroke-color 0.35s;
+    }
+
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+      color: var(--acc);
+      -webkit-text-stroke-color: var(--acc);
+    }
+
+    @keyframes marqueeScroll {
+      to { transform: translateX(-50%); }
+    }
+
+    /* 02. INTERACTIVE ENGINEERING PLAYGROUND (ORBITAL TRAJECTORY + COMMAND CONSOLE) */
+    .playground-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .sim-card {
+      background: var(--card);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid var(--bd-strong);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--specular);
+      min-width: 0;
+    }
+
+    .sim-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--bd);
+    }
+
+    .sim-title-group h3 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .sim-title-group p {
+      font-size: 13.5px;
+      color: var(--mu);
+      line-height: 1.55;
+      max-width: 680px;
+    }
+
+    .sim-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .live-pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--acc-soft);
+      color: var(--acc);
+      border: 1px solid var(--acc-border);
+      white-space: nowrap;
+    }
+
+    .slingshot-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .orbit-viewport {
+      position: relative;
+      background: #060609;
+      border: 1px solid var(--bd-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 360px;
+      touch-action: none;
+    }
+
+    #slingshot-canvas {
+      display: block;
+      width: 100%;
+      height: 380px;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #slingshot-canvas:active { cursor: grabbing; }
+
+    .orbit-overlay-hint {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--mu);
+    }
+
+    .orbit-overlay-hint span {
+      background: rgba(10, 10, 14, 0.84);
+      border: 1px solid var(--bd);
+      padding: 4px 9px;
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+    }
+
+    .orbit-controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .ctl-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .ctl {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--bd-strong);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #D4D4D8;
+      transition: all 0.25s var(--ease);
+      min-height: 38px;
+    }
+
+    .ctl:hover, .ctl.on {
+      border-color: var(--acc);
+      color: #FFFFFF;
+      background: rgba(255, 92, 0, 0.15);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .slider-tile {
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--mu);
+      margin-bottom: 6px;
+    }
+
+    .slider-head b {
+      color: #FFFFFF;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: #24242C;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--acc);
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+    }
+
+    .telemetry-quad {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .stat-tile {
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      border-radius: 11px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .stat-tile b {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+    }
+
+    .stat-tile span {
+      font-size: 11px;
+      color: var(--mu);
+    }
+
+    .energy-bar-wrap {
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .energy-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--mu);
+      margin-bottom: 6px;
+    }
+
+    .energy-track {
+      height: 8px;
+      border-radius: 99px;
+      background: #1E1E26;
+      overflow: hidden;
+      display: flex;
+    }
+
+    #ke-fill {
+      height: 100%;
+      width: 50%;
+      background: var(--acc);
+      transition: width 0.12s linear;
+    }
+
+    #pe-fill {
+      height: 100%;
+      width: 50%;
+      background: #38BDF8;
+      transition: width 0.12s linear;
+    }
+
+    .physics-notes {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--bd);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .note-box {
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+
+    .note-box h4 {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acc);
+      margin-bottom: 5px;
+    }
+
+    .note-box p {
+      font-size: 12.5px;
+      color: var(--mu);
+      line-height: 1.55;
+    }
+
+    /* Interactive Text-Based Command & State Machine Console */
+    .cli-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .terminal-shell {
+      background: #060608;
+      border: 1px solid var(--bd-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      font-family: var(--mono);
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background: #101015;
+      border-bottom: 1px solid var(--bd);
+      font-size: 11px;
+      color: var(--mu);
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .term-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: block;
+      background: #2E2E38;
+    }
+
+    .term-dots i:first-child { background: var(--acc); }
+
+    #cli-output {
+      height: 210px;
+      overflow-y: auto;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #D4D4D8;
+    }
+
+    .cli-line-cmd { color: var(--acc); font-weight: 600; }
+    .cli-line-ok { color: #4ADE80; }
+    .cli-line-muted { color: #8E8E9A; }
+
+    .cli-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #0B0B0F;
+      border-top: 1px solid var(--bd);
+    }
+
+    .cli-input-row span {
+      color: var(--acc);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    #cli-input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .fsm-panel {
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .fsm-panel h4 {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--acc);
+      margin-bottom: 10px;
+    }
+
+    .fsm-states {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .fsm-node {
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--mu);
+      transition: 0.25s var(--ease);
+    }
+
+    .fsm-node.active {
+      border-color: var(--acc);
+      color: #FFFFFF;
+      background: rgba(255, 92, 0, 0.14);
+    }
+
+    /* 03. SYSTEMS & ARCHITECTURE CASE STUDIES + LIVE ALGO SANDBOXES */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .case-card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--specular);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+    }
+
+    .case-card:hover {
+      background: var(--card-elevated);
+      border-color: var(--bd-strong);
+    }
+
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .case-index {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--acc);
+      background: var(--acc-soft);
+      border: 1px solid var(--acc-border);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .case-domain {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--dim);
+      word-break: break-all;
+    }
+
+    .case-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .case-block {
+      margin-bottom: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--bd);
+    }
+
+    .case-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 4px;
+    }
+
+    .case-block p {
+      font-size: 13.5px;
+      color: #D4D4D8;
+      line-height: 1.55;
+    }
+
+    .case-formula {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #08080B;
+      border: 1px solid var(--bd-strong);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--acc);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--specular);
+      min-width: 0;
+    }
+
+    .box-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .box-head h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .eq-banner {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #D4D4D8;
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      padding: 8px 11px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .soc-bar {
+      height: 10px;
+      background: #1B1B20;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    #bar-fill {
+      height: 100%;
+      width: 24%;
+      background: var(--acc);
+      transition: width 0.45s var(--ease);
+    }
+
+    .stat-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .stat-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    #ws-terminal {
+      height: 110px;
+      overflow-y: auto;
+      background: #070709;
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 10px;
+      font: 11px/1.6 var(--mono);
+      color: #4ade80;
+      margin-top: 12px;
+    }
+
+    .search-box { position: relative; }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--bd-strong);
+      border-radius: 10px;
+      padding: 12px 14px 12px 38px;
+      color: #FFFFFF;
+      font: inherit;
+      font-size: 13.5px;
+      outline: 0;
+      transition: border-color 0.25s;
+    }
+
+    .search-box input:focus { border-color: var(--acc); }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      stroke: var(--mu);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .sample-queries {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .sample-q {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      color: var(--mu);
+      transition: 0.2s;
+    }
+
+    .sample-q:hover {
+      border-color: var(--acc);
+      color: #FFFFFF;
+    }
+
+    .pipeline-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 14px 0;
+    }
+
+    .pipe-node {
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 9px 5px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      color: var(--mu);
+      transition: all 0.25s var(--ease);
+    }
+
+    .pipe-node.hot {
+      border-color: var(--acc);
+      color: #FFFFFF;
+      background: rgba(255, 92, 0, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .token-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      background: #08080B;
+      border: 1px solid var(--bd);
+      padding: 8px 11px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    /* 04. PRODUCTION SYSTEMS */
+    .filters {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      position: relative;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .fp {
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--mu);
+      position: relative;
+      z-index: 1;
+      transition: color 0.3s var(--ease);
+    }
+
+    .fp.on { color: #FFFFFF; }
+
+    #filter-ind {
+      position: absolute;
+      top: 4px;
+      height: calc(100% - 8px);
+      background: var(--acc);
+      border-radius: 7px;
+      transition: left 0.4s var(--ease), width 0.4s var(--ease);
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      box-shadow: var(--specular);
+      transition: border-color 0.3s var(--ease), background 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .app-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+    }
+
+    .app-card:hover {
+      background: var(--card-elevated);
+      border-color: var(--bd-strong);
+      transform: translateY(-3px);
+    }
+
+    .app-card.hide { display: none; }
+
+    .app-vis {
+      min-height: 220px;
+      position: relative;
+      overflow: hidden;
+      background: #0A0A0D;
+      border-bottom: 1px solid var(--bd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-card.featured .app-vis {
+      min-height: 300px;
+      border-bottom: 0;
+      border-right: 1px solid var(--bd);
+    }
+
+    .app-vis canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.65s var(--ease);
+    }
+
+    .app-card:hover .app-vis canvas { transform: scale(1.03); }
+
+    .vis-topbar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .app-emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 9px 4px 5px;
+      border-radius: 8px;
+      background: rgba(12, 12, 15, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--bd-strong);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .app-emblem-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+    }
+
+    .store-pills { display: flex; gap: 5px; }
+
+    .store-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(12, 12, 15, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--bd);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      color: #D4D4D8;
+    }
+
+    .app-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .app-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+    }
+
+    .app-scale-tag {
+      color: var(--acc);
+      font-weight: 600;
+    }
+
+    .app-body h3 {
+      font-size: 18.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .app-card.featured .app-body h3 { font-size: 21px; }
+
+    .app-body p {
+      color: var(--mu);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .feature-bullets {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .feature-bullets li {
+      font-size: 12.5px;
+      color: #D4D4D8;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+
+    .feature-bullets li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--acc);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .tg {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--bd);
+      color: #C4C4CC;
+    }
+
+    .app-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--bd);
+    }
+
+    .inspect-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--acc);
+      font-weight: 600;
+      font-size: 13.5px;
+      transition: gap 0.25s var(--ease);
+    }
+
+    .app-card:hover .inspect-link { gap: 10px; }
+
+    .screen-count-hint {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--dim);
+    }
+
+    /* Slide-Over Architecture & Interactive Screen Inspector Drawer */
+    #drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 85;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease);
+    }
+
+    #drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(640px, 100%);
+      background: #0C0C0F;
+      border-left: 1px solid var(--bd-strong);
+      z-index: 90;
+      padding: 24px 20px;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.55s var(--ease);
+    }
+
+    #drawer.open { transform: translateX(0); }
+
+    .dr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .dr-close {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--bd-strong);
+      font-size: 13px;
+      color: var(--tx);
+      transition: 0.25s;
+    }
+
+    .dr-close:hover {
+      border-color: var(--acc);
+      color: var(--acc);
+    }
+
+    .store-links-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0 18px;
+    }
+
+    .store-ext-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      background: var(--card-elevated);
+      border: 1px solid var(--bd-strong);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .store-ext-btn:hover {
+      border-color: var(--acc);
+      background: rgba(255, 92, 0, 0.12);
+    }
+
+    .screen-inspector {
+      background: #08080A;
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 16px 0;
+    }
+
+    .screen-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .scr-tab {
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-family: var(--mono);
+      font-size: 11px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      color: var(--mu);
+      transition: 0.25s;
+    }
+
+    .scr-tab.on, .scr-tab:hover {
+      background: var(--acc);
+      border-color: var(--acc);
+      color: #FFFFFF;
+    }
+
+    .device-stage {
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .phone-mockup {
+      width: 205px;
+      height: 350px;
+      border-radius: 26px;
+      background: #0E0E12;
+      border: 2px solid #2A2A32;
+      padding: 9px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .phone-island {
+      width: 60px;
+      height: 11px;
+      border-radius: 99px;
+      background: #050507;
+      margin: 0 auto 8px;
+    }
+
+    .phone-screen-body {
+      flex: 1;
+      background: #131318;
+      border-radius: 17px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .phone-home {
+      width: 64px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.25);
+      margin: 8px auto 0;
+    }
+
+    .screen-spec-box h5 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #FFFFFF;
+    }
+
+    .screen-spec-box p {
+      font-size: 13px;
+      color: var(--mu);
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .arch-diagram {
+      background: #08080A;
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .arch-node {
+      background: var(--card);
+      border: 1px solid var(--bd-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .arch-node span {
+      color: var(--acc);
+      font-size: 10.5px;
+      flex-shrink: 0;
+    }
+
+    .arch-arrow {
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--dim);
+    }
+
+    #drawer ul {
+      list-style: none;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    #drawer li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--mu);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    #drawer li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--acc);
+      font-weight: 700;
+    }
+
+    /* 05. ENGINEERING WORKFLOW */
+    .steps-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 28px;
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 19px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #202026;
+    }
+
+    #progress-line {
+      height: 100%;
+      background: var(--acc);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    .step-card { position: relative; }
+
+    .step-node {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--acc);
+      color: var(--acc);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dim);
+    }
+
+    .step-card h3 {
+      font-size: 17.5px;
+      margin: 6px 0 8px;
+    }
+
+    .step-card p {
+      color: var(--mu);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* 06. TECH STACK MATRIX & CREDENTIALS */
+    .skill-group-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--dim);
+      margin-bottom: 10px;
+    }
+
+    .skill-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .skill-pills button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #D4D4D8;
+      transition: all 0.25s var(--ease);
+      min-height: 36px;
+    }
+
+    .skill-pills button svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--acc);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    .skill-pills button:hover,
+    .skill-pills button.hl {
+      border-color: var(--acc);
+      color: #FFFFFF;
+      background: rgba(255, 92, 0, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .skill-pills button.locked {
+      border-color: #A1A1AA;
+      background: rgba(161, 161, 170, 0.14);
+    }
+
+    .skill-pills button.dim { opacity: 0.35; }
+
+    #usage-panel {
+      margin: 22px 0 28px;
+      border-color: var(--bd-strong);
+    }
+
+    .usage-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .u-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mu);
+      opacity: 0.45;
+      transition: all 0.3s var(--ease);
+    }
+
+    .u-chip svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--acc);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .u-chip.hl {
+      opacity: 1;
+      color: #FFFFFF;
+      border-color: var(--acc);
+      background: rgba(255, 92, 0, 0.12);
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .rec-card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .rec-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--acc-soft);
+      border: 1px solid var(--acc-border);
+      color: var(--acc);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .rec-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .rec-card p {
+      font-size: 13.5px;
+      color: var(--mu);
+      line-height: 1.55;
+    }
+
+    /* 07. FINAL CTA & CONTACT DOCK */
+    #cta {
+      text-align: center;
+      max-width: none;
+      border-top: 1px solid var(--bd);
+      background: radial-gradient(circle at 50% 50%, rgba(255, 92, 0, 0.14), transparent 55%);
+      padding-block: 120px;
+    }
+
+    #cta h2 {
+      font-size: clamp(32px, 6.5vw, 68px);
+      max-width: 880px;
+      margin: 0 auto 14px;
+    }
+
+    .dock {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    #copy-btn { position: relative; }
+
+    #copy-btn em {
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      background: #FFFFFF;
+      color: #000000;
+      font-size: 12px;
+      font-weight: 700;
+      font-style: normal;
+      padding: 4px 10px;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--ease);
+    }
+
+    #copy-btn.ok em {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 24px 18px 44px;
+      border-top: 1px solid var(--bd);
+      position: relative;
+      z-index: 2;
+      background: var(--surface);
+      line-height: 1.6;
+    }
+
+    /* RESPONSIVE BREAKPOINTS (TABLET & MOBILE) */
+    @media (max-width: 960px) {
+      .slingshot-layout,
+      .cli-layout,
+      .cases-grid,
+      .lab-grid,
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .app-card.featured {
+        grid-template-columns: 1fr;
+      }
+
+      .app-card.featured .app-vis {
+        border-right: 0;
+        border-bottom: 1px solid var(--bd);
+        min-height: 230px;
+      }
+
+      .physics-notes {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .metric-card:nth-child(2) { border-right: 0; }
+      .metric-card:nth-child(1),
+      .metric-card:nth-child(2) { border-bottom: 1px solid var(--bd); }
+
+      .steps-wrap {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .progress-track { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      header { padding: 11px 16px; }
+      header nav, .brand-badge { display: none; }
+      .mob-menu-btn { display: inline-flex; }
+
+      section { padding: 72px 16px; }
+      #hero { padding: 88px 16px 56px; }
+      #hero-stage {
+        width: min(260px, 66vw);
+        height: min(260px, 66vw);
+      }
+
+      .shape-pills {
+        border-radius: 14px;
+        padding: 4px;
+        gap: 4px;
+      }
+
+      .pill {
+        padding: 6px 10px;
+        font-size: 10.5px;
+      }
+
+      .sim-card,
+      .box,
+      .case-card {
+        padding: 18px 16px;
+        border-radius: 16px;
+      }
+
+      #slingshot-canvas { height: 300px; }
+      .orbit-viewport { min-height: 300px; }
+
+      .sliders-grid { grid-template-columns: 1fr; }
+      .steps-wrap { grid-template-columns: 1fr; }
+      .pipeline-row { grid-template-columns: repeat(2, 1fr); }
+      .device-stage { grid-template-columns: 1fr; justify-items: center; }
+
+      .cta-row .btn,
+      .dock .btn {
+        width: 100%;
+        max-width: 340px;
+      }
+
+      #hud-tag { display: none; }
+    }
+
+    @media (max-width: 440px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .metric-card {
+        border-right: 0;
+        border-bottom: 1px solid var(--bd);
+      }
+      .metric-card:last-child { border-bottom: 0; }
+      .stat-grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bespoke SVG Vector Icon Sprite Library -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <defs>
+      <symbol id="i-sphere" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="10" y1="5" x2="14" y2="5"/><circle cx="12" cy="18.5" r="0.8"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+      <symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-playstore" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/><line x1="5" y1="3" x2="14" y2="15"/><line x1="5" y1="21" x2="14" y2="9"/></symbol>
+      <symbol id="i-appstore" viewBox="0 0 24 24"><path d="M12 4L4 19"/><path d="M12 4l8 15"/><line x1="5" y1="15" x2="19" y2="15"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></symbol>
+      <symbol id="i-arrow-r" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></symbol>
+      <symbol id="i-arrow-d" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+      <symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></symbol>
+      <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></symbol>
+      <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-28 12 12)"/><circle cx="19" cy="8" r="1.5"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Opening Preloader Curtain -->
+  <div id="preloader">
+    <div class="pre-top">
+      <span>RAHUL KUMAR · SYSTEMS &amp; ALGORITHMS</span>
+      <span>GURUGRAM, IN</span>
+    </div>
+    <div class="pre-bottom">
+      <div class="pre-bar-wrap"><div id="pre-bar"></div></div>
+      <b id="pre-count">08</b>
+    </div>
+  </div>
+
+  <!-- Global High-Density 3D Particle Canvas & Live HUD Tag -->
+  <canvas id="bg-canvas"></canvas>
+  <div id="hud-tag"><span class="pulse-dot"></span><span id="hud-text">01 · PROFILE — SYSTEMS CORE</span></div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header>
+    <div style="display:flex;align-items:center;gap:12px">
+      <a class="brand" href="#hero">RK<i>.</i></a>
+      <span class="brand-badge">Software Engineer · Full-Stack Mobile &amp; Systems</span>
+    </div>
+    <nav id="top-nav">
+      <a href="#playground" data-sec="playground">Simulations</a>
+      <a href="#architecture" data-sec="architecture">Architecture</a>
+      <a href="#work" data-sec="work">Production</a>
+      <a href="#flow" data-sec="flow">Workflow</a>
+      <a href="#stack" data-sec="stack">Stack</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn sm magnetic" href="#cta">Contact</a>
+      <button class="mob-menu-btn" id="mob-menu-btn" aria-label="Toggle navigation menu">
+        <svg class="ico"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div id="mobile-nav-drawer" aria-hidden="true">
+    <a href="#hero"><span>01</span> Engineering Profile</a>
+    <a href="#playground"><span>02</span> Orbital Simulation &amp; Console</a>
+    <a href="#architecture"><span>03</span> Systems &amp; Architecture</a>
+    <a href="#work"><span>04</span> Production Applications</a>
+    <a href="#flow"><span>05</span> Engineering Workflow</a>
+    <a href="#stack"><span>06</span> Stack &amp; Credentials</a>
+  </div>
+
+  <!-- 01. ENGINEERING PROFILE (HERO) -->
+  <section id="hero">
+    <div id="hero-stage"></div>
+    <div class="shape-pills" id="shape-pills"></div>
+
+    <div class="role-strip">Software Engineer · Full-Stack Mobile · Systems Design · Algorithms</div>
+
+    <h1>
+      <span class="w"><span style="transition-delay:.20s">I</span></span>
+      <span class="w"><span style="transition-delay:.28s">engineer</span></span>
+      <span class="w"><span style="transition-delay:.36s">systems</span></span>
+      <span class="w"><span style="transition-delay:.44s">that</span></span>
+      <span class="w"><span class="accent-word" style="transition-delay:.52s">scale.</span></span>
+    </h1>
+
+    <p class="hero-sub">
+      Hi, I’m <b>Rahul Kumar</b> — a software engineer focused on designing and building reliable, production-grade software systems. My work spans <b>application architecture, real-time data synchronization, algorithmic optimization, transaction-oriented workflows</b>, and interactive simulations.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn magnetic" href="#playground">
+        <span>Explore Interactive Systems</span>
+        <svg class="ico"><use href="#i-arrow-d"/></svg>
+      </a>
+      <a class="btn ghost magnetic" href="#architecture">
+        <svg class="ico"><use href="#i-layers"/></svg>
+        <span>Systems &amp; Architecture</span>
+      </a>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-top">
+          <b>15,000+</b>
+          <div class="metric-icon"><svg class="ico"><use href="#i-sphere"/></svg></div>
+        </div>
+        <span>Production Users across Cross-Platform Android &amp; iOS Releases</span>
+      </div>
+      <div class="metric-card">
+        <div class="metric-top">
+          <b>200+</b>
+          <div class="metric-icon"><svg class="ico"><use href="#i-code"/></svg></div>
+        </div>
+        <span>REST &amp; Real-Time WebSocket Endpoints Orchestrated in Production</span>
+      </div>
+      <div class="metric-card">
+        <div class="metric-top">
+          <b>100-Cap</b>
+          <div class="metric-icon"><svg class="ico"><use href="#i-cpu"/></svg></div>
+        </div>
+        <span>Bounded Dual-Search Cache · 5-Min TTL · 500ms Debounce · UUID v4</span>
+      </div>
+      <div class="metric-card">
+        <div class="metric-top">
+          <b>05 Apps</b>
+          <div class="metric-icon"><svg class="ico"><use href="#i-layers"/></svg></div>
+        </div>
+        <span>Delivered End-to-End (Including a 1-Week Partner Analytics Release)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFINITE OUTLINE MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+
+  <!-- 02. INTERACTIVE PROJECTS & COMPUTATIONAL SIMULATIONS -->
+  <section id="playground">
+    <div class="sec-header">
+      <div class="sec-kicker"><svg class="ico"><use href="#i-orbit"/></svg><span>02 · Algorithmic Simulations &amp; State-Driven Systems</span></div>
+      <h2 class="rv">Interactive Engineering Playground</h2>
+      <p class="sub rv">Translating mathematical models, numerical time-stepping, and deterministic state machines into responsive, interactive software systems you can test directly in the browser.</p>
+    </div>
+
+    <div class="playground-stack">
+      <!-- Project A: Gravitational Slingshot (Gravity Assist) Simulation -->
+      <article class="sim-card rv">
+        <div class="sim-topbar">
+          <div class="sim-title-group">
+            <h3>
+              <svg class="ico" style="color:var(--acc);width:20px;height:20px"><use href="#i-orbit"/></svg>
+              <span>Gravitational Slingshot — Orbital Trajectory Simulation</span>
+            </h3>
+            <p>Interactive orbital mechanics simulation modeling how a spacecraft exchanges momentum with a centered massive body to alter trajectory curvature and velocity without propellant expenditure.</p>
+          </div>
+          <div class="sim-badges">
+            <span class="live-pill">VELOCITY VERLET</span>
+            <span class="live-pill" id="sling-status">RUNNING</span>
+          </div>
+        </div>
+
+        <div class="slingshot-layout">
+          <!-- Interactive Simulation Canvas -->
+          <div class="orbit-viewport">
+            <div class="orbit-overlay-hint">
+              <span>Drag or tap to set spacecraft launch</span>
+              <span id="sling-frame-tag">BODY: CENTERED</span>
+            </div>
+            <canvas id="slingshot-canvas"></canvas>
+          </div>
+
+          <!-- Controls & Real-Time Orbital Telemetry -->
+          <div class="orbit-controls-col">
+            <div class="ctl-row">
+              <button class="ctl on" id="sl-play">Pause</button>
+              <button class="ctl" id="sl-step">Step +1 dt</button>
+              <button class="ctl" id="sl-reset">Reset</button>
+            </div>
+
+            <div class="ctl-row">
+              <button class="ctl on" data-preset="assist">Gravity Assist Boost</button>
+              <button class="ctl" data-preset="capture">Elliptical Capture</button>
+              <button class="ctl" data-preset="brake">Retrograde Brake</button>
+            </div>
+
+            <div class="sliders-grid">
+              <div class="slider-tile">
+                <div class="slider-head"><span>Initial Speed (v₀)</span><b id="lbl-v0">4.4 km/s</b></div>
+                <input type="range" id="rng-v0" min="2.0" max="7.5" step="0.1" value="4.4" />
+              </div>
+              <div class="slider-tile">
+                <div class="slider-head"><span>Launch Angle (θ)</span><b id="lbl-ang">-26°</b></div>
+                <input type="range" id="rng-ang" min="-75" max="75" step="1" value="-26" />
+              </div>
+              <div class="slider-tile">
+                <div class="slider-head"><span>Planet Mass (μ = GM)</span><b id="lbl-mu">2600</b></div>
+                <input type="range" id="rng-mu" min="800" max="5200" step="100" value="2600" />
+              </div>
+              <div class="slider-tile">
+                <div class="slider-head"><span>Planet Drift (v_p)</span><b id="lbl-vp">1.35 km/s</b></div>
+                <input type="range" id="rng-vp" min="0" max="2.4" step="0.05" value="1.35" />
+              </div>
+            </div>
+
+            <div class="telemetry-quad">
+              <div class="stat-tile"><b id="sl-speed">4.40 km/s</b><span>Instantaneous Speed |v|</span></div>
+              <div class="stat-tile"><b id="sl-dv" style="color:var(--acc)">+0.00 km/s</b><span>Net Delta-V Gain (Δv)</span></div>
+              <div class="stat-tile"><b id="sl-peri">—</b><span>Closest Approach (r_min)</span></div>
+              <div class="stat-tile"><b id="sl-energy">—</b><span>Specific Energy (ε)</span></div>
+            </div>
+
+            <div class="energy-bar-wrap">
+              <div class="energy-labels">
+                <span>Kinetic Energy (½v²)</span>
+                <span>Gravitational Potential (μ/r)</span>
+              </div>
+              <div class="energy-track">
+                <div id="ke-fill"></div>
+                <div id="pe-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="physics-notes">
+          <div class="note-box">
+            <h4>01. Mathematical Model</h4>
+            <p>Inverse-square central-force acceleration <b>a(r) = −μ (r − r_p) / (|r − r_p|² + ε²)^(3/2)</b> evaluated in a 2D Cartesian coordinate system with softening radius <b>ε</b> to maintain numerical stability near periapsis.</p>
+          </div>
+          <div class="note-box">
+            <h4>02. Time-Step Integration</h4>
+            <p>Implements sub-stepped <b>Velocity Verlet</b> symplectic integration over fixed <b>Δt</b> rather than naive Forward Euler, preventing orbital energy drift across steep hyperbolic turns.</p>
+          </div>
+          <div class="note-box">
+            <h4>03. Frame Momentum Transfer</h4>
+            <p>In the planet’s rest frame, approach and departure speeds remain symmetric; in the global coordinate frame, passing behind a moving body (<b>v_p &gt; 0</b>) transfers momentum for a net <b>+Δv</b> gain.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project B: Interactive Text-Based Command & State Machine Engine -->
+      <article class="sim-card rv" style="transition-delay:.08s">
+        <div class="sim-topbar">
+          <div class="sim-title-group">
+            <h3>
+              <svg class="ico" style="color:var(--acc);width:20px;height:20px"><use href="#i-terminal"/></svg>
+              <span>State-Driven Command &amp; Algorithmic Console</span>
+            </h3>
+            <p>Interactive text-based execution environment demonstrating lexical command parsing, deterministic finite-state transitions, rule validation, and algorithmic evaluation.</p>
+          </div>
+          <div class="sim-badges">
+            <span class="live-pill">LEXER · FSM · RULES</span>
+          </div>
+        </div>
+
+        <div class="cli-layout">
+          <div class="terminal-shell">
+            <div class="terminal-bar">
+              <div class="term-dots"><i></i><i></i><i></i></div>
+              <span>rahul@systems-runtime:~</span>
+              <span id="cli-state-badge" style="color:var(--acc)">STATE: IDLE</span>
+            </div>
+            <div id="cli-output">
+              <div class="cli-line-muted">Initialized deterministic command processor v1.0.</div>
+              <div class="cli-line-muted">Type a command or click a preset: <span style="color:#fff">help</span>, <span style="color:#fff">init</span>, <span style="color:#fff">route Sector 29</span>, <span style="color:#fff">eta 42 28 80 54</span>, <span style="color:#fff">verify</span>, <span style="color:#fff">reset</span></div>
+            </div>
+            <form class="cli-input-row" id="cli-form">
+              <span>$</span>
+              <input id="cli-input" placeholder="Enter command (e.g. help, eta 42 28 80 54)…" autocomplete="off" />
+              <button type="submit" class="ctl" style="padding:5px 11px;min-height:30px;font-size:11.5px">Run</button>
+            </form>
+          </div>
+
+          <div class="fsm-panel">
+            <h4>Deterministic State Machine &amp; Quick Commands</h4>
+            <div class="fsm-states">
+              <div class="fsm-node active" id="fsm-IDLE">01. IDLE</div>
+              <div class="fsm-node" id="fsm-INITIALIZED">02. INITIALIZED</div>
+              <div class="fsm-node" id="fsm-COMPUTING">03. COMPUTING</div>
+              <div class="fsm-node" id="fsm-VERIFIED">04. VERIFIED</div>
+            </div>
+            <div class="sample-queries" style="margin-bottom:12px">
+              <button class="sample-q" data-cmd="help">help</button>
+              <button class="sample-q" data-cmd="init">init</button>
+              <button class="sample-q" data-cmd="route Sector 29 Hub">route Sector 29 Hub</button>
+              <button class="sample-q" data-cmd="eta 42 28 80 54">eta 42 28 80 54</button>
+              <button class="sample-q" data-cmd="verify">verify</button>
+              <button class="sample-q" data-cmd="reset">reset</button>
+            </div>
+            <p style="font-size:12.5px;color:var(--mu);line-height:1.55">
+              Demonstrates tokenizing raw text input into structured AST arguments, guarding illegal state transitions (e.g., blocking <code>verify</code> before <code>init</code>), and executing deterministic rules.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03. SYSTEMS & ARCHITECTURE CASE STUDIES + LIVE SANDBOXES -->
+  <section id="architecture">
+    <div class="sec-header">
+      <div class="sec-kicker"><svg class="ico"><use href="#i-cpu"/></svg><span>03 · Systems Design, Algorithms &amp; Trade-Offs</span></div>
+      <h2 class="rv">Systems &amp; Architecture</h2>
+      <p class="sub rv">How architectural bottlenecks, real-time synchronization, algorithmic estimation, and transactional consistency were solved across production systems.</p>
+    </div>
+
+    <div class="cases-grid">
+      <!-- Accomplishment 1 -->
+      <article class="case-card rv">
+        <div>
+          <div class="case-header">
+            <span class="case-index">01 · LOCATION-SEARCH PERFORMANCE ENGINEERING</span>
+            <span class="case-domain">places_service.dart · optimized_dual_search_service.dart</span>
+          </div>
+          <h3>Bounded Dual-Search &amp; Intent-Routing Cache Architecture</h3>
+          <div class="case-block">
+            <span class="case-label">Architectural Problem</span>
+            <p>Unthrottled autocomplete queries during user typing generated redundant external Places API requests, high network latency, and avoidable billing overhead.</p>
+          </div>
+          <div class="case-block">
+            <span class="case-label">System Design &amp; Trade-Offs</span>
+            <p>Decoupled search into dedicated service and provider layers with a <b>500ms debounce</b>, <b>3-character minimum threshold</b>, <b>UUID v4 session tokens</b>, a <b>5-minute in-memory TTL cache</b>, and a <b>bounded 100-entry cache</b> (preventing unbounded memory growth) while routing domain-specific queries straight to the internal datastore.</p>
+          </div>
+        </div>
+        <div class="case-formula">Query → [Len≥3] → [500ms Debounce] → [100-Cap / 5m TTL] → Internal DB | Places(UUIDv4)</div>
+      </article>
+
+      <!-- Accomplishment 2 -->
+      <article class="case-card rv" style="transition-delay:.08s">
+        <div>
+          <div class="case-header">
+            <span class="case-index">02 · ALGORITHM DESIGN FOR DYNAMIC ESTIMATION</span>
+            <span class="case-domain">Telemetry Windows · Taper Compensation</span>
+          </div>
+          <h3>Dynamic Completion-Time Estimation from Live Telemetry</h3>
+          <div class="case-block">
+            <span class="case-label">Architectural Problem</span>
+            <p>Static theoretical hardware ratings fail to predict real completion times because power delivery fluctuates with grid conditions, thermal limits, and battery charging taper at high SoC.</p>
+          </div>
+          <div class="case-block">
+            <span class="case-label">Algorithmic Solution</span>
+            <p>Designed a dynamic estimation algorithm evaluating remaining energy from live <b>currentSoc</b>, <b>targetSoc</b>, and <b>energyDeliveredKwh</b> against rolling observed power windows (<b>P_eff</b> over 1–2 minutes), with defensive guards for paused, disconnected, or stale telemetry.</p>
+          </div>
+        </div>
+        <div class="case-formula">E_rem = E_cap × (SOC_target − SOC_curr) / 100  |  T_rem = E_rem / P_eff(rolling)</div>
+      </article>
+
+      <!-- Accomplishment 3 -->
+      <article class="case-card rv" style="transition-delay:.16s">
+        <div>
+          <div class="case-header">
+            <span class="case-index">03 · TRANSACTION-ORIENTED APPLICATION ARCHITECTURE</span>
+            <span class="case-domain">Async State Machines · Ledger Reconciliation</span>
+          </div>
+          <h3>Transaction-Driven Workflows &amp; Cross-Platform Consistency</h3>
+          <div class="case-block">
+            <span class="case-label">Architectural Problem</span>
+            <p>Financial workflows require strict consistency across client UI state, asynchronous SDK callbacks, backend ledger records, and platform-specific Android/iOS payment constraints.</p>
+          </div>
+          <div class="case-block">
+            <span class="case-label">System Design &amp; Trade-Offs</span>
+            <p>Engineered deterministic client state machines (<b>Initiated → Gateway SDK → Pending → Backend Verified</b>) coordinating PhonePe SDK execution, backend transaction verification, interrupted-flow recovery, and wallet ledger updates without relying solely on client callbacks.</p>
+          </div>
+        </div>
+        <div class="case-formula">Client Intent → Backend Txn Ref → Gateway SDK → Server Verification → Ledger Sync</div>
+      </article>
+
+      <!-- Accomplishment 4 -->
+      <article class="case-card rv" style="transition-delay:.24s">
+        <div>
+          <div class="case-header">
+            <span class="case-index">04 · REAL-TIME APPLICATION STATE &amp; DISTRIBUTED SYNC</span>
+            <span class="case-domain">WebSockets · OCPP State · API Migrations</span>
+          </div>
+          <h3>Backend-Authoritative State &amp; Zero-Downtime API Migrations</h3>
+          <div class="case-block">
+            <span class="case-label">Architectural Problem</span>
+            <p>Distributed hardware sessions cannot treat local mobile memory as authoritative, and backend endpoint migrations risk breaking live app versions installed across 15,000+ user devices.</p>
+          </div>
+          <div class="case-block">
+            <span class="case-label">System Design &amp; Trade-Offs</span>
+            <p>Enforced backend-as-source-of-truth state synchronization over WebSockets for live session transitions and failure recovery, and executed backward-compatible API migrations and configuration transitions across live store releases.</p>
+          </div>
+        </div>
+        <div class="case-formula">Hardware Telemetry ⇄ Backend Session State ⇄ WebSocket Stream ⇄ Mobile UI State</div>
+      </article>
+    </div>
+
+    <!-- Interactive Production Algorithm Sandboxes -->
+    <div class="lab-grid">
+      <!-- Sandbox 1: Dynamic Completion-Time Estimator -->
+      <div class="box rv from-left">
+        <div class="box-head">
+          <h3><svg class="ico" style="color:var(--acc)"><use href="#i-bolt"/></svg><span>Dynamic Completion-Time &amp; Ledger Engine</span></h3>
+          <span class="live-pill" id="ws-badge">IDLE</span>
+        </div>
+
+        <div class="eq-banner">E_rem = E_bat × (SOC_target − SOC_curr)/100 · T_rem = E_rem / P_eff(rolling)</div>
+
+        <div class="ctl-row">
+          <button class="ctl" id="btn-stream">Open WebSocket Session</button>
+          <button class="ctl" id="btn-reset">Reset</button>
+        </div>
+
+        <div class="ctl-row">
+          <button class="ctl on" data-kw="7.4">7.4 kW Nominal</button>
+          <button class="ctl" data-kw="60">60 kW High-Output (&gt;70% Taper)</button>
+        </div>
+
+        <div class="soc-bar"><div id="bar-fill"></div></div>
+
+        <div class="stat-grid-3">
+          <div class="stat-tile"><b id="val-soc">24.0%</b><span>Current SoC (Target 80%)</span></div>
+          <div class="stat-tile"><b id="val-kwh">0.00</b><span>Delivered (kWh)</span></div>
+          <div class="stat-tile"><b id="val-eta">—</b><span>Dynamic ETA (min)</span></div>
+        </div>
+
+        <div class="stat-grid-2">
+          <div class="stat-tile"><b id="val-wal">₹800</b><span>Verified Ledger Balance</span></div>
+          <div class="stat-tile"><b id="val-pw">0.0 kW</b><span>Effective Power (P_eff)</span></div>
+        </div>
+
+        <div class="ctl-row">
+          <button class="ctl" data-topup="500">+₹500</button>
+          <button class="ctl" data-topup="1000">+₹1000</button>
+          <span style="font-size:12px;color:var(--mu)">Backend-Verified Ledger Credit</span>
+        </div>
+
+        <div id="ws-terminal">state: IDLE | awaiting backend session handshake…</div>
+      </div>
+
+      <!-- Sandbox 2: Bounded Dual-Search Pipeline -->
+      <div class="box rv from-right">
+        <div class="box-head">
+          <h3><svg class="ico" style="color:var(--acc)"><use href="#i-pin"/></svg><span>Bounded Dual-Search Cache Pipeline</span></h3>
+          <span class="live-pill">500MS · 100-CAP</span>
+        </div>
+
+        <div class="search-box">
+          <svg><use href="#i-search"/></svg>
+          <input id="search-input" placeholder="Try: 'Ecoplug Hub Sector 29' (Internal) or 'Gurugram Cyber City' (Places)…" autocomplete="off" />
+        </div>
+
+        <div class="sample-queries">
+          <button class="sample-q" data-q="Ecoplug Hub Sector 29">Ecoplug Hub Sector 29 (Internal DB)</button>
+          <button class="sample-q" data-q="Gurugram Cyber City">Gurugram Cyber City (Places)</button>
+          <button class="sample-q" data-q="Delhi Airport T3">Delhi Airport T3 (Places)</button>
+        </div>
+
+        <div class="pipeline-row">
+          <div class="pipe-node" id="pn-0">01. Len ≥ 3</div>
+          <div class="pipe-node" id="pn-1">02. Debounce 500ms</div>
+          <div class="pipe-node" id="pn-2">03. 100-Cap / Intent</div>
+          <div class="pipe-node" id="pn-3">04. Places (UUIDv4)</div>
+        </div>
+
+        <div class="stat-grid-3">
+          <div class="stat-tile"><b id="st-keys">0</b><span>Keystrokes</span></div>
+          <div class="stat-tile"><b id="st-internal">0</b><span>Cache / Internal Hits</span></div>
+          <div class="stat-tile"><b id="st-external">0</b><span>External Places Calls</span></div>
+        </div>
+
+        <div class="token-strip">
+          <span>Session: <b id="uuid-val" style="color:#E4E4E7">uuid-v4-ready</b></span>
+          <span>Bounded Cache: <b id="cache-cap" style="color:var(--acc)">0 / 100</b> (5m TTL)</span>
+        </div>
+
+        <p style="font-size:12.5px;color:var(--mu);line-height:1.6;margin-top:10px" id="pipe-log">
+          Domain-intent queries route directly to the internal datastore (0 external calls). General queries pass through 500ms debounce, 5-min TTL cache, and UUID v4 session tokens.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. PRODUCTION ENGINEERING (5 REAL-WORLD APPLICATIONS) -->
+  <section id="work">
+    <div class="sec-header">
+      <div class="sec-kicker"><svg class="ico"><use href="#i-phone"/></svg><span>04 · Production Engineering &amp; Multi-Client Systems</span></div>
+      <h2 class="rv">Production Systems Delivered</h2>
+      <p class="sub rv">Five cross-platform Android &amp; iOS systems consuming shared backend infrastructure across consumer, partner, dealer, and field-operations domains. Click any system to inspect screens and architecture.</p>
+    </div>
+
+    <div class="filters" id="filter-bar">
+      <span id="filter-ind"></span>
+    </div>
+
+    <div class="apps-grid" id="apps-grid"></div>
+  </section>
+
+  <!-- 05. ENGINEERING WORKFLOW -->
+  <section id="flow">
+    <div class="sec-header">
+      <div class="sec-kicker"><svg class="ico"><use href="#i-layers"/></svg><span>05 · End-to-End Engineering Process</span></div>
+      <h2 class="rv">How I Approach Systems</h2>
+      <p class="sub rv">From identifying architectural constraints and modeling state machines to shipping resilient, observable production software.</p>
+    </div>
+
+    <div class="steps-wrap" id="steps-wrap">
+      <div class="progress-track"><div id="progress-line"></div></div>
+    </div>
+  </section>
+
+  <!-- 06. TECHNICAL CAPABILITIES & CREDENTIALS -->
+  <section id="stack">
+    <div class="sec-header">
+      <div class="sec-kicker"><svg class="ico"><use href="#i-shield"/></svg><span>06 · Core Capabilities &amp; Recognition</span></div>
+      <h2 class="rv">Technical Stack &amp; Recognition</h2>
+      <p class="sub rv">Hover or click any skill to morph the 3D particle sculpture into its dedicated symbol and trace where it operates across my production and experimental systems.</p>
+    </div>
+
+    <div id="skill-groups"></div>
+
+    <div id="usage-panel" class="box">
+      <div id="usage-headline" style="color:var(--mu);font-size:14px">
+        Select any skill above to inspect its engineering footprint and watch its high-density 3D symbol form.
+      </div>
+      <div class="usage-chips" id="usage-chips"></div>
+    </div>
+
+    <div class="rec-grid">
+      <div class="box rv rec-card">
+        <div class="rec-icon"><svg class="ico"><use href="#i-trophy"/></svg></div>
+        <div>
+          <h3>Software Engineer · Rising Star Award</h3>
+          <p>Ecoplug Energy India Limited (March 2025 – Present · Gurugram) — Recognized at 2nd Anniversary for end-to-end mobile &amp; systems delivery</p>
+        </div>
+      </div>
+      <div class="box rv rec-card" style="transition-delay:.1s">
+        <div class="rec-icon"><svg class="ico"><use href="#i-award"/></svg></div>
+        <div>
+          <h3>Microsoft Career Essentials</h3>
+          <p>Certified in Software Development, Architecture &amp; Core Engineering Principles</p>
+        </div>
+      </div>
+      <div class="box rv rec-card" style="transition-delay:.2s">
+        <div class="rec-icon"><svg class="ico"><use href="#i-grad"/></svg></div>
+        <div>
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <p>HLM College — Completed July 2024</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. FINAL CTA & CONTACT DOCK -->
+  <section id="cta">
+    <div class="sec-kicker"><svg class="ico"><use href="#i-rocket"/></svg><span>07 · Open to Software Engineering Roles</span></div>
+    <h2 class="rv">Let’s build systems that scale.</h2>
+    <p class="sub rv" style="margin:0 auto">
+      Gurugram, Haryana, India · Software Engineer — Full-Stack Mobile, Systems Design &amp; Algorithms
+    </p>
+
+    <div class="dock">
+      <button class="btn magnetic" id="copy-btn">
+        <svg class="ico"><use href="#i-copy"/></svg>
+        <span>Copy Email</span>
+        <em>Copied!</em>
+      </button>
+      <a class="btn magnetic" href="https://wa.me/918447080676" target="_blank" rel="noopener">
+        <svg class="ico"><use href="#i-whatsapp"/></svg>
+        <span>WhatsApp Chat</span>
+      </a>
+      <a class="btn ghost magnetic" href="https://github.com/rahulrex10" target="_blank" rel="noopener">
+        <svg class="ico"><use href="#i-github"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn ghost magnetic" href="https://linkedin.com/in/rahul-kumar-776262177" target="_blank" rel="noopener">
+        <svg class="ico"><use href="#i-linkedin"/></svg>
+        <span>LinkedIn</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Rahul Kumar · rahulr8340659616@gmail.com · +91 84470 80676
+  </footer>
+
+  <!-- Slide-Over Architecture & Interactive Screen Drawer -->
+  <div id="drawer-backdrop"></div>
+  <aside id="drawer" aria-hidden="true"></aside>
+
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    const $ = (s, root = document) => root.querySelector(s);
+    const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+    const rand = Math.random;
+
+    /* =========================================================================
+       1. FAILSAFE PRELOADER CURTAIN & MOBILE NAVIGATION DRAWER
+       ========================================================================= */
+    let preCount = 8;
+    let preFinished = false;
+    const preCountEl = $('#pre-count');
+    const preBarEl = $('#pre-bar');
+
+    function finishPreloader() {
+      if (preFinished) return;
+      preFinished = true;
+      if (preCountEl) preCountEl.textContent = '100';
+      if (preBarEl) preBarEl.style.width = '100%';
+      setTimeout(() => {
+        const preEl = $('#preloader');
+        if (preEl) preEl.classList.add('done');
+        document.body.classList.add('go');
+      }, 220);
+    }
+
+    const preTimer = setInterval(() => {
+      preCount = Math.min(100, preCount + 7 + (rand() * 14 | 0));
+      if (preCountEl) preCountEl.textContent = String(preCount).padStart(2, '0');
+      if (preBarEl) preBarEl.style.width = preCount + '%';
+      if (preCount >= 100) {
+        clearInterval(preTimer);
+        finishPreloader();
+      }
+    }, 45);
+
+    // Hard failsafe so the curtain never blocks any device
+    setTimeout(() => {
+      clearInterval(preTimer);
+      finishPreloader();
+    }, 1500);
+
+    const mobMenuBtn = $('#mob-menu-btn');
+    const mobNavDrawer = $('#mobile-nav-drawer');
+    if (mobMenuBtn && mobNavDrawer) {
+      mobMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = mobNavDrawer.classList.toggle('open');
+        mobNavDrawer.setAttribute('aria-hidden', String(!isOpen));
+      });
+      $$('a', mobNavDrawer).forEach(a => {
+        a.addEventListener('click', () => {
+          mobNavDrawer.classList.remove('open');
+          mobNavDrawer.setAttribute('aria-hidden', 'true');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!mobNavDrawer.contains(e.target) && !mobMenuBtn.contains(e.target)) {
+          mobNavDrawer.classList.remove('open');
+          mobNavDrawer.setAttribute('aria-hidden', 'true');
+        }
+      });
+    }
+
+    /* =========================================================================
+       2. INFINITE OUTLINE MARQUEE
+       ========================================================================= */
+    const marqueeItems = 'SYSTEMS ARCHITECTURE • ALGORITHMIC DESIGN • REAL-TIME STATE SYNC • BOUNDED CACHING • TRANSACTION STATE ENGINES • ';
+    $('#marquee-track').textContent = marqueeItems.repeat(4);
+
+    /* =========================================================================
+       3. HIGH-DENSITY 3D PARTICLE ENGINE (SINGLE-SHELL SPHERE + 31 IDENTITIES)
+       ========================================================================= */
+    const PARTICLE_COUNT = innerWidth < 768 ? 1900 : 3800;
+    const vec3 = (x, y, z = 0) => [x, y, z];
+
+    function sortPointsCleanly(pts) {
+      return pts.slice(0, PARTICLE_COUNT).sort((a, b) => {
+        const angA = Math.atan2(a[1], a[0]);
+        const angB = Math.atan2(b[1], b[0]);
+        if (Math.abs(angA - angB) > 0.14) return angA - angB;
+        return a[2] - b[2];
+      });
+    }
+
+    function padPoints(pts, fallbackFn) {
+      while (pts.length < PARTICLE_COUNT) {
+        pts.push(fallbackFn ? fallbackFn(pts.length) : [0, 0, (rand() - 0.5) * 0.08]);
+      }
+      return sortPointsCleanly(pts);
+    }
+
+    // Arc-length stratified sampling along polylines for crisp vector edges
+    function samplePolylines(polylines, count, jitter = 0.012, zDepth = 0.08) {
+      const segs = [];
+      let totalLen = 0;
+      for (const poly of polylines) {
+        for (let i = 0; i < poly.length - 1; i++) {
+          const A = poly[i];
+          const B = poly[i + 1];
+          const dx = B[0] - A[0];
+          const dy = B[1] - A[1];
+          const dz = (B[2] || 0) - (A[2] || 0);
+          const len = Math.hypot(dx, dy, dz);
+          if (len > 1e-5) {
+            segs.push({ A, B, len });
+            totalLen += len;
+          }
+        }
+      }
+      const pts = [];
+      if (!segs.length || count <= 0) return pts;
+
+      // Anchor sharp corners first
+      for (const poly of polylines) {
+        for (const v of poly) {
+          if (pts.length < count) {
+            pts.push([v[0], v[1], (v[2] || 0) + (rand() - 0.5) * zDepth * 0.5]);
+          }
+        }
+      }
+
+      const rem = count - pts.length;
+      for (let i = 0; i < rem; i++) {
+        let targetD = ((i + 0.5) / rem) * totalLen;
+        let chosen = segs[segs.length - 1];
+        for (let s = 0; s < segs.length; s++) {
+          if (targetD <= segs[s].len) {
+            chosen = segs[s];
+            break;
+          }
+          targetD -= segs[s].len;
+        }
+        const t = Math.max(0, Math.min(1, targetD / chosen.len));
+        const { A, B } = chosen;
+        pts.push([
+          A[0] + (B[0] - A[0]) * t + (rand() - 0.5) * jitter,
+          A[1] + (B[1] - A[1]) * t + (rand() - 0.5) * jitter,
+          (A[2] || 0) + ((B[2] || 0) - (A[2] || 0)) * t + (rand() - 0.5) * zDepth
+        ]);
+      }
+      return pts;
+    }
+
+    function fillPolygonInterior(poly, count, zDepth = 0.08) {
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const [x, y] of poly) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+      const inside = (px, py) => {
+        let c = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = poly[i][0], yi = poly[i][1];
+          const xj = poly[j][0], yj = poly[j][1];
+          const intersect = ((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / ((yj - yi) || 1e-9) + xi);
+          if (intersect) c = !c;
+        }
+        return c;
+      };
+      const pts = [];
+      const cols = Math.max(8, Math.ceil(Math.sqrt(count * 1.8)));
+      const rows = cols;
+      for (let r = 0; r < rows && pts.length < count; r++) {
+        for (let c = 0; c < cols && pts.length < count; c++) {
+          const u = (c + 0.35 + rand() * 0.3) / cols;
+          const v = (r + 0.35 + rand() * 0.3) / rows;
+          const x = minX + u * (maxX - minX);
+          const y = minY + v * (maxY - minY);
+          if (inside(x, y)) {
+            pts.push([x, y, (rand() - 0.5) * zDepth]);
+          }
+        }
+      }
+      let guard = 0;
+      while (pts.length < count && guard++ < count * 25) {
+        const x = minX + rand() * (maxX - minX);
+        const y = minY + rand() * (maxY - minY);
+        if (inside(x, y)) pts.push([x, y, (rand() - 0.5) * zDepth]);
+      }
+      return pts;
+    }
+
+    function sampleArc(cx, cy, rx, ry, a0, a1, count, jitter = 0.01, z = 0) {
+      const pts = [];
+      for (let i = 0; i < count; i++) {
+        const t = a0 + ((i + 0.5) / Math.max(1, count)) * (a1 - a0);
+        pts.push([
+          cx + Math.cos(t) * rx + (rand() - 0.5) * jitter,
+          cy + Math.sin(t) * ry + (rand() - 0.5) * jitter,
+          z + (rand() - 0.5) * 0.07
+        ]);
+      }
+      return pts;
+    }
+
+    function roundedRectPoly(cx, cy, w, h, r, segs = 7) {
+      const hw = w / 2 - r;
+      const hh = h / 2 - r;
+      const corners = [
+        [cx + hw, cy + hh, 0, Math.PI / 2],
+        [cx - hw, cy + hh, Math.PI / 2, Math.PI],
+        [cx - hw, cy - hh, Math.PI, Math.PI * 1.5],
+        [cx + hw, cy - hh, Math.PI * 1.5, Math.PI * 2]
+      ];
+      const poly = [];
+      for (const [qx, qy, a0, a1] of corners) {
+        for (let i = 0; i <= segs; i++) {
+          const a = a0 + (i / segs) * (a1 - a0);
+          poly.push([qx + Math.cos(a) * r, qy + Math.sin(a) * r]);
+        }
+      }
+      poly.push(poly[0]);
+      return poly;
+    }
+
+    // 1. PURE SINGLE-SHELL FIBONACCI SPHERE (Zero inner concentric sphere)
+    function makeSphere() {
+      const pts = [];
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      const R = 1.46;
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const y = 1 - (i / Math.max(1, PARTICLE_COUNT - 1)) * 2;
+        const rad = Math.sqrt(Math.max(0, 1 - y * y));
+        const theta = goldenAngle * i;
+        pts.push([Math.cos(theta) * rad * R, y * R, Math.sin(theta) * rad * R]);
+      }
+      return sortPointsCleanly(pts);
+    }
+
+    // 2. Orbital Trajectory Sculpture
+    function makeOrbitSlingshot() {
+      const pts = [];
+      const planet = [];
+      const ga = Math.PI * (3 - Math.sqrt(5));
+      const pCount = Math.floor(PARTICLE_COUNT * 0.34);
+      for (let i = 0; i < pCount; i++) {
+        const y = 1 - (i / Math.max(1, pCount - 1)) * 2;
+        const r = Math.sqrt(Math.max(0, 1 - y * y));
+        const t = ga * i;
+        planet.push([-0.22 + Math.cos(t) * r * 0.48, -0.08 + y * 0.48, Math.sin(t) * r * 0.48]);
+      }
+      pts.push(...planet);
+      const path = [];
+      for (let i = 0; i <= 60; i++) {
+        const u = (i / 60) * 2 - 1;
+        path.push([-0.22 + 0.68 * Math.cosh(u * 1.15) - 0.15, -0.08 + 0.95 * Math.sinh(u * 1.15), u * 0.25]);
+      }
+      pts.push(...samplePolylines([path], Math.floor(PARTICLE_COUNT * 0.44), 0.012, 0.06));
+      pts.push(...samplePolylines([
+        [[0.46, 0.92, 0.22], [0.76, 1.38, 0.28]],
+        [[0.76, 1.38, 0.28], [0.58, 1.32, 0.28]],
+        [[0.76, 1.38, 0.28], [0.78, 1.18, 0.28]]
+      ], PARTICLE_COUNT - pts.length, 0.012, 0.05));
+      return padPoints(pts);
+    }
+
+    // 3. Smartphone
+    function makePhone() {
+      const outer = roundedRectPoly(0, 0, 1.48, 2.74, 0.22);
+      const inner = roundedRectPoly(0, 0, 1.30, 2.52, 0.16);
+      const island = roundedRectPoly(0, 1.10, 0.36, 0.09, 0.04, 4);
+      const home = [[[-0.26, -1.14], [0.26, -1.14]]];
+      const card1 = roundedRectPoly(0, 0.48, 1.04, 0.56, 0.08, 4);
+      const card2 = roundedRectPoly(0, -0.32, 1.04, 0.68, 0.08, 4);
+      const pts = [
+        ...samplePolylines([outer], Math.floor(PARTICLE_COUNT * 0.34), 0.009),
+        ...samplePolylines([inner], Math.floor(PARTICLE_COUNT * 0.24), 0.009),
+        ...samplePolylines([island, ...home], Math.floor(PARTICLE_COUNT * 0.12), 0.008),
+        ...samplePolylines([card1, card2], PARTICLE_COUNT - Math.floor(PARTICLE_COUNT * 0.70), 0.01)
+      ];
+      return padPoints(pts);
+    }
+
+    // 4. Transaction Card & Ledger
+    function makePaymentCard() {
+      const outer = roundedRectPoly(0, 0, 2.48, 1.56, 0.18);
+      const chip = roundedRectPoly(-0.68, 0.08, 0.42, 0.32, 0.06, 4);
+      const stripe = [[[-1.22, 0.42], [1.22, 0.42]], [[-1.22, 0.28], [1.22, 0.28]]];
+      const lines = [[[-0.88, -0.34], [-0.15, -0.34]], [[-0.88, -0.52], [-0.38, -0.52]]];
+      const wave1 = sampleArc(0.76, -0.28, 0.14, 0.14, -0.8, 0.8, Math.floor(PARTICLE_COUNT * 0.05), 0.008);
+      const wave2 = sampleArc(0.76, -0.28, 0.24, 0.24, -0.8, 0.8, Math.floor(PARTICLE_COUNT * 0.07), 0.008);
+      const pts = [
+        ...samplePolylines([outer], Math.floor(PARTICLE_COUNT * 0.44), 0.01),
+        ...samplePolylines([chip], Math.floor(PARTICLE_COUNT * 0.16), 0.008),
+        ...samplePolylines([...stripe, ...lines], Math.floor(PARTICLE_COUNT * 0.28), 0.009),
+        ...wave1,
+        ...wave2
+      ];
+      return padPoints(pts);
+    }
+
+    // 5. Code Brackets </>
+    function makeCodeBrackets() {
+      const leftB = [[-0.58, 0.76], [-1.26, 0.0], [-0.58, -0.76]];
+      const leftB2 = [[-0.44, 0.76], [-1.12, 0.0], [-0.44, -0.76]];
+      const rightB = [[0.58, 0.76], [1.26, 0.0], [0.58, -0.76]];
+      const rightB2 = [[0.44, 0.76], [1.12, 0.0], [0.44, -0.76]];
+      const slash1 = [[0.22, 0.92], [-0.28, -0.92]];
+      const slash2 = [[0.32, 0.92], [-0.18, -0.92]];
+      return padPoints(samplePolylines([leftB, leftB2, rightB, rightB2, slash1, slash2], PARTICLE_COUNT, 0.012));
+    }
+
+    // 6. Telemetry Pulse Bolt
+    function makeChargingBolt() {
+      const poly = [[0.28, 1.38], [-0.74, -0.08], [-0.08, -0.08], [-0.34, -1.38], [0.74, 0.10], [0.08, 0.10], [0.28, 1.38]];
+      const edge = samplePolylines([poly], Math.floor(PARTICLE_COUNT * 0.56), 0.01);
+      const fill = fillPolygonInterior(poly, PARTICLE_COUNT - edge.length);
+      return padPoints([...edge, ...fill]);
+    }
+
+    // 7. Partner Earnings Bars
+    function makeEarningsBars() {
+      const b1 = roundedRectPoly(-0.92, -0.58, 0.38, 0.84, 0.05, 3);
+      const b2 = roundedRectPoly(-0.30, -0.32, 0.38, 1.36, 0.05, 3);
+      const b3 = roundedRectPoly(0.32, -0.44, 0.38, 1.12, 0.05, 3);
+      const b4 = roundedRectPoly(0.94, -0.06, 0.38, 1.88, 0.05, 3);
+      const base = [[[-1.30, -1.04], [1.30, -1.04]]];
+      const trend = [[[-0.92, 0.05], [-0.30, 0.56], [0.32, 0.34], [0.94, 1.08]]];
+      return padPoints(samplePolylines([b1, b2, b3, b4, ...base, ...trend], PARTICLE_COUNT, 0.01));
+    }
+
+    // 8. KYC Shield
+    function makeKycShield() {
+      const shield = [[0, 1.46], [1.14, 1.06], [1.04, -0.22], [0, -1.46], [-1.04, -0.22], [-1.14, 1.06], [0, 1.46]];
+      const inner = [[0, 1.24], [0.94, 0.90], [0.86, -0.16], [0, -1.22], [-0.86, -0.16], [-0.94, 0.90], [0, 1.24]];
+      const check1 = [[-0.44, -0.04], [-0.10, -0.40], [0.54, 0.42]];
+      const check2 = [[-0.44, 0.06], [-0.10, -0.30], [0.54, 0.52]];
+      return padPoints(samplePolylines([shield, inner, check1, check2], PARTICLE_COUNT, 0.01));
+    }
+
+    // 9. Inventory Isometric Cube
+    function makeCatalogCube() {
+      const top = [[0, 1.42], [1.22, 0.72], [0, 0.02], [-1.22, 0.72], [0, 1.42]];
+      const left = [[-1.22, 0.72], [0, 0.02], [0, -1.38], [-1.22, -0.68], [-1.22, 0.72]];
+      const right = [[1.22, 0.72], [0, 0.02], [0, -1.38], [1.22, -0.68], [1.22, 0.72]];
+      const inner = [[[-0.61, 1.07], [0.61, 0.37]], [[-0.61, 0.37], [0.61, 1.07]]];
+      return padPoints(samplePolylines([top, left, right, ...inner], PARTICLE_COUNT, 0.01));
+    }
+
+    // 10. Spatial Map Pin
+    function makeFieldPin() {
+      const head = sampleArc(0, 0.46, 0.86, 0.86, -0.42, Math.PI + 0.42, Math.floor(PARTICLE_COUNT * 0.44), 0.01);
+      const hole = sampleArc(0, 0.46, 0.34, 0.34, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.22), 0.008);
+      const cone = samplePolylines([[[-0.78, 0.12], [0, -1.42], [0.78, 0.12]]], PARTICLE_COUNT - head.length - hole.length, 0.01);
+      return padPoints([...head, ...hole, ...cone]);
+    }
+
+    // 11. Dart Language Logo
+    function makeDartLogo() {
+      const topWing = [[-0.78, 0.78], [0.16, 1.28], [1.14, 0.30], [0.30, 0.30]];
+      const mainBody = [[-0.78, 0.78], [0.30, 0.30], [0.30, -0.78], [-0.78, 0.30]];
+      const bottomFold = [[-0.78, 0.30], [0.30, -0.78], [0.76, -1.24], [-0.32, -1.24]];
+      const rightWing = [[0.30, 0.30], [1.14, 0.30], [1.14, -0.54], [0.30, -0.78]];
+      const edges = samplePolylines([
+        [...topWing, topWing[0]],
+        [...mainBody, mainBody[0]],
+        [...bottomFold, bottomFold[0]],
+        [...rightWing, rightWing[0]]
+      ], Math.floor(PARTICLE_COUNT * 0.56), 0.01);
+      const fill = [
+        ...fillPolygonInterior(topWing, Math.floor(PARTICLE_COUNT * 0.14)),
+        ...fillPolygonInterior(mainBody, Math.floor(PARTICLE_COUNT * 0.16)),
+        ...fillPolygonInterior(rightWing, Math.floor(PARTICLE_COUNT * 0.14))
+      ];
+      return padPoints([...edges, ...fill]);
+    }
+
+    // 12. JavaScript JS Badge
+    function makeJsLogo() {
+      const box = roundedRectPoly(0, 0, 2.18, 2.18, 0.22, 5);
+      const jStroke = [[[0.02, 0.44], [0.02, -0.44], [-0.14, -0.66], [-0.42, -0.66], [-0.56, -0.48]]];
+      const sStroke = [[[0.76, 0.36], [0.58, 0.52], [0.34, 0.52], [0.22, 0.36], [0.30, 0.14], [0.68, -0.06], [0.78, -0.32], [0.64, -0.60], [0.34, -0.64], [0.18, -0.46]]];
+      return padPoints(samplePolylines([box, ...jStroke, ...sStroke], PARTICLE_COUNT, 0.012));
+    }
+
+    // 13. Python Twin Interlocking Serpents
+    function makePythonLogo() {
+      const topSnake = [[-0.58, 0.62], [-0.58, 1.04], [-0.34, 1.24], [0.46, 1.24], [0.66, 1.02], [0.66, 0.24], [0.42, 0.04], [-0.46, 0.04], [-0.68, -0.18], [-0.68, -0.58], [-0.42, -0.58]];
+      const botSnake = [[0.58, -0.62], [0.58, -1.04], [0.34, -1.24], [-0.46, -1.24], [-0.66, -1.02], [-0.66, -0.24], [-0.42, -0.04], [0.46, -0.04], [0.68, 0.18], [0.68, 0.58], [0.42, 0.58]];
+      const eye1 = sampleArc(-0.28, 0.96, 0.09, 0.09, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.04), 0.005);
+      const eye2 = sampleArc(0.28, -0.96, 0.09, 0.09, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.04), 0.005);
+      return padPoints([
+        ...samplePolylines([topSnake, botSnake], PARTICLE_COUNT - eye1.length - eye2.length, 0.012),
+        ...eye1,
+        ...eye2
+      ]);
+    }
+
+    // 14. SQL Stacked Database Cylinders
+    function makeSqlDb() {
+      const topRim = sampleArc(0, 0.92, 0.98, 0.30, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.26), 0.009);
+      const midRim1 = sampleArc(0, 0.30, 0.98, 0.30, Math.PI, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.16), 0.009);
+      const midRim2 = sampleArc(0, -0.32, 0.98, 0.30, Math.PI, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.16), 0.009);
+      const botRim = sampleArc(0, -0.94, 0.98, 0.30, Math.PI, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.18), 0.009);
+      const walls = samplePolylines([[[-0.98, 0.92], [-0.98, -0.94]], [[0.98, 0.92], [0.98, -0.94]]], PARTICLE_COUNT - topRim.length - midRim1.length - midRim2.length - botRim.length, 0.009);
+      return padPoints([...topRim, ...midRim1, ...midRim2, ...botRim, ...walls]);
+    }
+
+    // 15. DSA Balanced Binary Search Tree
+    function makeDsaTree() {
+      const r0 = [0, 1.05];
+      const r1L = [-0.68, 0.28], r1R = [0.68, 0.28];
+      const r2LL = [-1.06, -0.58], r2LR = [-0.32, -0.58], r2RL = [0.32, -0.58], r2RR = [1.06, -0.58];
+      const nodes = [r0, r1L, r1R, r2LL, r2LR, r2RL, r2RR];
+      const edges = [
+        [r0, r1L], [r0, r1R],
+        [r1L, r2LL], [r1L, r2LR],
+        [r1R, r2RL], [r1R, r2RR]
+      ];
+      const pts = samplePolylines(edges, Math.floor(PARTICLE_COUNT * 0.44), 0.01);
+      const perNode = Math.floor((PARTICLE_COUNT - pts.length) / nodes.length);
+      for (const [nx, ny] of nodes) {
+        pts.push(...sampleArc(nx, ny, 0.20, 0.20, 0, Math.PI * 2, perNode, 0.007));
+      }
+      return padPoints(pts);
+    }
+
+    // 16. System Design
+    function makeSystemDesign() {
+      const lb = roundedRectPoly(0, 1.02, 1.24, 0.42, 0.08, 4);
+      const s1 = roundedRectPoly(-0.84, 0.0, 0.66, 0.44, 0.08, 4);
+      const s2 = roundedRectPoly(0.0, 0.0, 0.66, 0.44, 0.08, 4);
+      const s3 = roundedRectPoly(0.84, 0.0, 0.66, 0.44, 0.08, 4);
+      const cache = roundedRectPoly(-0.56, -1.02, 0.84, 0.42, 0.08, 4);
+      const db = roundedRectPoly(0.56, -1.02, 0.84, 0.42, 0.08, 4);
+      const links = [
+        [[0, 0.81], [-0.84, 0.22]], [[0, 0.81], [0, 0.22]], [[0, 0.81], [0.84, 0.22]],
+        [[-0.84, -0.22], [-0.56, -0.81]], [[0, -0.22], [-0.56, -0.81]],
+        [[0, -0.22], [0.56, -0.81]], [[0.84, -0.22], [0.56, -0.81]]
+      ];
+      return padPoints(samplePolylines([lb, s1, s2, s3, cache, db, ...links], PARTICLE_COUNT, 0.01));
+    }
+
+    // 17. OOPs Class Hierarchy
+    function makeOopHierarchy() {
+      const base = roundedRectPoly(0, 0.96, 1.28, 0.56, 0.07, 4);
+      const baseDiv = [[[-0.64, 1.04], [0.64, 1.04]]];
+      const childL = roundedRectPoly(-0.74, -0.58, 1.04, 0.64, 0.07, 4);
+      const childR = roundedRectPoly(0.74, -0.58, 1.04, 0.64, 0.07, 4);
+      const tri = [[0, 0.66], [-0.14, 0.46], [0.14, 0.46], [0, 0.66]];
+      const tree = [[[0, 0.46], [0, 0.14]], [[-0.74, 0.14], [0.74, 0.14]], [[-0.74, 0.14], [-0.74, -0.26]], [[0.74, 0.14], [0.74, -0.26]]];
+      return padPoints(samplePolylines([base, ...baseDiv, childL, childR, tri, ...tree], PARTICLE_COUNT, 0.01));
+    }
+
+    // 18. Android Bugdroid
+    function makeAndroidLogo() {
+      const headDome = sampleArc(0, 0.34, 0.72, 0.64, 0, Math.PI, Math.floor(PARTICLE_COUNT * 0.26), 0.01);
+      const headBase = [[[-0.72, 0.34], [0.72, 0.34]]];
+      const ant = [[[-0.36, 0.86], [-0.58, 1.26]], [[0.36, 0.86], [0.58, 1.26]]];
+      const body = roundedRectPoly(0, -0.34, 1.44, 1.16, 0.14, 4);
+      const armL = roundedRectPoly(-0.96, -0.28, 0.26, 0.86, 0.12, 4);
+      const armR = roundedRectPoly(0.96, -0.28, 0.26, 0.86, 0.12, 4);
+      const legL = roundedRectPoly(-0.34, -1.16, 0.28, 0.56, 0.12, 4);
+      const legR = roundedRectPoly(0.34, -1.16, 0.28, 0.56, 0.12, 4);
+      const eye1 = sampleArc(-0.30, 0.62, 0.08, 0.08, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.03), 0.005);
+      const eye2 = sampleArc(0.30, 0.62, 0.08, 0.08, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.03), 0.005);
+      return padPoints([
+        ...headDome,
+        ...eye1,
+        ...eye2,
+        ...samplePolylines([...headBase, ...ant, body, armL, armR, legL, legR], PARTICLE_COUNT - headDome.length - eye1.length - eye2.length, 0.01)
+      ]);
+    }
+
+    // 19. iOS Emblem inside Squircle
+    function makeIosLogo() {
+      const squircle = roundedRectPoly(0, 0, 2.24, 2.24, 0.52, 9);
+      const leaf = [[0.04, 0.66], [0.22, 0.94], [0.36, 0.86], [0.18, 0.58], [0.04, 0.66]];
+      const appleBody = [
+        [0, 0.46], [0.34, 0.56], [0.64, 0.34], [0.50, 0.06], [0.68, -0.24],
+        [0.46, -0.68], [0.20, -0.74], [0.0, -0.66], [-0.20, -0.74],
+        [-0.48, -0.66], [-0.72, -0.14], [-0.66, 0.34], [-0.34, 0.56], [0, 0.46]
+      ];
+      return padPoints(samplePolylines([squircle, leaf, appleBody], PARTICLE_COUNT, 0.01));
+    }
+
+    // 20. Flutter Double Chevron
+    function makeFlutterLogo() {
+      const upper = [[-0.78, 0.14], [0.42, 1.34], [1.06, 1.34], [-0.14, 0.14], [-0.46, -0.18], [-0.78, 0.14]];
+      const lower = [[-0.24, -0.40], [0.42, 0.26], [1.06, 0.26], [0.38, -0.42], [1.06, -1.10], [0.42, -1.10], [-0.24, -0.40]];
+      const edges = samplePolylines([upper, lower], Math.floor(PARTICLE_COUNT * 0.58), 0.01);
+      const fill = [
+        ...fillPolygonInterior(upper.slice(0, -1), Math.floor(PARTICLE_COUNT * 0.21)),
+        ...fillPolygonInterior(lower.slice(0, -1), Math.floor(PARTICLE_COUNT * 0.21))
+      ];
+      return padPoints([...edges, ...fill]);
+    }
+
+    // 21. Reactive Provider Graph
+    function makeRiverpodGraph() {
+      const ring = sampleArc(0, 0, 1.08, 1.08, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.34), 0.01);
+      const nodes = [[0, 1.08], [0.94, -0.54], [-0.94, -0.54], [0, 0]];
+      const spokes = [[[0, 1.08], [0, 0]], [[0.94, -0.54], [0, 0]], [[-0.94, -0.54], [0, 0]]];
+      const pts = [...ring, ...samplePolylines(spokes, Math.floor(PARTICLE_COUNT * 0.30), 0.01)];
+      const perN = Math.floor((PARTICLE_COUNT - pts.length) / nodes.length);
+      for (const [nx, ny] of nodes) pts.push(...sampleArc(nx, ny, 0.22, 0.22, 0, Math.PI * 2, perN, 0.007));
+      return padPoints(pts);
+    }
+
+    // 22. Immutable Hexagonal Crystal
+    function makeFreezedCrystal() {
+      const hex = [];
+      for (let i = 0; i <= 6; i++) {
+        const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+        hex.push([Math.cos(a) * 1.18, Math.sin(a) * 1.18]);
+      }
+      const axes = [[[-1.18, 0], [1.18, 0]], [[-0.59, -1.02], [0.59, 1.02]], [[-0.59, 1.02], [0.59, -1.02]]];
+      return padPoints(samplePolylines([hex, ...axes], PARTICLE_COUNT, 0.01));
+    }
+
+    // 23. Deep Link Chain
+    function makeDeepLink() {
+      const link1 = roundedRectPoly(-0.34, 0.34, 1.24, 0.64, 0.30, 8);
+      const link2 = roundedRectPoly(0.34, -0.34, 1.24, 0.64, 0.30, 8);
+      return padPoints(samplePolylines([link1, link2], PARTICLE_COUNT, 0.01));
+    }
+
+    // 24. WebSockets Full-Duplex Arrows
+    function makeWebSockets() {
+      const a1 = [[[-1.12, 0.42], [1.12, 0.42]], [[0.72, 0.78], [1.12, 0.42], [0.72, 0.06]]];
+      const a2 = [[[1.12, -0.42], [-1.12, -0.42]], [[-0.72, -0.06], [-1.12, -0.42], [-0.72, -0.78]]];
+      return padPoints(samplePolylines([...a1, ...a2], PARTICLE_COUNT, 0.01));
+    }
+
+    // 25. REST / JSON Braces { }
+    function makeRestApi() {
+      const leftBrace = [[-0.36, 1.14], [-0.68, 1.14], [-0.68, 0.22], [-0.96, 0.0], [-0.68, -0.22], [-0.68, -1.14], [-0.36, -1.14]];
+      const rightBrace = [[0.36, 1.14], [0.68, 1.14], [0.68, 0.22], [0.96, 0.0], [0.68, -0.22], [0.68, -1.14], [0.36, -1.14]];
+      const d1 = sampleArc(-0.26, 0, 0.08, 0.08, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.05), 0.005);
+      const d2 = sampleArc(0, 0, 0.08, 0.08, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.05), 0.005);
+      const d3 = sampleArc(0.26, 0, 0.08, 0.08, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.05), 0.005);
+      return padPoints([...samplePolylines([leftBrace, rightBrace], PARTICLE_COUNT - d1.length * 3, 0.01), ...d1, ...d2, ...d3]);
+    }
+
+    // 26. Rupee / Transaction Rail ₹
+    function makeRupeeUpi() {
+      const ring = sampleArc(0, 0, 1.24, 1.24, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.42), 0.01);
+      const rupee = [
+        [[-0.46, 0.62], [0.48, 0.62]],
+        [[-0.46, 0.24], [0.48, 0.24]],
+        [[-0.08, 0.62], [0.22, 0.44], [0.22, 0.06], [-0.08, -0.14], [-0.46, -0.14], [0.36, -0.82]]
+      ];
+      return padPoints([...ring, ...samplePolylines(rupee, PARTICLE_COUNT - ring.length, 0.01)]);
+    }
+
+    // 27. Firebase Flame
+    function makeFirebaseLogo() {
+      const flame = [[-0.68, -0.82], [-0.44, 1.16], [0.02, 0.34], [0.44, 0.88], [0.72, -0.82], [0.0, -1.24], [-0.68, -0.82]];
+      const edges = samplePolylines([flame], Math.floor(PARTICLE_COUNT * 0.56), 0.01);
+      const fill = fillPolygonInterior(flame.slice(0, -1), PARTICLE_COUNT - edges.length);
+      return padPoints([...edges, ...fill]);
+    }
+
+    // 28. Git Branch & Commit Graph
+    function makeGitBranch() {
+      const stem = [[[-0.44, 1.14], [-0.44, -1.14]]];
+      const fork = [[[-0.44, -0.26], [0.46, 0.46], [0.46, 0.88]]];
+      const n1 = sampleArc(-0.44, 0.94, 0.20, 0.20, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.14), 0.007);
+      const n2 = sampleArc(-0.44, -0.94, 0.20, 0.20, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.14), 0.007);
+      const n3 = sampleArc(0.46, 0.88, 0.20, 0.20, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.14), 0.007);
+      return padPoints([...samplePolylines([...stem, ...fork], PARTICLE_COUNT - n1.length * 3, 0.01), ...n1, ...n2, ...n3]);
+    }
+
+    // 29. Bounded Cache Pipeline
+    function makeCachePipeline() {
+      const funnel = [[-1.12, 1.06], [1.12, 1.06], [0.38, 0.14], [0.38, -0.46], [-0.38, -0.46], [-0.38, 0.14], [-1.12, 1.06]];
+      const slot1 = roundedRectPoly(-0.62, -0.96, 0.54, 0.34, 0.06, 3);
+      const slot2 = roundedRectPoly(0.0, -0.96, 0.54, 0.34, 0.06, 3);
+      const slot3 = roundedRectPoly(0.62, -0.96, 0.54, 0.34, 0.06, 3);
+      return padPoints(samplePolylines([funnel, slot1, slot2, slot3], PARTICLE_COUNT, 0.01));
+    }
+
+    // 30. Dynamic ETA Clock
+    function makeEtaClock() {
+      const outer = sampleArc(0, 0, 1.18, 1.18, -0.6, Math.PI * 1.55, Math.floor(PARTICLE_COUNT * 0.54), 0.01);
+      const hands = [[[0, 0.72], [0, 0], [0.56, -0.28]]];
+      const arrow = [[[0.88, -0.58], [1.16, -0.42], [0.94, -0.18]]];
+      return padPoints([...outer, ...samplePolylines([...hands, ...arrow], PARTICLE_COUNT - outer.length, 0.01)]);
+    }
+
+    // 31. Dual-Store Release Badge
+    function makeStoreRelease() {
+      const tri = [[-0.78, 1.18], [1.08, 0.0], [-0.78, -1.18], [-0.78, 1.18]];
+      const cross = [[[-0.78, 1.18], [0.34, -0.46]], [[-0.78, -1.18], [0.34, 0.46]]];
+      return padPoints(samplePolylines([tri, ...cross], PARTICLE_COUNT, 0.01));
+    }
+
+    const SHAPE_REGISTRY = {
+      sphere:     { label: 'Systems Core', fn: makeSphere },
+      orbit:      { label: 'Orbital Trajectory', fn: makeOrbitSlingshot },
+      mobile:     { label: 'Mobile Systems', fn: makePhone },
+      payments:   { label: 'Transaction Ledger', fn: makePaymentCard },
+      code:       { label: 'Algorithms', fn: makeCodeBrackets },
+      bolt:       { label: 'Telemetry Pulse', fn: makeChargingBolt },
+      bars:       { label: 'Partner Ledger', fn: makeEarningsBars },
+      shield:     { label: 'KYC & Auth Shield', fn: makeKycShield },
+      cube:       { label: 'Inventory Cube', fn: makeCatalogCube },
+      pin:        { label: 'Spatial Pin', fn: makeFieldPin },
+      dart:       { label: 'Dart Language', fn: makeDartLogo },
+      javascript: { label: 'JavaScript', fn: makeJsLogo },
+      python:     { label: 'Python', fn: makePythonLogo },
+      sql:        { label: 'SQL Data', fn: makeSqlDb },
+      dsa:        { label: 'DSA Binary Tree', fn: makeDsaTree },
+      sysdesign:  { label: 'System Design', fn: makeSystemDesign },
+      oops:       { label: 'OOPs Hierarchy', fn: makeOopHierarchy },
+      android:    { label: 'Android Runtime', fn: makeAndroidLogo },
+      ios:        { label: 'iOS Runtime', fn: makeIosLogo },
+      flutter:    { label: 'Flutter Engine', fn: makeFlutterLogo },
+      riverpod:   { label: 'State Management', fn: makeRiverpodGraph },
+      freezed:    { label: 'Immutable Models', fn: makeFreezedCrystal },
+      deeplink:   { label: 'Deep Link Router', fn: makeDeepLink },
+      websockets: { label: 'WebSockets Sync', fn: makeWebSockets },
+      restapi:    { label: 'REST Contract', fn: makeRestApi },
+      upi:        { label: 'PhonePe & Txn Rail', fn: makeRupeeUpi },
+      firebase:   { label: 'Firebase Triage', fn: makeFirebaseLogo },
+      git:        { label: 'Git Workflow', fn: makeGitBranch },
+      cache:      { label: 'Bounded Cache', fn: makeCachePipeline },
+      eta:        { label: 'ETA Algorithm', fn: makeEtaClock },
+      stores:     { label: 'Store Releases', fn: makeStoreRelease }
+    };
+
+    const SHAPE_CACHE = {};
+    function getShapePoints(key) {
+      if (!SHAPE_CACHE[key]) {
+        const entry = SHAPE_REGISTRY[key] || SHAPE_REGISTRY.sphere;
+        SHAPE_CACHE[key] = entry.fn();
+      }
+      return SHAPE_CACHE[key];
+    }
+
+    ['sphere', 'mobile', 'sysdesign', 'code'].forEach(getShapePoints);
+
+    const APP_SHAPE_KEYS = ['bolt', 'bars', 'shield', 'cube', 'pin'];
+
+    const HERO_PILLS = [
+      { key: 'sphere', label: '01 Systems Core', icon: 'i-sphere' },
+      { key: 'mobile', label: '02 Mobile', icon: 'i-phone' },
+      { key: 'sysdesign', label: '03 Architecture', icon: 'i-cube' },
+      { key: 'code', label: '04 Algorithms', icon: 'i-code' }
+    ];
+
+    let activeHeroIdx = 0;
+    let autoCycleHero = true;
+    const pillsWrap = $('#shape-pills');
+
+    HERO_PILLS.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'pill' + (idx === 0 ? ' on' : '');
+      btn.innerHTML = `<svg><use href="#${item.icon}"/></svg><span>${item.label}</span>`;
+      btn.addEventListener('click', () => {
+        autoCycleHero = false;
+        setHeroShape(idx);
+      });
+      pillsWrap.appendChild(btn);
+    });
+
+    function setHeroShape(idx) {
+      activeHeroIdx = idx;
+      $$('.pill', pillsWrap).forEach((p, j) => p.classList.toggle('on', j === idx));
+    }
+
+    setInterval(() => {
+      if (autoCycleHero) setHeroShape((activeHeroIdx + 1) % HERO_PILLS.length);
+    }, 2600);
+
+    // Pure white soft-glow sprite so Three.js material.color tints cleanly between Orange & Grey
+    function createParticleGlowTexture() {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0.0, 'rgba(255, 255, 255, 1)');
+      grad.addColorStop(0.45, 'rgba(255, 255, 255, 0.92)');
+      grad.addColorStop(0.78, 'rgba(255, 255, 255, 0.30)');
+      grad.addColorStop(1.0, 'rgba(255, 255, 255, 0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(c);
+    }
+
+    let hoveredAppIdx = -1;
+    let activeSkillShapeKey = null;
+    let lockedSkillShapeKey = null;
+    let streamRunning = false;
+
+    if (window.THREE) {
+      const bgCanvas = $('#bg-canvas');
+      const heroStage = $('#hero-stage');
+      const renderer = new THREE.WebGLRenderer({ canvas: bgCanvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(48, Math.max(1, innerWidth) / Math.max(1, innerHeight), 0.1, 60);
+      camera.position.z = 5.1;
+
+      const geometry = new THREE.BufferGeometry();
+      const positions = new Float32Array(PARTICLE_COUNT * 3);
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        positions[i * 3] = (rand() - 0.5) * 9;
+        positions[i * 3 + 1] = (rand() - 0.5) * 9;
+        positions[i * 3 + 2] = (rand() - 0.5) * 9;
+      }
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+      const ORANGE_COLOR = new THREE.Color(0xFF5C00);
+      const GREY_COLOR = new THREE.Color(0x9CA3AF);
+
+      const pointsMaterial = new THREE.PointsMaterial({
+        size: innerWidth < 768 ? 0.056 : 0.052,
+        color: ORANGE_COLOR.clone(),
+        map: createParticleGlowTexture(),
+        transparent: true,
+        opacity: 0.95,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+      const pointsMesh = new THREE.Points(geometry, pointsMaterial);
+      scene.add(pointsMesh);
+
+      let mouseX = 0, mouseY = 0;
+      addEventListener('pointermove', (e) => {
+        const w = Math.max(1, innerWidth);
+        const h = Math.max(1, innerHeight);
+        mouseX = (e.clientX / w) * 2 - 1;
+        mouseY = -((e.clientY / h) * 2 - 1);
+      });
+
+      function resizeThree() {
+        const w = Math.max(1, innerWidth);
+        const h = Math.max(1, innerHeight);
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resizeThree();
+      addEventListener('resize', resizeThree);
+
+      const clock = new THREE.Clock();
+      let burstImpulse = 0;
+      let lastShapeStateKey = '';
+      let scatterLevel = 0;
+      let groupX = 0, groupY = 0, groupScale = 1;
+      let colorBlend = 0;
+
+      const trackedSections = ['hero', 'playground', 'architecture', 'work', 'flow', 'stack', 'cta'].map(id => document.getElementById(id));
+      const SECTION_NAMES = ['Profile', 'Simulations', 'Architecture', 'Production', 'Workflow', 'Stack', 'Contact'];
+
+      (function animateThree() {
+        requestAnimationFrame(animateThree);
+        const elapsed = clock.getElapsedTime();
+        const vh = Math.max(1, innerHeight);
+        const vw = Math.max(1, innerWidth);
+        const isMobile = vw < 768;
+        const frustumWidth = 4.55 * camera.aspect;
+
+        let secIdx = 0;
+        trackedSections.forEach((sec, idx) => {
+          if (sec && sec.getBoundingClientRect().top < vh * 0.48) secIdx = idx;
+        });
+
+        let shapeKey = HERO_PILLS[activeHeroIdx].key;
+        let targetNormX = 0;
+        let targetNormY = 0;
+        let targetScale = 1;
+        let targetOpacity = 0.94;
+
+        if (secIdx === 0) {
+          shapeKey = HERO_PILLS[activeHeroIdx].key;
+          const r = heroStage ? heroStage.getBoundingClientRect() : null;
+          if (r && r.width > 0 && r.height > 0) {
+            targetNormX = ((r.left + r.width / 2) / vw) * 2 - 1;
+            targetNormY = -(((r.top + r.height / 2) / vh) * 2 - 1);
+            targetScale = isMobile
+              ? Math.max(0.56, Math.min(0.84, (r.height / vh) * 2.05))
+              : Math.max(0.62, Math.min(1.04, (r.height / vh) * 2.05));
+          }
+          targetOpacity = 0.95;
+        } else if (secIdx === 1) {
+          shapeKey = 'orbit';
+          targetNormX = isMobile ? 0 : 0.68;
+          targetScale = 0.84;
+          targetOpacity = isMobile ? 0.14 : 0.34;
+        } else if (secIdx === 2) {
+          shapeKey = streamRunning ? 'eta' : 'cache';
+          targetNormX = isMobile ? 0 : -0.68;
+          targetScale = 0.84;
+          targetOpacity = isMobile ? 0.14 : 0.32;
+        } else if (secIdx === 3) {
+          shapeKey = hoveredAppIdx >= 0 ? APP_SHAPE_KEYS[hoveredAppIdx] : 'mobile';
+          targetNormX = isMobile ? 0 : 0.66;
+          targetScale = 0.86;
+          targetOpacity = isMobile ? 0.14 : 0.42;
+        } else if (secIdx === 4) {
+          const r = trackedSections[4].getBoundingClientRect();
+          const stepIdx = Math.min(3, Math.max(0, Math.floor(((vh * 0.72 - r.top - 90) / Math.max(120, r.height - 90)) * 4)));
+          const flowKeys = ['sysdesign', 'websockets', 'cache', 'stores'];
+          shapeKey = flowKeys[stepIdx];
+          targetNormY = 0.08;
+          targetScale = 0.82;
+          targetOpacity = 0.28;
+        } else if (secIdx === 5) {
+          shapeKey = activeSkillShapeKey || lockedSkillShapeKey || 'dart';
+          targetNormX = isMobile ? 0 : 0.68;
+          targetScale = 0.88;
+          targetOpacity = isMobile ? 0.18 : 0.56;
+        } else {
+          shapeKey = 'sphere';
+          targetScale = 1.32;
+          targetOpacity = 0.45;
+        }
+
+        const targetPoints = getShapePoints(shapeKey);
+        const shapeMeta = SHAPE_REGISTRY[shapeKey] || SHAPE_REGISTRY.sphere;
+        const stateKey = secIdx + '-' + shapeKey;
+
+        if (stateKey !== lastShapeStateKey) {
+          lastShapeStateKey = stateKey;
+          burstImpulse = 1;
+        }
+
+        burstImpulse *= 0.93;
+        const scrollScatter = secIdx === 0 ? Math.max(burstImpulse, Math.min(scrollY / vh, 1)) : burstImpulse;
+        scatterLevel += (scrollScatter * 0.72 - scatterLevel) * 0.14;
+
+        groupX += (targetNormX * (frustumWidth / 2) - groupX) * 0.065;
+        groupY += (targetNormY * 2.2 - groupY) * 0.065;
+        groupScale += (targetScale - groupScale) * 0.065;
+
+        pointsMesh.position.set(groupX, groupY, 0);
+        pointsMesh.scale.setScalar(groupScale);
+        pointsMaterial.opacity += (targetOpacity - pointsMaterial.opacity) * 0.06;
+
+        let totalDistSq = 0;
+        const sampleStride = 16;
+        let sampledCount = 0;
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const target = targetPoints[i];
+          const sx = Math.sin(i * 12.9898) * 3.8 * scatterLevel;
+          const sy = Math.cos(i * 78.233) * 3.8 * scatterLevel;
+
+          const tx = target[0] + sx;
+          const ty = target[1] + sy;
+          const tz = target[2];
+
+          const dx = tx - positions[i * 3];
+          const dy = ty - positions[i * 3 + 1];
+          const dz = tz - positions[i * 3 + 2];
+
+          if (i % sampleStride === 0) {
+            totalDistSq += dx * dx + dy * dy + dz * dz;
+            sampledCount++;
+          }
+
+          const distMag = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          const settleFactor = Math.min(1, distMag * 3.5);
+          const breathe = (0.002 + 0.008 * settleFactor) * Math.sin(elapsed * 2.1 + i * 0.37);
+
+          positions[i * 3] += dx * 0.088 + breathe;
+          positions[i * 3 + 1] += dy * 0.088 + breathe;
+          positions[i * 3 + 2] += dz * 0.088;
+        }
+
+        // Color Rule: Orange (#FF5C00) during formation; transitions to Grey (#9CA3AF) once formed EXCEPT Sphere
+        const avgDist = Math.sqrt(totalDistSq / Math.max(1, sampledCount));
+        const isSettled = avgDist < 0.085 && scatterLevel < 0.14;
+        const targetColorBlend = (isSettled && shapeKey !== 'sphere') ? 1 : 0;
+        colorBlend += (targetColorBlend - colorBlend) * 0.065;
+        pointsMaterial.color.copy(ORANGE_COLOR).lerp(GREY_COLOR, colorBlend);
+
+        const hudTag = $('#hud-tag');
+        const hudText = $('#hud-text');
+        if (hudTag && hudText) {
+          const stateLabel = (shapeKey === 'sphere')
+            ? 'ORANGE LOCK'
+            : (colorBlend > 0.55 ? 'FORMED · GREY' : 'FORMING · ORANGE');
+          hudTag.classList.toggle('settled', colorBlend > 0.55 && shapeKey !== 'sphere');
+          hudText.textContent = `0${secIdx + 1} · ${SECTION_NAMES[secIdx]} — ${shapeMeta.label} [${stateLabel}]`;
+        }
+
+        geometry.attributes.position.needsUpdate = true;
+
+        const baseSpin = shapeKey === 'sphere' ? elapsed * 0.24 : Math.sin(elapsed * 0.55) * 0.20;
+        pointsMesh.rotation.y += (baseSpin + mouseX * 0.32 - pointsMesh.rotation.y) * 0.06;
+        pointsMesh.rotation.x += (mouseY * 0.22 - pointsMesh.rotation.x) * 0.06;
+
+        renderer.render(scene, camera);
+      })();
+    }
+
+    /* =========================================================================
+       4. GRAVITATIONAL SLINGSHOT — ORBITAL TRAJECTORY SIMULATION (CENTERED BODY)
+       ========================================================================= */
+    (function initSlingshotSimulation() {
+      const canvas = $('#slingshot-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const state = {
+        running: true,
+        mu: 2600,
+        vp: 1.35,
+        v0: 4.4,
+        angleDeg: -26,
+        planet: { x: 0, y: 0, r: 22 },
+        ship: { x: -150, y: 84, vx: 0, vy: 0 },
+        trail: [],
+        periapsis: Infinity,
+        dragging: false
+      };
+
+      function getViewportBounds() {
+        const w = Math.max(260, canvas.clientWidth || 500);
+        const h = Math.max(260, canvas.clientHeight || 360);
+        return { w, h, halfW: w / 2, halfH: h / 2 };
+      }
+
+      function resizeOrbitCanvas() {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        const { w, h } = getViewportBounds();
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeOrbitCanvas();
+      addEventListener('resize', () => {
+        resizeOrbitCanvas();
+        resetSimulation();
+      });
+
+      function resetSimulation(customStart = null) {
+        const { halfW, halfH } = getViewportBounds();
+        const rad = (state.angleDeg * Math.PI) / 180;
+        // Planet remains anchored at dead center (0, 0) in display space
+        state.planet.x = 0;
+        state.planet.y = 0;
+
+        if (customStart) {
+          state.ship.x = Math.max(-halfW + 18, Math.min(halfW - 18, customStart.x));
+          state.ship.y = Math.max(-halfH + 18, Math.min(halfH - 18, customStart.y));
+        } else {
+          state.ship.x = -Math.min(halfW * 0.76, 185);
+          state.ship.y = Math.min(halfH * 0.52, 92);
+        }
+
+        state.ship.vx = Math.cos(rad) * state.v0 * 24;
+        state.ship.vy = Math.sin(rad) * state.v0 * 24;
+        state.trail = [{ x: state.ship.x, y: state.ship.y }];
+        state.periapsis = Math.hypot(state.ship.x, state.ship.y);
+        updateOrbitTelemetry();
+      }
+
+      function computeAccel(sx, sy) {
+        const dx = -sx;
+        const dy = -sy;
+        const distSq = dx * dx + dy * dy;
+        const softening = 28 * 28;
+        const invR3 = 1 / Math.pow(distSq + softening, 1.5);
+        const scale = state.mu * 135;
+        return {
+          ax: dx * scale * invR3,
+          ay: dy * scale * invR3,
+          dist: Math.sqrt(distSq)
+        };
+      }
+
+      function stepPhysics(dt) {
+        const { halfW, halfH } = getViewportBounds();
+        const subSteps = 4;
+        const h = dt / subSteps;
+        const planetVx = state.vp * 24;
+
+        // Transform into planet's rest frame (v_rel = v_ship - v_planet) so planet stays centered at (0,0)
+        // while delivering true inertial-frame gravity assist +DeltaV
+        let relVx = state.ship.vx - planetVx;
+        let relVy = state.ship.vy;
+
+        for (let s = 0; s < subSteps; s++) {
+          const a0 = computeAccel(state.ship.x, state.ship.y);
+          state.ship.x += relVx * h + 0.5 * a0.ax * h * h;
+          state.ship.y += relVy * h + 0.5 * a0.ay * h * h;
+
+          const a1 = computeAccel(state.ship.x, state.ship.y);
+          relVx += 0.5 * (a0.ax + a1.ax) * h;
+          relVy += 0.5 * (a0.ay + a1.ay) * h;
+
+          if (a1.dist < state.periapsis) state.periapsis = a1.dist;
+        }
+
+        state.ship.vx = relVx + planetVx;
+        state.ship.vy = relVy;
+
+        state.trail.push({ x: state.ship.x, y: state.ship.y });
+        if (state.trail.length > 260) state.trail.shift();
+
+        if (Math.abs(state.ship.x) > halfW + 44 || Math.abs(state.ship.y) > halfH + 44) {
+          resetSimulation();
+        }
+      }
+
+      function updateOrbitTelemetry() {
+        const speedKms = Math.hypot(state.ship.vx, state.ship.vy) / 24;
+        const dv = speedKms - state.v0;
+        const r = Math.max(24, Math.hypot(state.ship.x, state.ship.y));
+        const ke = 0.5 * speedKms * speedKms;
+        const peMag = (state.mu * 0.012) / (r / 24);
+        const specEnergy = ke - peMag;
+
+        $('#sl-speed').textContent = speedKms.toFixed(2) + ' km/s';
+        const dvEl = $('#sl-dv');
+        dvEl.textContent = (dv >= 0 ? '+' : '') + dv.toFixed(2) + ' km/s';
+        dvEl.style.color = dv >= 0 ? '#FF5C00' : '#38BDF8';
+        $('#sl-peri').textContent = Math.round(state.periapsis) + ' Mm';
+        $('#sl-energy').textContent = specEnergy.toFixed(2) + ' MJ/kg';
+
+        const totalE = Math.max(0.01, ke + peMag);
+        $('#ke-fill').style.width = Math.min(92, Math.max(8, (ke / totalE) * 100)) + '%';
+        $('#pe-fill').style.width = Math.min(92, Math.max(8, (peMag / totalE) * 100)) + '%';
+      }
+
+      function drawOrbitScene() {
+        const { w, h } = getViewportBounds();
+        const cx = w / 2;
+        const cy = h / 2;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Background Cartesian grid centered on (cx, cy)
+        ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+        ctx.lineWidth = 1;
+        for (let gx = cx % 32; gx < w; gx += 32) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+        }
+        for (let gy = cy % 32; gy < h; gy += 32) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+        }
+
+        // Crosshair axes passing through centered massive body
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.beginPath();
+        ctx.moveTo(cx, 0); ctx.lineTo(cx, h);
+        ctx.moveTo(0, cy); ctx.lineTo(w, cy);
+        ctx.stroke();
+
+        const px = cx;
+        const py = cy;
+
+        // Gravitational well contour rings around centered planet
+        [44, 78, 118].forEach((rad, i) => {
+          ctx.beginPath();
+          ctx.arc(px, py, rad, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(255, 92, 0, ${0.20 - i * 0.05})`;
+          ctx.setLineDash([4, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        });
+
+        // Planet inertial drift velocity vector arrow
+        if (state.vp > 0.05) {
+          const arrowLen = 28 + state.vp * 16;
+          ctx.strokeStyle = '#38BDF8';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(px + arrowLen, py);
+          ctx.lineTo(px + arrowLen - 6, py - 4);
+          ctx.moveTo(px + arrowLen, py);
+          ctx.lineTo(px + arrowLen - 6, py + 4);
+          ctx.stroke();
+        }
+
+        // Centered Massive Body
+        const pGrad = ctx.createRadialGradient(px - 6, py - 6, 3, px, py, state.planet.r);
+        pGrad.addColorStop(0, '#FF8A3D');
+        pGrad.addColorStop(0.7, '#FF5C00');
+        pGrad.addColorStop(1, '#7C2D12');
+        ctx.fillStyle = pGrad;
+        ctx.beginPath();
+        ctx.arc(px, py, state.planet.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Spacecraft trajectory trail
+        if (state.trail.length > 1) {
+          for (let i = 1; i < state.trail.length; i++) {
+            const alpha = (i / state.trail.length) * 0.85;
+            ctx.strokeStyle = `rgba(255, 92, 0, ${alpha})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx + state.trail[i - 1].x, cy + state.trail[i - 1].y);
+            ctx.lineTo(cx + state.trail[i].x, cy + state.trail[i].y);
+            ctx.stroke();
+          }
+        }
+
+        // Spacecraft & instantaneous velocity vector
+        const sx = cx + state.ship.x;
+        const sy = cy + state.ship.y;
+
+        ctx.strokeStyle = '#4ADE80';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx + state.ship.vx * 0.34, sy + state.ship.vy * 0.34);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(sx, sy, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#FF5C00';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      // Pointer / Touch drag to reposition spacecraft
+      function getCanvasLocalPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left - rect.width / 2,
+          y: clientY - rect.top - rect.height / 2
+        };
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        state.dragging = true;
+        const p = getCanvasLocalPos(e);
+        resetSimulation(p);
+        drawOrbitScene();
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!state.dragging) return;
+        const p = getCanvasLocalPos(e);
+        resetSimulation(p);
+        drawOrbitScene();
+      });
+
+      addEventListener('pointerup', () => { state.dragging = false; });
+
+      // Controls & Sliders
+      const playBtn = $('#sl-play');
+      playBtn.addEventListener('click', () => {
+        state.running = !state.running;
+        playBtn.textContent = state.running ? 'Pause' : 'Resume';
+        playBtn.classList.toggle('on', state.running);
+        $('#sling-status').textContent = state.running ? 'RUNNING' : 'PAUSED';
+      });
+
+      $('#sl-step').addEventListener('click', () => {
+        state.running = false;
+        playBtn.textContent = 'Resume';
+        playBtn.classList.remove('on');
+        $('#sling-status').textContent = 'STEPPED';
+        stepPhysics(0.05);
+        updateOrbitTelemetry();
+        drawOrbitScene();
+      });
+
+      $('#sl-reset').addEventListener('click', () => {
+        resetSimulation();
+        drawOrbitScene();
+      });
+
+      function bindSlider(id, lblId, key, unit, fmt = v => v) {
+        const el = $(id);
+        el.addEventListener('input', () => {
+          state[key] = parseFloat(el.value);
+          $(lblId).textContent = fmt(state[key]) + unit;
+          resetSimulation();
+          drawOrbitScene();
+        });
+      }
+
+      bindSlider('#rng-v0', '#lbl-v0', 'v0', ' km/s', v => v.toFixed(1));
+      bindSlider('#rng-ang', '#lbl-ang', 'angleDeg', '°', v => Math.round(v));
+      bindSlider('#rng-mu', '#lbl-mu', 'mu', '', v => Math.round(v));
+      bindSlider('#rng-vp', '#lbl-vp', 'vp', ' km/s', v => v.toFixed(2));
+
+      const PRESETS = {
+        assist:  { v0: 4.4, angleDeg: -26, mu: 2600, vp: 1.35 },
+        capture: { v0: 3.1, angleDeg: -42, mu: 3900, vp: 0.0 },
+        brake:   { v0: 5.2, angleDeg: 24,  mu: 3100, vp: 1.50 }
+      };
+
+      $$('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          Object.assign(state, p);
+          $('#rng-v0').value = p.v0; $('#lbl-v0').textContent = p.v0.toFixed(1) + ' km/s';
+          $('#rng-ang').value = p.angleDeg; $('#lbl-ang').textContent = p.angleDeg + '°';
+          $('#rng-mu').value = p.mu; $('#lbl-mu').textContent = p.mu;
+          $('#rng-vp').value = p.vp; $('#lbl-vp').textContent = p.vp.toFixed(2) + ' km/s';
+          $$('[data-preset]').forEach(b => b.classList.toggle('on', b === btn));
+          resetSimulation();
+          drawOrbitScene();
+        });
+      });
+
+      resetSimulation();
+      (function orbitLoop() {
+        requestAnimationFrame(orbitLoop);
+        if (state.running && !state.dragging) {
+          stepPhysics(0.028);
+          updateOrbitTelemetry();
+        }
+        drawOrbitScene();
+      })();
+    })();
+
+    /* =========================================================================
+       5. DETERMINISTIC COMMAND & STATE MACHINE CONSOLE
+       ========================================================================= */
+    (function initCommandConsole() {
+      const outEl = $('#cli-output');
+      const formEl = $('#cli-form');
+      const inputEl = $('#cli-input');
+      const badgeEl = $('#cli-state-badge');
+      let fsmState = 'IDLE';
+
+      function setFsmState(next) {
+        fsmState = next;
+        badgeEl.textContent = 'STATE: ' + next;
+        $$('.fsm-node').forEach(node => {
+          node.classList.toggle('active', node.id === 'fsm-' + next);
+        });
+      }
+
+      function appendLine(text, cls = 'cli-line-muted') {
+        const div = document.createElement('div');
+        div.className = cls;
+        div.textContent = text;
+        outEl.appendChild(div);
+        outEl.scrollTop = outEl.scrollHeight;
+      }
+
+      function executeCommand(raw) {
+        const trimmed = raw.trim();
+        if (!trimmed) return;
+        appendLine('$ ' + trimmed, 'cli-line-cmd');
+
+        const tokens = trimmed.split(/\s+/);
+        const cmd = tokens[0].toLowerCase();
+        const args = tokens.slice(1);
+
+        if (cmd === 'help') {
+          appendLine('Commands: init | route <query> | eta <soc> <kw> <target> <capKwh> | verify | reset', 'cli-line-ok');
+        } else if (cmd === 'init') {
+          setFsmState('INITIALIZED');
+          appendLine('Runtime initialized. Bounded cache (100-cap) and telemetry guards armed.', 'cli-line-ok');
+        } else if (cmd === 'route') {
+          if (fsmState === 'IDLE') {
+            appendLine('Guard blocked transition: run `init` before routing queries.', 'cli-line-muted');
+            return;
+          }
+          setFsmState('COMPUTING');
+          const q = args.join(' ') || 'Sector 29 Hub';
+          const isInternal = /ecoplug|hub|sector|charger/i.test(q);
+          appendLine(`AST{cmd:"route", query:"${q}"} -> ${isInternal ? 'INTERNAL_DATASTORE (0 external API calls)' : 'PLACES_SERVICE (UUIDv4 + 5m TTL)'}`, 'cli-line-ok');
+        } else if (cmd === 'eta') {
+          if (fsmState === 'IDLE') {
+            appendLine('Guard blocked transition: run `init` before executing ETA solver.', 'cli-line-muted');
+            return;
+          }
+          setFsmState('COMPUTING');
+          const soc = parseFloat(args[0] || '42');
+          const kw = Math.max(0.5, parseFloat(args[1] || '28'));
+          const target = parseFloat(args[2] || '80');
+          const cap = parseFloat(args[3] || '54');
+          const eRem = Math.max(0, cap * ((target - soc) / 100));
+          const mins = Math.ceil((eRem / kw) * 60);
+          appendLine(`E_rem=${eRem.toFixed(2)} kWh | P_eff=${kw.toFixed(1)} kW -> T_rem=${mins} min`, 'cli-line-ok');
+        } else if (cmd === 'verify') {
+          if (fsmState !== 'COMPUTING') {
+            appendLine('Guard blocked transition: execute `route` or `eta` in COMPUTING state first.', 'cli-line-muted');
+            return;
+          }
+          setFsmState('VERIFIED');
+          appendLine('Deterministic invariants verified. State locked at VERIFIED.', 'cli-line-ok');
+        } else if (cmd === 'reset') {
+          setFsmState('IDLE');
+          appendLine('State machine reset to IDLE.', 'cli-line-muted');
+        } else {
+          appendLine(`Unknown token "${cmd}". Type "help" for valid grammar.`, 'cli-line-muted');
+        }
+      }
+
+      formEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        executeCommand(inputEl.value);
+        inputEl.value = '';
+      });
+
+      $$('[data-cmd]').forEach(btn => {
+        btn.addEventListener('click', () => executeCommand(btn.dataset.cmd));
+      });
+    })();
+
+    /* =========================================================================
+       6. DYNAMIC COMPLETION-TIME & LEDGER ENGINE (SANDBOX 1)
+       ========================================================================= */
+    let currentSoc = 24.0;
+    let deliveredKwh = 0.0;
+    let walletBalance = 800.0;
+    let nominalKw = 7.4;
+    let streamInterval = null;
+    const batteryCapacityKwh = 40.0;
+    const wsTerminal = $('#ws-terminal');
+
+    function logStream(msg) {
+      wsTerminal.innerHTML += '<br>' + msg;
+      wsTerminal.scrollTop = wsTerminal.scrollHeight;
+    }
+
+    function computeEffectivePower(soc, ratedKw) {
+      if (ratedKw <= 11) return ratedKw * (0.96 + rand() * 0.03);
+      if (soc < 55) return ratedKw * (0.93 + rand() * 0.04);
+      if (soc < 70) return ratedKw * (0.76 + rand() * 0.04);
+      return ratedKw * (0.48 + rand() * 0.05);
+    }
+
+    function renderTelemetry() {
+      const pEff = streamInterval ? computeEffectivePower(currentSoc, nominalKw) : 0;
+      $('#val-soc').textContent = currentSoc.toFixed(1) + '%';
+      $('#bar-fill').style.width = currentSoc + '%';
+      $('#val-kwh').textContent = deliveredKwh.toFixed(2);
+      $('#val-wal').textContent = '₹' + Math.round(walletBalance);
+      $('#val-pw').textContent = pEff.toFixed(1) + ' kW';
+
+      if (streamInterval && currentSoc < 80 && pEff > 0.1) {
+        const eRem = batteryCapacityKwh * ((80 - currentSoc) / 100);
+        const minsLeft = Math.ceil((eRem / pEff) * 60);
+        $('#val-eta').textContent = minsLeft + 'm';
+      } else {
+        $('#val-eta').textContent = '—';
+      }
+    }
+
+    function stopStream() {
+      clearInterval(streamInterval);
+      streamInterval = null;
+      streamRunning = false;
+      $('#btn-stream').textContent = 'Open WebSocket Session';
+      $('#ws-badge').textContent = 'IDLE';
+      renderTelemetry();
+    }
+
+    function tickTelemetry() {
+      if (currentSoc >= 80) {
+        stopStream();
+        logStream('state: TARGET_REACHED | {"soc":80.0,"status":"COMPLETED"}');
+        return;
+      }
+      const pEff = computeEffectivePower(currentSoc, nominalKw);
+      const stepKwh = (pEff * 0.5 / 3600) * 18;
+      deliveredKwh += stepKwh;
+      currentSoc = Math.min(80, currentSoc + (stepKwh / batteryCapacityKwh) * 100);
+      walletBalance -= stepKwh * 18;
+
+      if (walletBalance <= 0) {
+        walletBalance = 0;
+        stopStream();
+        logStream('state: LEDGER_GUARD_STOP | {"reason":"insufficient_balance"}');
+        return;
+      }
+
+      const eRem = batteryCapacityKwh * ((80 - currentSoc) / 100);
+      const etaMin = Math.ceil((eRem / pEff) * 60);
+      logStream(`frame: telemetry | {"soc":${currentSoc.toFixed(1)},"p_eff":${pEff.toFixed(1)},"eta_min":${etaMin}}`);
+      renderTelemetry();
+    }
+
+    $('#btn-stream').addEventListener('click', () => {
+      if (streamInterval) {
+        stopStream();
+        logStream('state: PAUSED_BY_CLIENT');
+      } else {
+        streamInterval = setInterval(tickTelemetry, 500);
+        streamRunning = true;
+        $('#btn-stream').textContent = 'Pause Stream';
+        $('#ws-badge').textContent = 'STREAMING';
+        logStream('handshake: backend_authoritative_ws_connected');
+        renderTelemetry();
+      }
+    });
+
+    $('#btn-reset').addEventListener('click', () => {
+      stopStream();
+      currentSoc = 24.0;
+      deliveredKwh = 0.0;
+      walletBalance = 800.0;
+      wsTerminal.innerHTML = 'state: RESET | session buffers cleared';
+      renderTelemetry();
+    });
+
+    $$('[data-kw]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        nominalKw = parseFloat(btn.dataset.kw);
+        $$('[data-kw]').forEach(b => b.classList.toggle('on', b === btn));
+        renderTelemetry();
+      });
+    });
+
+    $$('[data-topup]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const amt = parseFloat(btn.dataset.topup);
+        walletBalance += amt;
+        logStream(`ledger: server_verified_credit | {"amount":${amt},"new_balance":${Math.round(walletBalance)}}`);
+        renderTelemetry();
+      });
+    });
+
+    renderTelemetry();
+
+    /* =========================================================================
+       7. BOUNDED DUAL-SEARCH CACHE PIPELINE (SANDBOX 2)
+       ========================================================================= */
+    let keystrokes = 0;
+    let internalOrCacheHits = 0;
+    let externalPlacesCalls = 0;
+    let debounceTimer = null;
+    const boundedCache = new Map();
+    const CACHE_MAX_ENTRIES = 100;
+    let currentUuidToken = 'uuid-v4-' + Math.random().toString(16).slice(2, 10);
+
+    function pulseNode(idx, ms = 450) {
+      const node = $('#pn-' + idx);
+      if (!node) return;
+      node.classList.add('hot');
+      setTimeout(() => node.classList.remove('hot'), ms);
+    }
+
+    function updateSearchMetrics() {
+      $('#st-keys').textContent = keystrokes;
+      $('#st-internal').textContent = internalOrCacheHits;
+      $('#st-external').textContent = externalPlacesCalls;
+      $('#cache-cap').textContent = `${boundedCache.size} / ${CACHE_MAX_ENTRIES}`;
+      $('#uuid-val').textContent = currentUuidToken;
+    }
+
+    function processSearchQuery(rawVal) {
+      keystrokes++;
+      pulseNode(0, 220);
+      clearTimeout(debounceTimer);
+      pulseNode(1, 500);
+      updateSearchMetrics();
+
+      const q = rawVal.trim().toLowerCase();
+      if (q.length < 3) {
+        $('#pipe-log').textContent = 'Minimum threshold guard (< 3 chars): external request skipped.';
+        return;
+      }
+
+      debounceTimer = setTimeout(() => {
+        pulseNode(2, 520);
+        const isInternalDomain = /ecoplug|hub|sector|station|charger/.test(q);
+        if (isInternalDomain) {
+          internalOrCacheHits++;
+          $('#pipe-log').textContent = `Intent router matched "${q}" -> Served directly from internal station datastore (0 Places API calls).`;
+          updateSearchMetrics();
+          return;
+        }
+
+        if (boundedCache.has(q)) {
+          internalOrCacheHits++;
+          $('#pipe-log').textContent = `5-min TTL cache HIT for "${q}" -> Returned immediately from bounded memory without external request.`;
+          updateSearchMetrics();
+          return;
+        }
+
+        if (boundedCache.size >= CACHE_MAX_ENTRIES) {
+          const oldestKey = boundedCache.keys().next().value;
+          boundedCache.delete(oldestKey);
+        }
+        boundedCache.set(q, Date.now());
+        externalPlacesCalls++;
+        currentUuidToken = 'uuid-v4-' + Math.random().toString(16).slice(2, 10);
+
+        setTimeout(() => pulseNode(3, 650), 220);
+        $('#pipe-log').textContent = `Cache miss -> 1 Places API call for "${q}" with session token ${currentUuidToken}, stored in 100-entry bounded cache.`;
+        updateSearchMetrics();
+      }, 500);
+    }
+
+    const searchInput = $('#search-input');
+    searchInput.addEventListener('input', (e) => processSearchQuery(e.target.value));
+    $$('[data-q]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        searchInput.value = btn.dataset.q;
+        processSearchQuery(btn.dataset.q);
+      });
+    });
+    updateSearchMetrics();
+
+    /* =========================================================================
+       8. PRODUCTION SYSTEMS (5 APPS, CUSTOM PREVIEWS & ARCHITECTURE DRAWER)
+       ========================================================================= */
+    const APPS = [
+      {
+        name: 'Ecoplug — Consumer EV Charging Platform',
+        shortTitle: 'Ecoplug Charging App',
+        pkg: 'com.eeil.ecoplug',
+        scale: '15,000+ Users · Play & App Store',
+        cat: 'rt pay',
+        icon: 'i-bolt',
+        featured: true,
+        playUrl: 'https://play.google.com/store/apps/details?id=com.eeil.ecoplug',
+        appStoreUrl: 'https://apps.apple.com/in/app/ecoplug-charge-your-ev/id6478852414',
+        tags: ['Flutter', 'Dart', 'WebSockets', 'OCPP', 'Google Maps', 'Mapbox', 'PhonePe'],
+        summary: 'Cross-platform consumer platform with 15,000+ users synchronizing live OCPP hardware state over WebSockets, bounded dual-search station discovery, dynamic completion-time estimation, and cross-platform transaction workflows.',
+        bullets: [
+          'Real-time WebSocket synchronization for connector status, energy delivery, power output, and session start/stop',
+          '500ms-debounced, 100-entry bounded dual-search cache routing EV-station intent to internal datastore',
+          'Dynamic completion-time estimation from live SoC, delivered energy, and rolling power telemetry'
+        ],
+        screens: [
+          {
+            tab: '01 Discovery & Dual-Search',
+            title: 'Bounded Dual-Search & Map Discovery',
+            desc: 'Combines Google Maps, Mapbox, and Google Places with a 500ms debounce, UUID v4 session tokens, 5-minute TTL cache, and internal datastore routing.',
+            metrics: ['100-Cap Cache', '500ms Debounce'],
+            bars: [78, 92, 65]
+          },
+          {
+            tab: '02 Live Session Telemetry',
+            title: 'Backend-Authoritative Session Sync',
+            desc: 'Synchronizes live OCPP charger state over WebSockets, displaying current SoC, active kW power output, delivered energy, and dynamic ETA.',
+            metrics: ['WebSocket Sync', 'Dynamic ETA'],
+            bars: [88, 74, 95]
+          },
+          {
+            tab: '03 Wallet & Transactions',
+            title: 'Transaction State Machine & Ledger',
+            desc: 'Coordinates PhonePe payment initiation, backend transaction verification, wallet balance synchronization, and managed vehicles/RFID cards.',
+            metrics: ['PhonePe SDK', 'Verified Ledger'],
+            bars: [90, 84, 70]
+          }
+        ],
+        archLayers: [
+          { label: 'Presentation & State Layer', detail: 'Flutter · Service & Provider Separation' },
+          { label: 'Real-Time & Discovery Layer', detail: 'WebSockets · Bounded 100-Cap Cache · Maps/Mapbox' },
+          { label: 'Backend & Hardware Infrastructure', detail: 'REST APIs · OCPP Session State · PhonePe Verification' }
+        ],
+        challenges: [
+          'Maintained backend-authoritative session state over WebSockets so mobile UI never diverges from physical charger hardware.',
+          'Controlled external Google Places API usage via 500ms debouncing, UUID v4 session tokens, and a bounded 100-entry cache.',
+          'Executed backward-compatible API migrations and cross-platform payment SDK compatibility checks across Android and iOS.'
+        ]
+      },
+      {
+        name: 'EEIL Insights — Charger Owner Analytics & Ledger',
+        shortTitle: 'EEIL Insights',
+        pkg: 'com.eeil.ecoplug_rent',
+        scale: '~1-Week Delivery · Play & App Store',
+        cat: 'pay rt',
+        icon: 'i-chart',
+        playUrl: 'https://play.google.com/store/apps/details?id=com.eeil.ecoplug_rent',
+        appStoreUrl: 'https://apps.apple.com/in/app/eeil-insights/id6745764964',
+        tags: ['Flutter', 'Dart', 'REST APIs', 'Financial Workflows'],
+        summary: 'Cross-platform business analytics and transactional ledger application built and shipped in approximately one week for charger owners to track daily utilization, revenue, and bank withdrawals.',
+        bullets: [
+          'Delivered end-to-end from requirements through store deployment in ~1 week',
+          'Daily transaction visibility, charging-record audit logs, and revenue analytics',
+          'Self-service bank-account withdrawal and charging-wallet transfer workflows'
+        ],
+        screens: [
+          {
+            tab: '01 Revenue Telemetry',
+            title: 'Daily Earnings & Session Aggregation',
+            desc: 'Aggregates per-session energy dispensed and net revenue across owned charging assets.',
+            metrics: ['Daily Logs', 'Asset Telemetry'],
+            bars: [82, 94, 76]
+          },
+          {
+            tab: '02 Payout & Transfers',
+            title: 'Bank Withdrawal & Wallet Transfers',
+            desc: 'Coordinates ledger balance validation with bank payout requests and wallet transfers.',
+            metrics: ['Bank Payouts', 'Ledger Audit'],
+            bars: [91, 80, 86]
+          }
+        ],
+        archLayers: [
+          { label: 'Client Domain Layer', detail: 'Flutter · Typed Financial Models' },
+          { label: 'Settlement & Analytics APIs', detail: 'REST Endpoints · Ledger Reconciliation' }
+        ],
+        challenges: [
+          'Architected, tested, and published the complete cross-platform application within a compressed ~1-week delivery window.',
+          'Ensured strict ledger consistency across session earnings history, wallet transfers, and bank withdrawal requests.'
+        ]
+      },
+      {
+        name: 'EEIL Connect — Partner, KYC & Equipment Marketplace',
+        shortTitle: 'EEIL Connect',
+        pkg: 'com.eeil.connect',
+        scale: '200+ API Endpoints · Play & App Store',
+        cat: 'ops pay',
+        icon: 'i-shield',
+        playUrl: 'https://play.google.com/store/apps/details?id=com.eeil.connect',
+        appStoreUrl: 'https://apps.apple.com/in/app/eeil-connect/id6744188055',
+        tags: ['Flutter', 'REST APIs (200+)', 'Deep Linking', 'Auth & KYC'],
+        summary: 'Large-scale B2B partner and sales application integrating 200+ backend API endpoints across OTP/Google authentication, referral deep linking, KYC pipelines, equipment marketplace, and dual wallets.',
+        bullets: [
+          'Engineered features within a modular codebase orchestrating 200+ REST API integrations',
+          'OTP & Google Sign-In authentication paired with referral deep-link attribution',
+          'AC/DC charging equipment marketplace, KYC/bank verification, and dual EVCS/incentive wallets'
+        ],
+        screens: [
+          {
+            tab: '01 Auth & Deep Links',
+            title: 'OTP / Google Auth & Referral Attribution',
+            desc: 'Handles secure sign-in flows and routes incoming referral deep links to partner onboarding.',
+            metrics: ['200+ APIs', 'Deep Links'],
+            bars: [85, 79, 92]
+          },
+          {
+            tab: '02 KYC & Dual Wallets',
+            title: 'Verification Pipelines & Incentive Payouts',
+            desc: 'Manages multi-step KYC, bank verification, and EVCS/incentive wallet payout workflows.',
+            metrics: ['KYC Pipeline', 'Dual Wallets'],
+            bars: [90, 88, 74]
+          }
+        ],
+        archLayers: [
+          { label: 'Modular Feature Modules', detail: 'Auth · Marketplace · CRM · KYC · Wallets' },
+          { label: 'API & Deep-Link Gateway', detail: '200+ REST Endpoints · URI Routing' }
+        ],
+        challenges: [
+          'Maintained clean service boundaries and predictable async state across a large multi-domain codebase with 200+ API endpoints.',
+          'Implemented reliable referral deep-link attribution and multi-stage KYC and bank-detail validation.'
+        ]
+      },
+      {
+        name: 'EEIL Associate — Dealer & Partner Operations',
+        shortTitle: 'EEIL Associate',
+        pkg: 'com.eeil.associate',
+        scale: 'B2B Dealer Operations · Play & App Store',
+        cat: 'ops',
+        icon: 'i-cube',
+        playUrl: 'https://play.google.com/store/apps/details?id=com.eeil.connect',
+        appStoreUrl: 'https://apps.apple.com/in/developer/ecoplug-energy-india-limited/id1734394916',
+        tags: ['Flutter', 'Dart', 'REST APIs', 'Order Workflows'],
+        summary: 'Dedicated dealer and partner operations application streamlining onboarding, business request lifecycles, and B2B order management.',
+        bullets: [
+          'Structured dealer onboarding and partner profile verification workflows',
+          'End-to-end business request submission and order lifecycle tracking',
+          'Separated domain logic cleanly from internal employee tooling'
+        ],
+        screens: [
+          {
+            tab: '01 Dealer Onboarding',
+            title: 'Partner Registration & Requests',
+            desc: 'Guides dealers through structured onboarding and operational request submission.',
+            metrics: ['Partner Flows', 'State Tracking'],
+            bars: [76, 89, 82]
+          },
+          {
+            tab: '02 Order Lifecycle',
+            title: 'Business Request & Order Tracking',
+            desc: 'Synchronizes order approval states and fulfillment updates from backend APIs.',
+            metrics: ['REST Sync', 'Order Audit'],
+            bars: [84, 91, 77]
+          }
+        ],
+        archLayers: [
+          { label: 'Dealer Presentation Layer', detail: 'Flutter · Modular Workflow Views' },
+          { label: 'Partner Operations Backend', detail: 'REST APIs · Order State Transitions' }
+        ],
+        challenges: [
+          'Built clear multi-step dealer onboarding and order-tracking state flows backed by REST APIs.'
+        ]
+      },
+      {
+        name: 'EEIL Employee — Field Operations & Site Survey System',
+        shortTitle: 'EEIL Employee',
+        pkg: 'com.ecoplug_business',
+        scale: 'Enterprise Field Ops · Play & App Store',
+        cat: 'ops rt',
+        icon: 'i-pin',
+        playUrl: 'https://play.google.com/store/apps/details?id=com.ecoplug_business',
+        appStoreUrl: 'https://apps.apple.com/in/app/eeil-employee/id6743248447',
+        tags: ['Flutter', 'REST APIs', 'Location Services', 'Enterprise Ops'],
+        summary: 'Internal enterprise operations and site-surveyor application supporting daily attendance reporting, installation site finalization, electricity connection feasibility, and government tender documentation.',
+        bullets: [
+          'Surveyor workflows for evaluating and finalizing charging installation sites',
+          'Government tender documentation, site specifications, and grid connection checklists',
+          'Daily operational reporting and cross-platform store release maintenance'
+        ],
+        screens: [
+          {
+            tab: '01 Site Survey Engine',
+            title: 'Installation Feasibility & Grid Specs',
+            desc: 'Captures structured surveyor assessments, electricity connection requirements, and site coordinates.',
+            metrics: ['Site Surveys', 'Grid Specs'],
+            bars: [87, 81, 93]
+          },
+          {
+            tab: '02 Tender & Reporting',
+            title: 'Government Tender Docs & Daily Logs',
+            desc: 'Supports tender documentation workflows and daily field activity reporting.',
+            metrics: ['Tender Docs', 'Daily Ops'],
+            bars: [80, 90, 85]
+          }
+        ],
+        archLayers: [
+          { label: 'Field Surveyor UI', detail: 'Structured Forms · Location Services' },
+          { label: 'Enterprise Operations API', detail: 'REST Endpoints · Document & Report Sync' }
+        ],
+        challenges: [
+          'Modeled complex multi-stage site-survey and government tender requirements into reliable mobile reporting workflows.'
+        ]
+      }
+    ];
+
+    function renderAppCardCanvas(canvas, idx) {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const w = 440, h = 230;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const g = canvas.getContext('2d');
+      g.scale(dpr, dpr);
+
+      g.fillStyle = '#09090C';
+      g.fillRect(0, 0, w, h);
+
+      g.strokeStyle = 'rgba(255,255,255,0.035)';
+      g.lineWidth = 1;
+      for (let x = 24; x < w; x += 28) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+      for (let y = 24; y < h; y += 28) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+
+      const cardBox = (x, y, bw, bh, fill = '#131319', stroke = 'rgba(255,255,255,0.10)') => {
+        g.fillStyle = fill;
+        g.strokeStyle = stroke;
+        g.beginPath();
+        g.roundRect(x, y, bw, bh, 10);
+        g.fill();
+        g.stroke();
+      };
+
+      g.font = '600 10px "JetBrains Mono", monospace';
+
+      if (idx === 0) {
+        cardBox(22, 54, 185, 152);
+        g.strokeStyle = 'rgba(255,92,0,0.4)';
+        g.beginPath();
+        g.moveTo(42, 175); g.quadraticCurveTo(105, 118, 182, 84);
+        g.stroke();
+        [[64, 154], [116, 124], [164, 94]].forEach(([px, py], k) => {
+          g.fillStyle = k === 1 ? '#FF5C00' : '#E4E4E7';
+          g.beginPath(); g.arc(px, py, k === 1 ? 6 : 4.5, 0, Math.PI * 2); g.fill();
+        });
+        g.fillStyle = '#9E9EA9';
+        g.fillText('100-CAP BOUNDED CACHE', 34, 74);
+
+        cardBox(220, 54, 198, 152, '#14141A', 'rgba(255,92,0,0.36)');
+        g.strokeStyle = '#25252E';
+        g.lineWidth = 7;
+        g.beginPath(); g.arc(274, 126, 30, 0, Math.PI * 2); g.stroke();
+        g.strokeStyle = '#FF5C00';
+        g.beginPath(); g.arc(274, 126, 30, -Math.PI / 2, Math.PI * 0.85); g.stroke();
+        g.lineWidth = 1;
+        g.fillStyle = '#FFFFFF';
+        g.font = '700 13px Inter, sans-serif';
+        g.fillText('68%', 260, 131);
+        g.font = '600 10px "JetBrains Mono", monospace';
+        g.fillStyle = '#FF5C00';
+        g.fillText('WS STREAM · OCPP', 316, 86);
+        g.fillStyle = '#E4E4E7';
+        g.fillText('P_eff: 48.2 kW', 316, 112);
+        g.fillText('T_rem: 14 min', 316, 134);
+        g.fillStyle = '#4ADE80';
+        g.fillText('TXN: VERIFIED', 316, 160);
+      } else if (idx === 1) {
+        cardBox(22, 54, 240, 152);
+        [44, 72, 58, 96, 82, 112].forEach((bh, k) => {
+          g.fillStyle = k === 5 ? '#FF5C00' : 'rgba(255,255,255,0.16)';
+          g.beginPath(); g.roundRect(40 + k * 34, 188 - bh, 22, bh, 4); g.fill();
+        });
+        cardBox(276, 54, 142, 152, '#14141A', 'rgba(255,92,0,0.35)');
+        g.fillStyle = '#9E9EA9'; g.fillText('LEDGER PAYOUT', 290, 82);
+        g.fillStyle = '#FFFFFF'; g.font = '700 16px Inter, sans-serif';
+        g.fillText('₹48,920', 290, 112);
+        g.font = '600 10px "JetBrains Mono", monospace';
+        g.fillStyle = '#4ADE80'; g.fillText('IMPS SETTLEMENT', 290, 148);
+      } else if (idx === 2) {
+        cardBox(22, 54, 396, 152);
+        ['01 AUTH / OTP', '02 DEEP LINK', '03 KYC CHECK', '04 DUAL WALLET'].forEach((lbl, k) => {
+          const bx = 36 + k * 94;
+          cardBox(bx, 88, 84, 84, k === 2 ? 'rgba(255,92,0,0.14)' : '#181820', k === 2 ? '#FF5C00' : 'rgba(255,255,255,0.12)');
+          g.fillStyle = '#FFFFFF';
+          g.fillText(lbl.split(' ')[0], bx + 10, 112);
+          g.fillStyle = '#A1A1AA';
+          g.fillText(lbl.split(' ').slice(1).join(' '), bx + 10, 134);
+        });
+      } else if (idx === 3) {
+        cardBox(22, 54, 396, 152);
+        ['DEALER ONBOARDING', 'EQUIPMENT REQUESTS', 'ORDER STATE TRACKING'].forEach((row, k) => {
+          const ry = 72 + k * 42;
+          cardBox(38, ry, 364, 32, '#17171F');
+          g.fillStyle = '#E4E4E7'; g.fillText(row, 52, ry + 20);
+          g.fillStyle = k === 0 ? '#4ADE80' : '#FF5C00';
+          g.fillText(k === 0 ? 'VERIFIED' : 'SYNCED', 330, ry + 20);
+        });
+      } else {
+        cardBox(22, 54, 210, 152);
+        g.strokeStyle = 'rgba(255,92,0,0.45)';
+        g.beginPath(); g.arc(127, 130, 46, 0, Math.PI * 2); g.stroke();
+        g.beginPath(); g.arc(127, 130, 22, 0, Math.PI * 2); g.stroke();
+        g.fillStyle = '#FF5C00'; g.beginPath(); g.arc(127, 130, 5, 0, Math.PI * 2); g.fill();
+        cardBox(246, 54, 172, 152);
+        g.fillStyle = '#FF5C00'; g.fillText('SITE SURVEY', 262, 84);
+        g.fillStyle = '#E4E4E7'; g.fillText('Grid Load: OK', 262, 112);
+        g.fillText('Tender Docs: 04', 262, 136);
+        g.fillStyle = '#4ADE80'; g.fillText('Report Synced', 262, 164);
+      }
+    }
+
+    const FILTER_TABS = [
+      ['all', 'All Systems (5)'],
+      ['rt', 'Real-Time & Telemetry'],
+      ['pay', 'Transactions & Ledgers'],
+      ['ops', 'Enterprise & Operations']
+    ];
+
+    const filterBar = $('#filter-bar');
+    const filterInd = $('#filter-ind');
+
+    function moveFilterIndicator(btn) {
+      if (!btn || !filterInd) return;
+      filterInd.style.left = btn.offsetLeft + 'px';
+      filterInd.style.width = btn.offsetWidth + 'px';
+    }
+
+    FILTER_TABS.forEach(([key, label], idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'fp' + (idx === 0 ? ' on' : '');
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        $$('.fp', filterBar).forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        moveFilterIndicator(btn);
+        $$('.app-card').forEach(card => {
+          const show = key === 'all' || card.dataset.cat.includes(key);
+          card.classList.toggle('hide', !show);
+        });
+      });
+      filterBar.appendChild(btn);
+    });
+
+    setTimeout(() => moveFilterIndicator($('.fp.on', filterBar)), 120);
+    addEventListener('resize', () => moveFilterIndicator($('.fp.on', filterBar)));
+
+    const drawer = $('#drawer');
+    const drawerBackdrop = $('#drawer-backdrop');
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    drawerBackdrop.addEventListener('click', closeDrawer);
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    function openAppDrawer(app) {
+      let activeScreenIdx = 0;
+
+      const renderDrawerContent = () => {
+        const scr = app.screens[activeScreenIdx];
+        drawer.innerHTML = `
+          <div class="dr-top">
+            <span style="font-family:var(--mono);font-size:11px;color:var(--acc)">SYSTEM ARCHITECTURE &amp; SCREEN INSPECTOR</span>
+            <button class="dr-close" id="dr-close-btn">✕ Close</button>
+          </div>
+
+          <h3 style="font-size:21px;font-weight:800;letter-spacing:-0.02em;margin-bottom:6px">${app.name}</h3>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--dim)">${app.pkg} · ${app.scale}</div>
+
+          <div class="store-links-row">
+            <a class="store-ext-btn" href="${app.playUrl}" target="_blank" rel="noopener">
+              <svg class="ico" style="color:var(--acc)"><use href="#i-playstore"/></svg>
+              <span>Google Play Store</span>
+              <svg class="ico" style="width:13px;height:13px;color:var(--dim)"><use href="#i-ext"/></svg>
+            </a>
+            <a class="store-ext-btn" href="${app.appStoreUrl}" target="_blank" rel="noopener">
+              <svg class="ico" style="color:var(--acc)"><use href="#i-appstore"/></svg>
+              <span>Apple App Store</span>
+              <svg class="ico" style="width:13px;height:13px;color:var(--dim)"><use href="#i-ext"/></svg>
+            </a>
+          </div>
+
+          <p style="font-size:14px;color:var(--mu);line-height:1.65">${app.summary}</p>
+
+          <div class="screen-inspector">
+            <div class="screen-tabs">
+              ${app.screens.map((s, idx) => `
+                <button class="scr-tab ${idx === activeScreenIdx ? 'on' : ''}" data-sidx="${idx}">${s.tab}</button>
+              `).join('')}
+            </div>
+
+            <div class="device-stage">
+              <div class="phone-mockup">
+                <div class="phone-island"></div>
+                <div class="phone-screen-body">
+                  <div>
+                    <div style="font-family:var(--mono);font-size:9.5px;color:var(--acc);margin-bottom:4px">${app.shortTitle.toUpperCase()}</div>
+                    <div style="font-size:12.5px;font-weight:700;color:#fff;line-height:1.3">${scr.title}</div>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;gap:8px;margin:10px 0">
+                    ${scr.bars.map((val, bi) => `
+                      <div style="background:#1A1A22;padding:7px;border-radius:8px;border:1px solid rgba(255,255,255,0.06)">
+                        <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:#A1A1AA;margin-bottom:4px">
+                          <span>MODULE 0${bi + 1}</span><span>${val}%</span>
+                        </div>
+                        <div style="height:5px;background:#0B0B0F;border-radius:99px;overflow:hidden">
+                          <div style="height:100%;width:${val}%;background:${bi === 0 ? '#FF5C00' : '#71717A'}"></div>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  <div style="display:flex;gap:4px;flex-wrap:wrap">
+                    ${scr.metrics.map(m => `<span style="font-family:var(--mono);font-size:9px;padding:3px 6px;border-radius:5px;background:rgba(255,92,0,0.16);color:#FF5C00">${m}</span>`).join('')}
+                  </div>
+                </div>
+                <div class="phone-home"></div>
+              </div>
+
+              <div class="screen-spec-box">
+                <h5>${scr.title}</h5>
+                <p>${scr.desc}</p>
+                <div class="tags">
+                  ${scr.metrics.map(m => `<span class="tg">${m}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--acc);margin-top:16px">Layered Architecture</div>
+          <div class="arch-diagram">
+            ${app.archLayers.map((layer, li) => `
+              <div class="arch-node">
+                <strong>${layer.label}</strong>
+                <span>${layer.detail}</span>
+              </div>
+              ${li < app.archLayers.length - 1 ? '<div class="arch-arrow">⇅ Async Contract / State Sync ⇅</div>' : ''}
+            `).join('')}
+          </div>
+
+          <div style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--acc);margin-top:16px">Engineering Decisions &amp; Problem-Solving</div>
+          <ul>
+            ${app.challenges.map(c => `<li>${c}</li>`).join('')}
+          </ul>
+        `;
+
+        $('#dr-close-btn', drawer).addEventListener('click', closeDrawer);
+        $$('.scr-tab', drawer).forEach(tabBtn => {
+          tabBtn.addEventListener('click', () => {
+            activeScreenIdx = parseInt(tabBtn.dataset.sidx, 10);
+            renderDrawerContent();
+          });
+        });
+      };
+
+      renderDrawerContent();
+      drawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    const appsGrid = $('#apps-grid');
+    APPS.forEach((app, idx) => {
+      const card = document.createElement('article');
+      card.className = 'app-card rv' + (app.featured ? ' featured' : '');
+      card.dataset.cat = app.cat;
+      card.style.transitionDelay = (idx * 0.08) + 's';
+
+      card.innerHTML = `
+        <div class="app-vis">
+          <div class="vis-topbar">
+            <div class="app-emblem">
+              <span class="app-emblem-mark" style="background:var(--acc)">
+                <svg class="ico" style="width:13px;height:13px"><use href="#${app.icon}"/></svg>
+              </span>
+              <span>${app.shortTitle}</span>
+            </div>
+            <div class="store-pills">
+              <span class="store-pill"><svg class="ico" style="width:11px;height:11px;color:var(--acc)"><use href="#i-playstore"/></svg>Play</span>
+              <span class="store-pill"><svg class="ico" style="width:11px;height:11px;color:var(--acc)"><use href="#i-appstore"/></svg>iOS</span>
+            </div>
+          </div>
+          <canvas></canvas>
+        </div>
+        <div class="app-body">
+          <div>
+            <div class="app-meta-row">
+              <span>${app.pkg}</span>
+              <span class="app-scale-tag">${app.scale}</span>
+            </div>
+            <h3>${app.name}</h3>
+            <p>${app.summary}</p>
+            <ul class="feature-bullets">
+              ${app.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+            <div class="tags">${app.tags.map(t => `<span class="tg">${t}</span>`).join('')}</div>
+          </div>
+          <div class="app-footer-bar">
+            <span class="inspect-link">
+              <span>Inspect Screens &amp; Architecture</span>
+              <svg class="ico"><use href="#i-arrow-r"/></svg>
+            </span>
+            <span class="screen-count-hint">${app.screens.length} Screens · Architecture</span>
+          </div>
+        </div>
+      `;
+
+      renderAppCardCanvas(card.querySelector('canvas'), idx);
+      card.addEventListener('mouseenter', () => { hoveredAppIdx = idx; });
+      card.addEventListener('mouseleave', () => { hoveredAppIdx = -1; });
+      card.addEventListener('click', () => openAppDrawer(app));
+      appsGrid.appendChild(card);
+    });
+
+    /* =========================================================================
+       9. ENGINEERING WORKFLOW (GSAP SCROLLTRIGGER)
+       ========================================================================= */
+    const WORKFLOW_STEPS = [
+      {
+        num: '01',
+        title: 'Problem & Constraints',
+        icon: 'i-search',
+        desc: 'Analyze real-world bottlenecks—external API billing rates, fluctuating hardware telemetry, or cross-platform SDK constraints—before writing UI code.'
+      },
+      {
+        num: '02',
+        title: 'Architecture & State Modeling',
+        icon: 'i-layers',
+        desc: 'Separate presentation, state providers, and service layers with deterministic finite-state machines and backend-authoritative contracts.'
+      },
+      {
+        num: '03',
+        title: 'Optimization & Hardening',
+        icon: 'i-cpu',
+        desc: 'Apply bounded caches, request debouncing, numerical stability guards, and graceful recovery for interrupted network or transaction flows.'
+      },
+      {
+        num: '04',
+        title: 'Release & Production Triage',
+        icon: 'i-rocket',
+        desc: 'Manage dual-store deployments on Google Play and App Store Connect with crash monitoring, backward-compatible migrations, and live diagnostics.'
+      }
+    ];
+
+    const stepsWrap = $('#steps-wrap');
+    WORKFLOW_STEPS.forEach(s => {
+      stepsWrap.insertAdjacentHTML('beforeend', `
+        <div class="step-card">
+          <div class="step-node"><svg class="ico"><use href="#${s.icon}"/></svg></div>
+          <div class="step-num">STEP ${s.num}</div>
+          <h3>${s.title}</h3>
+          <p>${s.desc}</p>
+        </div>
+      `);
+    });
+
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.to('#progress-line', {
+        scaleX: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#steps-wrap',
+          start: 'top 75%',
+          end: 'bottom 60%',
+          scrub: 1
+        }
+      });
+
+      gsap.from('.step-card', {
+        opacity: 0,
+        y: 36,
+        duration: 0.8,
+        stagger: 0.14,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '#steps-wrap', start: 'top 84%' }
+      });
+    }
+
+    /* =========================================================================
+       10. TECH STACK MATRIX & INDIVIDUAL IDENTITY MORPHING
+       ========================================================================= */
+    const SKILL_GROUPS = {
+      'Languages & Data': [
+        { name: 'Dart', shape: 'dart', icon: 'i-code' },
+        { name: 'JavaScript', shape: 'javascript', icon: 'i-code' },
+        { name: 'Python', shape: 'python', icon: 'i-code' },
+        { name: 'SQL', shape: 'sql', icon: 'i-layers' },
+        { name: 'JSON Serialization', shape: 'restapi', icon: 'i-code' }
+      ],
+      'Algorithms & Problem-Solving': [
+        { name: 'Data Structures & Algorithms', shape: 'dsa', icon: 'i-layers' },
+        { name: 'System Design', shape: 'sysdesign', icon: 'i-cube' },
+        { name: 'OOPs', shape: 'oops', icon: 'i-layers' },
+        { name: 'Bounded Caching (100-Cap / 5m TTL)', shape: 'cache', icon: 'i-search' },
+        { name: 'Request Debouncing (500ms)', shape: 'cache', icon: 'i-pin' },
+        { name: 'Intent-Based Query Routing', shape: 'cache', icon: 'i-pin' },
+        { name: 'Dynamic ETA Estimation', shape: 'eta', icon: 'i-bolt' },
+        { name: 'Command & State Parsing', shape: 'code', icon: 'i-terminal' }
+      ],
+      'Mobile & Application Architecture': [
+        { name: 'Android', shape: 'android', icon: 'i-phone' },
+        { name: 'iOS', shape: 'ios', icon: 'i-phone' },
+        { name: 'Flutter', shape: 'flutter', icon: 'i-layers' },
+        { name: 'Service & Provider Separation', shape: 'riverpod', icon: 'i-layers' },
+        { name: 'Asynchronous State Management', shape: 'freezed', icon: 'i-cube' },
+        { name: 'Deep Linking & Attribution', shape: 'deeplink', icon: 'i-shield' }
+      ],
+      'Real-Time, APIs & Transactions': [
+        { name: 'REST APIs (200+ Endpoints)', shape: 'restapi', icon: 'i-code' },
+        { name: 'WebSockets & Live Sync', shape: 'websockets', icon: 'i-bolt' },
+        { name: 'Backend-Authoritative State', shape: 'bolt', icon: 'i-bolt' },
+        { name: 'Transaction State Machines', shape: 'payments', icon: 'i-card' },
+        { name: 'PhonePe & Wallet Workflows', shape: 'upi', icon: 'i-card' },
+        { name: 'API Migration & Compatibility', shape: 'restapi', icon: 'i-shield' }
+      ],
+      'Maps, Diagnostics & Release': [
+        { name: 'Google Places (UUID v4 Tokens)', shape: 'pin', icon: 'i-pin' },
+        { name: 'Google Maps & Mapbox', shape: 'pin', icon: 'i-pin' },
+        { name: 'Firebase Crash Monitoring', shape: 'firebase', icon: 'i-bolt' },
+        { name: 'Git & GitHub', shape: 'git', icon: 'i-github' },
+        { name: 'Google Play Console', shape: 'stores', icon: 'i-playstore' },
+        { name: 'App Store Connect', shape: 'stores', icon: 'i-appstore' }
+      ]
+    };
+
+    const GROUP_CONTEXT = [
+      'Strongly-typed client models, asynchronous futures/streams, and structured data querying',
+      'Applied algorithmic problem-solving: bounded 100-entry caches, 500ms debouncing, and rolling-power ETA estimation',
+      'Cross-platform Android & iOS engineering with clean service, provider, and model boundaries',
+      'Backend-authoritative WebSocket state sync, 200+ REST endpoints, and transaction state reconciliation',
+      'Session-tokenized location discovery, production crash triage, and dual-store release engineering'
+    ];
+
+    const TARGET_SYSTEMS = [
+      { name: 'Ecoplug', icon: 'i-bolt' },
+      { name: 'EEIL Insights', icon: 'i-chart' },
+      { name: 'EEIL Connect', icon: 'i-shield' },
+      { name: 'EEIL Associate', icon: 'i-cube' },
+      { name: 'EEIL Employee', icon: 'i-pin' },
+      { name: 'Gravitational Slingshot', icon: 'i-orbit' },
+      { name: 'State Command Console', icon: 'i-terminal' }
+    ];
+
+    const usageChipsEl = $('#usage-chips');
+    TARGET_SYSTEMS.forEach(sys => {
+      const chip = document.createElement('div');
+      chip.className = 'u-chip';
+      chip.dataset.sys = sys.name;
+      chip.innerHTML = `<svg><use href="#${sys.icon}"/></svg><span>${sys.name}</span>`;
+      usageChipsEl.appendChild(chip);
+    });
+
+    function resolveSkillFootprint(skillName) {
+      const s = skillName.toLowerCase();
+      const matched = [];
+      APPS.forEach(app => {
+        const shortName = app.name.split(' — ')[0];
+        if (app.tags.some(t => s.includes(t.toLowerCase()) || t.toLowerCase().includes(s)) || (app.summary + app.name).toLowerCase().includes(s)) {
+          matched.push(shortName);
+        }
+      });
+      if (/algorithm|dsa|python|javascript|eta|estimation/.test(s)) {
+        matched.push('Gravitational Slingshot');
+      }
+      if (/command|parsing|oops|algorithm|dsa|system design|state/.test(s)) {
+        matched.push('State Command Console');
+      }
+      return matched.length ? [...new Set(matched)] : TARGET_SYSTEMS.map(x => x.name);
+    }
+
+    const skillGroupsEl = $('#skill-groups');
+    Object.entries(SKILL_GROUPS).forEach(([groupName, skills], gIdx) => {
+      skillGroupsEl.insertAdjacentHTML('beforeend', `
+        <div class="skill-group-title">${groupName}</div>
+        <div class="skill-pills">
+          ${skills.map(sk => `
+            <button data-skill="${sk.name}" data-shape="${sk.shape}" data-gidx="${gIdx}">
+              <svg><use href="#${sk.icon}"/></svg>
+              <span>${sk.name}</span>
+            </button>
+          `).join('')}
+        </div>
+      `);
+    });
+
+    function renderSkillSelection(btn, isLockClick = false) {
+      if (isLockClick) {
+        if (lockedSkillShapeKey === btn.dataset.shape && btn.classList.contains('locked')) {
+          lockedSkillShapeKey = null;
+          $$('.skill-pills button').forEach(b => b.classList.remove('locked', 'hl', 'dim'));
+          $$('.u-chip').forEach(ch => ch.classList.remove('hl'));
+          $('#usage-headline').textContent = 'Select any skill above to inspect its engineering footprint and watch its high-density 3D symbol form.';
+          return;
+        }
+        lockedSkillShapeKey = btn.dataset.shape;
+      }
+
+      $$('.skill-pills button').forEach(b => {
+        b.classList.toggle('hl', b === btn);
+        b.classList.toggle('locked', isLockClick && b === btn);
+        b.classList.toggle('dim', b !== btn);
+      });
+
+      const footprint = resolveSkillFootprint(btn.dataset.skill);
+      const gIdx = parseInt(btn.dataset.gidx, 10);
+      const shapeKey = btn.dataset.shape;
+      activeSkillShapeKey = shapeKey;
+      const shapeLabel = (SHAPE_REGISTRY[shapeKey] || SHAPE_REGISTRY.code).label;
+
+      $$('.u-chip').forEach(ch => ch.classList.toggle('hl', footprint.includes(ch.dataset.sys)));
+      $('#usage-headline').innerHTML = `
+        <b style="color:var(--acc)">${btn.dataset.skill}</b> · 3D Identity: <b>${shapeLabel}</b> — ${GROUP_CONTEXT[gIdx]} · Active in <b>${footprint.length}/7</b> systems &amp; engines
+      `;
+    }
+
+    $$('.skill-pills button').forEach(btn => {
+      btn.addEventListener('mouseenter', () => renderSkillSelection(btn, false));
+      btn.addEventListener('click', () => renderSkillSelection(btn, true));
+    });
+
+    skillGroupsEl.addEventListener('mouseleave', () => {
+      activeSkillShapeKey = null;
+      if (!lockedSkillShapeKey) {
+        $$('.skill-pills button').forEach(b => b.classList.remove('hl', 'dim'));
+        $$('.u-chip').forEach(ch => ch.classList.remove('hl'));
+      }
+    });
+
+    /* =========================================================================
+       11. MASKED HEADLINE REVEALS, MAGNETIC BUTTONS & COPY EMAIL
+       ========================================================================= */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    $$('.rv').forEach(el => revealObserver.observe(el));
+
+    $$('h2').forEach(h => {
+      h.classList.remove('rv');
+      h.innerHTML = h.textContent.trim().split(/\s+/).map((word, idx) =>
+        `<span class="w-mask"><span style="transition-delay:${idx * 0.08}s">${word}</span></span>`
+      ).join(' ');
+      revealObserver.observe(h);
+    });
+
+    $$('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        if (innerWidth < 768) return;
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
+        btn.style.transform = `translate(${dx}px, ${dy}px) scale(1.03)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+
+    $('#copy-btn').addEventListener('click', () => {
+      const email = 'rahulr8340659616@gmail.com';
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(ta);
+
+      const btn = $('#copy-btn');
+      btn.classList.add('ok');
+      setTimeout(() => btn.classList.remove('ok'), 1800);
+    });
+  </script>
+</body>
+</html>
+```
