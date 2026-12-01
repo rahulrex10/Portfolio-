@@ -1,7 +1,9 @@
 [build]
+  command = "echo 'Static site, no build step required'"
   publish = "."
+  functions = "netlify/functions"
 
 [[redirects]]
-  from = "/"
-  to = "/code.html"
-  status = 200
+  from = "/code.html"
+  to = "/"
+  status = 301
