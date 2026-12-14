@@ -1,13 +1,15 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Rahul Kumar — Software Engineer | Systems Design, Algorithms &amp; Full-Stack</title>
+  <title>Rahul Kumar — Software Engineer</title>
+  <meta name="description" content="Rahul Kumar builds cross-platform EV charging products, real-time systems, and reliable transaction workflows at Ecoplug Energy India." />
+  <meta name="theme-color" content="#090807" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #070709;
@@ -1517,12 +1519,54 @@
       min-height: 220px;
       position: relative;
       overflow: hidden;
-      background: #0A0A0D;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 96%, rgba(255, 92, 0, 0.16), transparent 50%),
+        linear-gradient(135deg, #101014 0%, #09090C 72%);
       border-bottom: 1px solid var(--bd);
       display: flex;
       align-items: center;
       justify-content: center;
     }
+
+    .app-vis::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,.075) 1px, transparent 1px);
+      background-size: 20px 20px;
+      mask-image: linear-gradient(to bottom, transparent 4%, #000 100%);
+      opacity: .34;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .app-preview-pair {
+      position: absolute;
+      inset: 44px 14% 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(6px, 2vw, 14px);
+      pointer-events: none;
+      z-index: 1;
+      perspective: 700px;
+    }
+
+    .app-preview-pair img {
+      height: 100%;
+      max-width: 47%;
+      object-fit: contain;
+      object-position: bottom;
+      border-radius: 10px 10px 0 0;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 18px 32px rgba(0,0,0,.55);
+      transform-origin: bottom center;
+      transition: transform .7s var(--ease), filter .7s var(--ease);
+    }
+
+    .app-preview-pair img:first-child { transform: rotate(-4deg) translateY(5px); }
+    .app-preview-pair img:last-child { transform: rotate(4deg) translateY(-7px); }
 
     .app-card.featured .app-vis {
       min-height: 300px;
@@ -1530,14 +1574,8 @@
       border-right: 1px solid var(--bd);
     }
 
-    .app-vis canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      transition: transform 0.65s var(--ease);
-    }
-
-    .app-card:hover .app-vis canvas { transform: scale(1.03); }
+    .app-card:hover .app-preview-pair img:first-child { transform: rotate(-7deg) translateY(0) scale(1.04); }
+    .app-card:hover .app-preview-pair img:last-child { transform: rotate(7deg) translateY(-12px) scale(1.04); }
 
     .vis-topbar {
       position: absolute;
@@ -1574,8 +1612,11 @@
       border-radius: 5px;
       display: grid;
       place-items: center;
+      overflow: hidden;
       color: #FFFFFF;
     }
+
+    .app-emblem-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .store-pills { display: flex; gap: 5px; }
 
@@ -1834,45 +1875,23 @@
       align-items: center;
     }
 
-    .phone-mockup {
+    .screen-real {
       width: 205px;
       height: 350px;
-      border-radius: 26px;
-      background: #0E0E12;
-      border: 2px solid #2A2A32;
-      padding: 9px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
       display: flex;
-      flex-direction: column;
-      position: relative;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 18px 30px rgba(0,0,0,.54));
     }
 
-    .phone-island {
-      width: 60px;
-      height: 11px;
-      border-radius: 99px;
-      background: #050507;
-      margin: 0 auto 8px;
-    }
-
-    .phone-screen-body {
-      flex: 1;
-      background: #131318;
-      border-radius: 17px;
-      padding: 11px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      overflow: hidden;
-    }
-
-    .phone-home {
-      width: 64px;
-      height: 4px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.25);
-      margin: 8px auto 0;
+    .screen-real img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: #0b0b0e;
     }
 
     .screen-spec-box h5 {
@@ -2301,6 +2320,288 @@
       .metric-card:last-child { border-bottom: 0; }
       .stat-grid-3 { grid-template-columns: 1fr; }
     }
+
+    /* Cinematic editorial layer, matched to the Firas reference */
+    :root {
+      --bg: #090807; --surface: #100e0d; --card: #11100f; --card-elevated: #191614;
+      --acc: #f15a3b; --acc-soft: rgba(241,90,59,.12); --acc-border: rgba(241,90,59,.42);
+      --tx: #f1eee9; --mu: #a19b94; --dim: #746e67;
+      --bd: rgba(241,238,233,.13); --bd-strong: rgba(241,238,233,.22);
+      --ease: cubic-bezier(.23,1,.32,1); --display: 'Instrument Serif', Georgia, serif;
+    }
+    body { position:relative; isolation:isolate; background:var(--bg); color:var(--tx); }
+    body::before {
+      z-index:0; opacity:.14;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.36'/%3E%3C/svg%3E");
+      background-size:180px 180px; mask-image:none; -webkit-mask-image:none; mix-blend-mode:soft-light;
+    }
+    body::after { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(ellipse at 50% 34%,transparent 20%,rgba(0,0,0,.38) 100%); }
+    #bg-canvas { z-index:-1; }
+    section { position:relative; max-width:1360px; padding:clamp(86px,9vw,142px) clamp(22px,5.5vw,82px); z-index:1; }
+    header { padding:16px clamp(22px,4.2vw,64px); background:linear-gradient(180deg,rgba(9,8,7,.78),rgba(9,8,7,.18)); border:0; backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); }
+    header > div:first-child { gap:0 !important; }
+    .brand { font-size:20px; font-weight:650; letter-spacing:-.055em; }
+    .brand-badge { display:none; }
+    header nav { gap:clamp(18px,2.5vw,38px); color:rgba(241,238,233,.78); font-size:13px; }
+    header nav a::after { bottom:-6px; height:1px; }
+    .header-actions .btn.sm { padding:11px 19px; min-height:42px; border:0; background:var(--tx); color:#11100f; box-shadow:none; }
+    .header-actions .btn.sm:hover { background:#fff; box-shadow:none; }
+    .header-actions .btn.sm::after { display:none; }
+    .btn { min-height:48px; padding:13px 22px; background:var(--tx); color:#11100f; box-shadow:none; font-size:13px; font-weight:600; transition:transform 180ms ease-out,background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out; }
+    .btn:hover { background:#fff; color:#11100f; box-shadow:none; transform:translateY(-2px); }
+    .btn:active { transform:scale(.97) !important; }
+    .btn::after { display:none; }
+    .btn.ghost { background:transparent; border:1px solid rgba(241,238,233,.26); color:var(--tx); box-shadow:none; }
+    .btn.ghost:hover { background:rgba(241,238,233,.08); border-color:rgba(241,238,233,.6); }
+    .mob-menu-btn { border-radius:50%; background:transparent; }
+    #mobile-nav-drawer { background:rgba(14,12,11,.97); border-color:var(--bd); }
+
+    section#hero { max-width:none; min-height:100svh; padding:clamp(132px,17vh,190px) clamp(22px,6vw,92px) 70px; background:none; display:block; text-align:left; }
+    .hero-layout { width:min(100%,1300px); min-height:min(650px,65vw); margin:0 auto; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr); align-items:center; gap:clamp(18px,4vw,64px); }
+    .hero-copy { position:relative; z-index:3; min-width:0; }
+    .role-strip { margin:0 0 25px; color:var(--mu); font:500 10px/1.4 var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+    .role-strip span { color:var(--acc); padding-inline:4px; }
+    #hero h1 { max-width:760px; margin:0; font-size:clamp(58px,6.5vw,98px); line-height:.91; font-weight:500; letter-spacing:-.067em; color:var(--tx); }
+    #hero h1 .w { display:block; overflow:hidden; padding-bottom:.08em; margin-bottom:-.08em; }
+    #hero h1 .w span { transition:transform .95s cubic-bezier(.77,0,.175,1); }
+    #hero h1 .accent-word { color:var(--tx); font:italic 400 1.08em/.86 var(--display); letter-spacing:-.035em; }
+    #hero h1 .accent-word::after { display:none; }
+    #hero h1 .accent-dot { color:var(--acc); font:500 .78em/1 var(--sans); letter-spacing:-.06em; }
+    .hero-sub { max-width:510px; margin:25px 0 28px; color:#aaa49d; font-size:clamp(14px,1.12vw,16px); line-height:1.7; transition:opacity .5s ease-out .55s,transform .65s var(--ease) .55s; }
+    .hero-sub b { color:var(--tx); font-weight:600; }
+    .hero-copy .cta-row,.hero-meta-row { opacity:0; transform:translateY(16px); transition:opacity .7s var(--ease) .76s,transform .8s var(--ease) .76s; }
+    body.go .hero-copy .cta-row,body.go .hero-meta-row { opacity:1; transform:none; }
+    #hero .cta-row { justify-content:flex-start; gap:10px; }
+    .hero-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:16px clamp(18px,2.2vw,34px); margin-top:clamp(46px,6vw,76px); color:var(--dim); font:10px/1.4 var(--mono); letter-spacing:.025em; text-transform:uppercase; }
+    .hero-meta-row > span:first-child { display:inline-flex; align-items:center; gap:9px; color:var(--mu); }
+    .pulse-dot { width:7px; height:7px; border-radius:50%; background:var(--acc); box-shadow:0 0 15px rgba(241,90,59,.7); }
+    .hero-meta-row a { display:inline-flex; align-items:center; gap:11px; color:var(--mu); }
+    .scroll-line { width:45px; height:1px; background:var(--acc); transform-origin:left; animation:scrollLine 2.4s cubic-bezier(.77,0,.175,1) infinite; }
+    @keyframes scrollLine { 0%,100%{transform:scaleX(.42);opacity:.65} 50%{transform:scaleX(1);opacity:1} }
+    .hero-visual { position:relative; min-height:clamp(390px,46vw,610px); isolation:isolate; }
+    .hero-visual::before { content:""; position:absolute; z-index:0; width:min(94%,620px); aspect-ratio:1; left:50%; top:47%; border-radius:50%; transform:translate(-50%,-50%); background:radial-gradient(circle,rgba(255,79,31,.22) 0%,rgba(255,79,31,.10) 38%,rgba(255,79,31,.025) 62%,transparent 74%); filter:blur(20px); pointer-events:none; }
+    #hero-stage { position:absolute; inset:0; width:100%; height:100%; margin:0; z-index:1; pointer-events:none; }
+    #shape-pills { display:none !important; }
+    .hero-art-caption { position:absolute; right:4%; bottom:1%; z-index:2; display:flex; gap:18px; color:rgba(241,238,233,.52); font:9px/1.4 var(--mono); letter-spacing:.09em; }
+    .metrics-grid { width:min(1300px,100%); margin:clamp(42px,6vw,84px) auto 0; grid-template-columns:repeat(4,minmax(0,1fr)); background:transparent; border:0; border-top:1px solid var(--bd); border-bottom:1px solid var(--bd); border-radius:0; box-shadow:none; overflow:visible; }
+    .metric-card { padding:21px clamp(8px,2vw,26px) 23px; border:0; transition:color 180ms ease-out; }
+    .metric-card + .metric-card { border-left:1px solid var(--bd); }
+    .metric-top { justify-content:flex-start; margin-bottom:3px; }
+    .metric-card b { color:var(--tx); font:500 clamp(30px,3.2vw,42px)/1 var(--sans); letter-spacing:-.065em; }
+    .metric-card:first-child b { color:var(--tx); }
+    .metric-card span { color:var(--dim); font:9px/1.5 var(--mono); letter-spacing:.035em; text-transform:uppercase; }
+    .metric-icon { display:none; }
+    .marquee { display:none !important; }
+
+    .sec-header { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(250px,.82fr); align-items:end; column-gap:clamp(28px,6vw,88px); row-gap:16px; margin-bottom:38px; }
+    .sec-kicker { grid-column:1/-1; margin-bottom:0; color:var(--mu); font-size:10px; letter-spacing:.14em; }
+    .sec-kicker i { color:var(--acc); font-style:normal; }
+    .sec-header h2 { max-width:790px; margin:0; font-size:clamp(40px,6vw,76px); font-weight:500; letter-spacing:-.065em; line-height:.98; }
+    .sec-header .sub { justify-self:end; max-width:440px; margin:0 0 5px; font-size:14px; line-height:1.65; }
+    .scroll-word { opacity:.42; transition:opacity .45s ease-out; transition-delay:calc(var(--word-index,0) * 16ms); }
+    .word-reveal.in .scroll-word { opacity:1; }
+    .apps-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .app-card { display:grid; grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr); grid-template-areas:'visual body'; min-width:0; overflow:hidden; border-radius:7px; background:rgba(18,16,15,.8); border-color:var(--bd); cursor:pointer; transition:transform 220ms cubic-bezier(.23,1,.32,1),border-color 180ms ease-out,background-color 180ms ease-out; }
+    .app-card.featured { grid-column:1/-1; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:'body visual'; }
+    .app-card .app-vis { grid-area:visual; min-height:270px; height:100%; border:0; border-right:1px solid var(--bd); }
+    .app-card.featured .app-vis { min-height:360px; border:0; border-left:1px solid var(--bd); }
+    .app-card .app-body { grid-area:body; padding:clamp(20px,2.7vw,34px); }
+    .app-card .app-body h3 { font-size:clamp(18px,2vw,24px); font-weight:500; letter-spacing:-.045em; line-height:1.12; }
+    .app-card .app-body p { color:#aaa49d; font-size:13px; line-height:1.6; }
+    .app-card .app-meta-row { color:var(--dim); font-size:9px; letter-spacing:.05em; }
+    .app-card .app-scale-tag { color:var(--mu); }
+    .app-card .tg { border-color:rgba(241,238,233,.14); background:rgba(241,238,233,.045); color:#c6c0b8; }
+    .app-preview-pair { inset:40px 7% 0; gap:8px; }
+    .app-preview-pair img { max-width:46%; border-color:rgba(241,238,233,.2); box-shadow:0 20px 36px rgba(0,0,0,.52); }
+    .app-card:not(.featured) .app-preview-pair { inset:42px 5% 0; gap:4px; }
+    .app-card:not(.featured) .app-preview-pair img { max-width:49%; }
+    .app-emblem,.store-pill { background:rgba(12,11,10,.88); border-color:rgba(241,238,233,.18); }
+    .app-card:hover { border-color:rgba(241,238,233,.38); background:#141210; transform:translateY(-3px); }
+    .app-card:focus-visible { outline:2px solid var(--acc); outline-offset:4px; }
+    .app-card.hide,.filters { display:none !important; }
+
+    .work-reel-controls { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:0 0 16px; }
+    .work-reel-count { color:var(--mu); font:10px/1 var(--mono); letter-spacing:.12em; font-variant-numeric:tabular-nums; }
+    .work-reel-actions { display:flex; align-items:center; gap:8px; }
+    .work-arrow { display:grid; width:42px; height:42px; place-items:center; border:1px solid var(--bd-strong); border-radius:50%; color:var(--tx); background:rgba(241,238,233,.035); font:24px/1 var(--sans); transition:transform 180ms ease-out,background-color 180ms ease-out,border-color 180ms ease-out,opacity 180ms ease-out; }
+    .work-arrow:hover:not(:disabled) { transform:translateY(-2px); background:rgba(241,238,233,.12); border-color:rgba(241,238,233,.45); }
+    .work-arrow:disabled { opacity:.35; cursor:not-allowed; }
+    .work-arrow:focus-visible { outline:2px solid var(--acc); outline-offset:3px; }
+    .work-reel-shell { position:relative; }
+    .apps-grid { display:block; width:100%; overflow-x:auto; overflow-y:hidden; padding:0 0 14px; scroll-snap-type:x mandatory; scroll-snap-stop:always; scroll-padding-inline:2px; scrollbar-width:none; overscroll-behavior-x:contain; cursor:grab; }
+    .apps-track { display:flex; width:max-content; gap:16px; }
+    .apps-grid::-webkit-scrollbar { display:none; }
+    .apps-grid:active { cursor:grabbing; }
+    .apps-grid:focus-visible { outline:1px solid rgba(241,238,233,.34); outline-offset:5px; }
+    .app-card,.app-card.featured { flex:0 0 min(84vw,1180px); width:min(84vw,1180px); grid-column:auto; grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr); grid-template-areas:'visual body'; min-height:0; height:clamp(400px,58vh,520px); scroll-snap-align:start; }
+    .app-card .app-vis,.app-card.featured .app-vis { min-height:100%; height:100%; border:0; border-right:1px solid var(--bd); }
+    .app-card.featured .app-vis { border-left:0; }
+    .app-card .app-body { min-width:0; display:flex; flex-direction:column; justify-content:space-between; gap:24px; padding:clamp(22px,2.6vw,34px); }
+    .app-card .app-body h3 { max-width:12ch; font-size:clamp(25px,3.1vw,38px); }
+    .app-card .app-body p { margin-top:13px; }
+    .app-card .feature-bullets { display:none; }
+    .app-card .tags { margin-top:17px; }
+    .app-preview-pair { inset:54px 7% 16px; align-items:center; gap:10px; }
+    .app-preview-pair img { height:calc(100% - 22px); max-width:46%; object-fit:contain; object-position:center; border-radius:12px; }
+    .app-preview-pair img:first-child { transform:translateY(8px) rotate(-3deg); }
+    .app-preview-pair img:last-child { transform:translateY(-8px) rotate(3deg); }
+    .app-card:not(.featured) .app-preview-pair { inset:54px 7% 16px; gap:10px; }
+    .app-card:not(.featured) .app-preview-pair img { max-width:46%; }
+    .app-card:hover .app-preview-pair img:first-child { transform:translateY(1px) rotate(-5deg) scale(1.025); }
+    .app-card:hover .app-preview-pair img:last-child { transform:translateY(-11px) rotate(5deg) scale(1.025); }
+    .app-card .app-meta-row { display:flex; flex-direction:column; align-items:flex-start; gap:5px; margin-bottom:16px; }
+    .app-card .app-meta-row span:first-child { overflow-wrap:anywhere; }
+    .app-card .app-scale-tag { color:var(--acc); }
+    .apps-grid.is-pinned { overflow:hidden; padding-bottom:0; scroll-snap-type:none; cursor:default; }
+    .apps-grid.is-pinned:active { cursor:default; }
+    .apps-grid.is-pinned .app-card { scroll-snap-align:none; }
+    .apps-grid.is-pinned .apps-track { will-change:transform; }
+
+    .case-notes { border-top:1px solid var(--bd); }
+    .case-note { display:grid; grid-template-columns:minmax(130px,.68fr) minmax(200px,1.15fr) minmax(250px,1.75fr) minmax(180px,1fr); gap:clamp(18px,3vw,42px); align-items:start; padding:22px 0 24px; border-bottom:1px solid var(--bd); }
+    .case-note-index { display:flex; flex-direction:column; gap:8px; color:var(--acc); font:10px/1.4 var(--mono); letter-spacing:.08em; }
+    .case-note-index small { color:var(--dim); font-size:9px; }
+    .case-note h3 { margin:0; color:var(--tx); font-size:clamp(16px,1.5vw,20px); font-weight:500; letter-spacing:-.035em; line-height:1.25; }
+    .case-note p { margin:0; color:#b1aba4; font-size:13px; line-height:1.68; }
+    .case-note-tags { display:flex; flex-wrap:wrap; gap:6px; }
+    .case-note-tags span { padding:6px 8px; border:1px solid var(--bd-strong); border-radius:999px; color:#c8c1ba; font:9px/1.2 var(--mono); letter-spacing:.025em; white-space:nowrap; }
+    #playground .sim-card,#playground .box { border-radius:7px; border-color:var(--bd); background-color:rgba(18,16,15,.85); box-shadow:none; }
+    #playground .sim-card { background-image:none; }
+    #playground .sim-title-group h3,#playground .box-head h3 { font-weight:500; letter-spacing:-.03em; }
+    #flow .steps-wrap { border-top:1px solid var(--bd); }
+    #stack .rec-grid { margin-top:26px; }
+    #stack .box { border-radius:6px; border-color:var(--bd); background:rgba(18,16,15,.72); box-shadow:none; }
+    #stack .skill-pills button { border-radius:999px; }
+    #stack .skill-pills button:hover,#stack .skill-pills button.hl { border-color:var(--acc); background:var(--acc-soft); color:var(--tx); }
+    #cta { width:100%; max-width:none; min-height:calc(100svh - 76px); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:clamp(84px,12vh,140px) 22px; border-top:1px solid var(--bd); background:radial-gradient(ellipse at 50% 50%,rgba(241,90,59,.1),transparent 55%); text-align:center; }
+    #cta .sec-kicker { display:flex; justify-content:center; margin:0 auto 18px; }
+    #cta h2 { width:min(100%,940px); max-width:940px; margin:0 auto 14px; font-size:clamp(48px,8vw,100px); font-weight:500; letter-spacing:-.065em; line-height:.94; text-align:center; }
+    #cta .sub { width:min(100%,560px); max-width:560px; margin:0 auto; text-align:center; }
+    #cta .dock { width:min(100%,820px); margin:30px auto 0; justify-content:center; }
+    #copy-btn em { transition:opacity 180ms ease-out,transform 180ms ease-out; }
+    footer { background:transparent; border-color:var(--bd); color:var(--dim); }
+    #hud-tag { display:none !important; }
+    #cursor-halo { position:fixed; left:0; top:0; width:9px; height:9px; z-index:100; pointer-events:none; border-radius:50%; background:#ff4f1f; box-shadow:0 0 12px 2px rgba(255,79,31,.62); opacity:0; transform:translate3d(var(--cursor-x,-200px),var(--cursor-y,-200px),0) translate(-50%,-50%) scale(.72); transition:width .55s cubic-bezier(.16,1,.3,1),height .55s cubic-bezier(.16,1,.3,1),opacity 120ms ease-out,transform .18s cubic-bezier(.16,1,.3,1),box-shadow .35s ease-out; }
+    #cursor-halo.active { opacity:1; transform:translate3d(var(--cursor-x,-200px),var(--cursor-y,-200px),0) translate(-50%,-50%) scale(1); }
+    @media (hover:hover) and (pointer:fine) {
+      html.has-custom-cursor body,html.has-custom-cursor body * { cursor:none; }
+      html.has-custom-cursor input,html.has-custom-cursor textarea,html.has-custom-cursor select { cursor:text; }
+    }
+    #drawer > * { opacity:0; transform:translateY(14px); transition:opacity .36s ease-out,transform .48s var(--ease); }
+    #drawer.open > * { opacity:1; transform:none; }
+    #drawer.open > *:nth-child(1) { transition-delay:.06s; }
+    #drawer.open > *:nth-child(2) { transition-delay:.1s; }
+    #drawer.open > *:nth-child(3) { transition-delay:.14s; }
+    #drawer.open > *:nth-child(4) { transition-delay:.18s; }
+    #drawer.open > *:nth-child(5) { transition-delay:.22s; }
+    #drawer.open > *:nth-child(6) { transition-delay:.26s; }
+    .orbit-stages { position:absolute; left:14px; right:14px; bottom:12px; z-index:1; display:flex; justify-content:space-between; gap:8px; color:rgba(241,238,233,.56); font:8px/1.2 var(--mono); letter-spacing:.1em; text-transform:uppercase; pointer-events:none; }
+    .orbit-stages span { display:inline-flex; align-items:center; gap:6px; }
+    .orbit-stages i { width:5px; height:5px; border-radius:50%; background:var(--acc); box-shadow:0 0 9px rgba(241,90,59,.55); }
+    .orbit-stages span:nth-child(2) i { background:#e2ded7; box-shadow:0 0 9px rgba(226,222,215,.44); }
+    .orbit-stages span:nth-child(3) i { background:#a7abb2; box-shadow:0 0 9px rgba(167,171,178,.4); }
+    #playground .physics-notes { grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+    #playground .note-box { background:rgba(241,238,233,.025); }
+    #playground .note-box h4 { color:#ded8d1; }
+    #playground .note-box p { color:#aaa49d; line-height:1.68; }
+    @media (hover:hover) and (pointer:fine) {
+      .app-card:hover .app-preview-pair img:first-child { transform:rotate(-6deg) translateY(1px) scale(1.025); }
+      .app-card:hover .app-preview-pair img:last-child { transform:rotate(6deg) translateY(-9px) scale(1.025); }
+    }
+    @media (max-width:1020px) {
+      section#hero { padding-top:140px; }
+      .hero-layout { grid-template-columns:minmax(0,1fr) minmax(310px,.8fr); min-height:560px; }
+      #hero h1 { font-size:clamp(56px,7vw,78px); }
+      .case-note { grid-template-columns:130px 1fr 1.45fr; }
+      .case-note-tags { grid-column:2/-1; }
+      .app-card .app-vis { min-height:260px; }
+      .app-card.featured .app-vis { min-height:330px; }
+    }
+    @media (max-width:760px) {
+      header { padding:12px 18px; }
+      header nav,.brand-badge { display:none; }
+      section#hero { padding:112px 20px 52px; }
+      .hero-layout { grid-template-columns:1fr; min-height:0; gap:16px; }
+      .role-strip { margin-bottom:20px; font-size:9px; }
+      #hero h1 { font-size:clamp(54px,11vw,80px); }
+      .hero-sub { max-width:550px; margin:20px 0 23px; }
+      #hero .cta-row { justify-content:flex-start; }
+      .hero-meta-row { margin-top:38px; gap:14px 19px; font-size:8px; }
+      .hero-visual { min-height:clamp(340px,92vw,470px); margin-top:-10px; }
+      .hero-art-caption { right:2%; bottom:0; font-size:8px; }
+      .metrics-grid { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:28px; }
+      .metric-card { padding:17px 10px 18px; }
+      .metric-card:nth-child(3) { border-left:0; border-top:1px solid var(--bd); }
+      .metric-card:nth-child(4) { border-top:1px solid var(--bd); }
+      .metric-card b { font-size:30px; }
+      .sec-header { grid-template-columns:1fr; row-gap:13px; margin-bottom:26px; }
+      .sec-header .sub { justify-self:start; max-width:580px; }
+      #mobile-nav-drawer { display:flex; visibility:hidden; opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity .22s ease-out,transform .28s var(--ease),visibility 0s linear .28s; }
+      #mobile-nav-drawer.open { display:flex; visibility:visible; opacity:1; transform:none; pointer-events:auto; transition:opacity .22s ease-out,transform .28s var(--ease),visibility 0s; }
+      .apps-grid { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:min(88vw,440px); }
+      .apps-track { gap:12px; }
+      .app-card,.app-card.featured { flex-basis:min(88vw,440px); width:min(88vw,440px); grid-template-columns:1fr; grid-template-areas:'visual' 'body'; min-height:0; height:auto; }
+      .app-card .app-vis,.app-card.featured .app-vis { min-height:300px; height:300px; border:0; border-bottom:1px solid var(--bd); }
+      .app-card .app-preview-pair,.app-card:not(.featured) .app-preview-pair { inset:50px 18px 12px; gap:8px; }
+      .app-card .app-preview-pair img,.app-card:not(.featured) .app-preview-pair img { max-width:46%; height:100%; }
+      .app-card .app-body { min-height:390px; padding:22px; }
+      .work-reel-controls { margin-bottom:14px; }
+      #playground .physics-notes { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .work-arrow { width:38px; height:38px; }
+      .case-note { grid-template-columns:1fr; gap:10px; padding:19px 0 21px; }
+      .case-note-index { flex-direction:row; flex-wrap:wrap; align-items:center; gap:12px; }
+      .case-note-tags { grid-column:auto; }
+      #flow .steps-wrap { border-top:0; }
+      #cta { text-align:center; padding-inline:22px; }
+      #cta .sec-kicker { margin-inline:auto; }
+      #cta h2 { margin-inline:auto; }
+      #cta .sub { margin-inline:auto !important; }
+      #cta .dock { justify-content:center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+      #cursor-halo { display:none !important; }
+      .rv,.hero-sub,#hero h1 .w span,.hero-copy .cta-row,.hero-meta-row { opacity:1; transform:none; transition:none !important; }
+      .w-mask span { transform:none !important; transition:none !important; }
+      .scroll-word { opacity:1; transition:none !important; }
+      #preloader { transition:none !important; }
+      #drawer > * { opacity:1; transform:none; transition:none !important; }
+      #progress-line { transform:scaleX(1) !important; }
+      .apps-grid { scroll-snap-type:x proximity; }
+    }
+
+
+    /* ===== IMMERSIVE LAYER: centred stage, scroll rail, progress, smooth scroll ===== */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-stopped { overflow: clip; }
+
+    #top-progress { position: fixed; left: 0; top: 0; height: 2px; width: 100%; z-index: 90; pointer-events: none; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--acc), #ffb38f); box-shadow: 0 0 12px rgba(255,92,0,.55); }
+
+    #scroll-rail { position: fixed; right: clamp(14px, 2.2vw, 34px); top: 50%; transform: translateY(-50%); z-index: 35; display: flex; flex-direction: column; align-items: center; gap: 14px; pointer-events: none; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--mu); mix-blend-mode: normal; }
+    #scroll-rail .rail-idx b { color: var(--tx); font-weight: 600; font-size: 13px; letter-spacing: .04em; }
+    #scroll-rail .rail-track { position: relative; width: 1px; height: clamp(120px, 22vh, 220px); background: var(--bd-strong); }
+    #scroll-rail .rail-track i { position: absolute; left: -1px; top: 0; width: 3px; height: 100%; background: var(--acc); transform-origin: 50% 0; transform: scaleY(0); box-shadow: 0 0 10px var(--acc); border-radius: 2px; }
+    #scroll-rail .rail-dots { position: absolute; left: 50%; top: 0; height: 100%; display: flex; flex-direction: column; justify-content: space-between; transform: translateX(-50%); }
+    #scroll-rail .rail-dots span { width: 5px; height: 5px; border-radius: 50%; background: #2a2a31; transition: background .4s var(--ease), transform .4s var(--ease); }
+    #scroll-rail .rail-dots span.on { background: var(--acc); transform: scale(1.5); }
+    #scroll-rail .rail-name { writing-mode: vertical-rl; white-space: nowrap; color: var(--mu); }
+    #scroll-rail .rail-shape { writing-mode: vertical-rl; white-space: nowrap; color: var(--acc); font-size: 9.5px; letter-spacing: .14em; opacity: .92; transition: opacity .35s var(--ease); max-height: 38vh; overflow: hidden; text-overflow: ellipsis; }
+    #scroll-rail .rail-shape:empty { display: none; }
+
+    /* the centred object sits behind content: give copy a soft local scrim so it stays crisp */
+    section h1, section h2, section h3 { text-shadow: 0 2px 30px rgba(7,7,9,.85); }
+    section p { text-shadow: 0 1px 18px rgba(7,7,9,.9); }
+
+    #local-clock { font-variant-numeric: tabular-nums; }
+
+    @media (max-width: 900px) {
+      #scroll-rail { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #top-progress { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -2353,7 +2654,15 @@
 
   <!-- Global High-Density 3D Particle Canvas & Live HUD Tag -->
   <canvas id="bg-canvas"></canvas>
-  <div id="hud-tag"><span class="pulse-dot"></span><span id="hud-text">01 · PROFILE — SYSTEMS CORE</span></div>
+  <div id="top-progress" aria-hidden="true"></div>
+  <div id="scroll-rail" aria-hidden="true">
+    <span class="rail-idx"><b id="rail-cur">01</b> / 07</span>
+    <span class="rail-track"><i id="rail-fill"></i><span class="rail-dots" id="rail-dots"></span></span>
+    <span class="rail-name" id="rail-name">Profile</span>
+    <span class="rail-shape" id="rail-shape"></span>
+  </div>
+  <div id="cursor-halo" aria-hidden="true"></div>
+
 
   <!-- Sticky Glassmorphic Navigation -->
   <header>
@@ -2361,15 +2670,14 @@
       <a class="brand" href="#hero">RK<i>.</i></a>
       <span class="brand-badge">Software Engineer · Full-Stack Mobile &amp; Systems</span>
     </div>
-    <nav id="top-nav">
-      <a href="#playground" data-sec="playground">Simulations</a>
-      <a href="#architecture" data-sec="architecture">Architecture</a>
-      <a href="#work" data-sec="work">Production</a>
-      <a href="#flow" data-sec="flow">Workflow</a>
-      <a href="#stack" data-sec="stack">Stack</a>
+    <nav id="top-nav" aria-label="Main navigation">
+      <a href="#work" data-sec="work">Selected work</a>
+      <a href="#architecture" data-sec="architecture">Systems</a>
+      <a href="#playground" data-sec="playground">Playground</a>
+      <a href="#stack" data-sec="stack">About</a>
     </nav>
     <div class="header-actions">
-      <a class="btn sm magnetic" href="#cta">Contact</a>
+      <a class="btn sm magnetic" href="#cta">Let’s talk <svg class="ico"><use href="#i-arrow-r"/></svg></a>
       <button class="mob-menu-btn" id="mob-menu-btn" aria-label="Toggle navigation menu">
         <svg class="ico"><use href="#i-menu"/></svg>
       </button>
@@ -2377,88 +2685,121 @@
   </header>
 
   <!-- Mobile Dropdown Navigation -->
-  <div id="mobile-nav-drawer" aria-hidden="true">
-    <a href="#hero"><span>01</span> Engineering Profile</a>
-    <a href="#playground"><span>02</span> Orbital Simulation &amp; Console</a>
-    <a href="#architecture"><span>03</span> Systems &amp; Architecture</a>
-    <a href="#work"><span>04</span> Production Applications</a>
-    <a href="#flow"><span>05</span> Engineering Workflow</a>
-    <a href="#stack"><span>06</span> Stack &amp; Credentials</a>
+  <div id="mobile-nav-drawer" aria-hidden="true" data-lenis-prevent>
+    <a href="#work"><span>01</span> Selected work</a>
+    <a href="#architecture"><span>02</span> Systems</a>
+    <a href="#playground"><span>03</span> Playground</a>
+    <a href="#stack"><span>04</span> About Rahul</a>
+    <a href="#cta"><span>05</span> Let’s talk</a>
   </div>
 
   <!-- 01. ENGINEERING PROFILE (HERO) -->
-  <section id="hero">
-    <div id="hero-stage"></div>
-    <div class="shape-pills" id="shape-pills"></div>
+  <section id="hero" aria-labelledby="hero-title">
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <div class="role-strip">Rahul Kumar <span>·</span> Software Engineer <span>·</span> Gurugram, India</div>
+        <h1 id="hero-title">
+          <span class="w"><span style="transition-delay:.12s">I build products</span></span>
+          <span class="w"><span style="transition-delay:.22s">that work in the</span></span>
+          <span class="w"><span class="accent-word" style="transition-delay:.32s">real world<span class="accent-dot">.</span></span></span>
+        </h1>
+        <p class="hero-sub">I’m <b>Rahul Kumar</b>, a software engineer working across mobile products and the systems beneath them: live data, reliable workflows, APIs, and algorithms shaped by changing conditions.</p>
+        <div class="cta-row">
+          <a class="btn magnetic" href="#work"><span>Explore selected work</span><svg class="ico"><use href="#i-arrow-r"/></svg></a>
+          <a class="btn ghost magnetic" href="#architecture"><span>How I solve problems</span><svg class="ico"><use href="#i-arrow-r"/></svg></a>
+        </div>
+        <div class="hero-meta-row">
+          <span><i class="pulse-dot"></i> Open to software engineering roles</span>
+          <span>Gurugram, India · <span id="local-clock">--:--</span> IST</span>
+          <a href="#work">Scroll to explore <span class="scroll-line"></span></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="A changing field of particles forming systems and technology shapes">
+        <div id="hero-stage" aria-hidden="true"></div>
+        <div class="hero-art-caption"><span>PARTICLE SYSTEM / LIVE FORM</span><span>01 — 04</span></div>
+      </div>
+    </div>
+    <div class="metrics-grid" aria-label="Selected product metrics">
+      <div class="metric-card"><div class="metric-top"><b>05</b></div><span>Production apps shipped</span></div>
+      <div class="metric-card"><div class="metric-top"><b>50K+</b></div><span>Google Play downloads · Ecoplug</span></div>
+      <div class="metric-card"><div class="metric-top"><b>8,590</b></div><span>App Store downloads · Ecoplug</span></div>
+      <div class="metric-card"><div class="metric-top"><b>200+</b></div><span>REST endpoints integrated</span></div>
+    </div>
+    <div id="shape-pills" aria-hidden="true"></div>
+  </section>
 
-    <div class="role-strip">Software Engineer · Full-Stack Mobile · Systems Design · Algorithms</div>
+  <!-- INFINITE OUTLINE MARQUEE -->
+  <div class="marquee" aria-hidden="true" style="display:none">
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
 
-    <h1>
-      <span class="w"><span style="transition-delay:.20s">I</span></span>
-      <span class="w"><span style="transition-delay:.28s">engineer</span></span>
-      <span class="w"><span style="transition-delay:.36s">systems</span></span>
-      <span class="w"><span style="transition-delay:.44s">that</span></span>
-      <span class="w"><span class="accent-word" style="transition-delay:.52s">scale.</span></span>
-    </h1>
-
-    <p class="hero-sub">
-      Hi, I’m <b>Rahul Kumar</b> — a software engineer focused on designing and building reliable, production-grade software systems. My work spans <b>application architecture, real-time data synchronization, algorithmic optimization, transaction-oriented workflows</b>, and interactive simulations.
-    </p>
-
-    <div class="cta-row">
-      <a class="btn magnetic" href="#playground">
-        <span>Explore Interactive Systems</span>
-        <svg class="ico"><use href="#i-arrow-d"/></svg>
-      </a>
-      <a class="btn ghost magnetic" href="#architecture">
-        <svg class="ico"><use href="#i-layers"/></svg>
-        <span>Systems &amp; Architecture</span>
-      </a>
+  <!-- 02. SELECTED WORK -->
+  <section id="work">
+    <div class="sec-header">
+      <div class="sec-kicker"><svg class="ico"><use href="#i-phone"/></svg><span>SELECTED WORK <i>·</i> 2023—26</span></div>
+      <h2 class="rv">Software with a job to do.</h2>
+      <p class="sub rv">Five mobile releases across consumer charging, partner operations, analytics, and field work. Each project shows the product behavior and engineering decisions behind it.</p>
     </div>
 
-    <div class="metrics-grid">
-      <div class="metric-card">
-        <div class="metric-top">
-          <b>15,000+</b>
-          <div class="metric-icon"><svg class="ico"><use href="#i-sphere"/></svg></div>
+    <div class="filters" id="filter-bar">
+      <span id="filter-ind"></span>
+    </div>
+
+    <div class="work-reel-shell">
+      <div class="work-reel-controls">
+        <span class="work-reel-count" id="work-reel-count" aria-live="polite">01 / 05</span>
+        <div class="work-reel-actions">
+          <button class="work-arrow" id="work-reel-prev" type="button" aria-label="Previous project">←</button>
+          <button class="work-arrow" id="work-reel-next" type="button" aria-label="Next project">→</button>
         </div>
-        <span>Production Users across Cross-Platform Android &amp; iOS Releases</span>
       </div>
-      <div class="metric-card">
-        <div class="metric-top">
-          <b>200+</b>
-          <div class="metric-icon"><svg class="ico"><use href="#i-code"/></svg></div>
-        </div>
-        <span>REST &amp; Real-Time WebSocket Endpoints Orchestrated in Production</span>
-      </div>
-      <div class="metric-card">
-        <div class="metric-top">
-          <b>100-Cap</b>
-          <div class="metric-icon"><svg class="ico"><use href="#i-cpu"/></svg></div>
-        </div>
-        <span>Bounded Dual-Search Cache · 5-Min TTL · 500ms Debounce · UUID v4</span>
-      </div>
-      <div class="metric-card">
-        <div class="metric-top">
-          <b>05 Apps</b>
-          <div class="metric-icon"><svg class="ico"><use href="#i-layers"/></svg></div>
-        </div>
-        <span>Delivered End-to-End (Including a 1-Week Partner Analytics Release)</span>
+      <div class="apps-grid" id="apps-grid" tabindex="0" aria-label="Selected work projects. Scroll horizontally to explore each project.">
+        <div class="apps-track" id="apps-track"></div>
       </div>
     </div>
   </section>
 
-  <!-- INFINITE OUTLINE MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marquee-track"></div>
-  </div>
+  <!-- 03. SYSTEMS NOTES -->
+  <section id="architecture" aria-labelledby="systems-title">
+    <div class="sec-header">
+      <div class="sec-kicker"><span>ENGINEERING NOTES <i>·</i> THE HARD PART</span></div>
+      <h2 class="rv" id="systems-title">A screen is only as good as the system behind it.</h2>
+      <p class="sub rv">The decisions beneath the interface: what should stay in sync, which signals are trustworthy, and how the product responds when conditions change.</p>
+    </div>
+    <div class="case-notes">
+      <article class="case-note rv">
+        <div class="case-note-index"><span>01 / LIVE STATE</span><small>OCPP · WEBSOCKETS · RECOVERY</small></div>
+        <h3>Keep hardware and app state in agreement.</h3>
+        <p>The backend remains the source of truth. WebSocket updates carry each charging session to the mobile client, with recovery paths for interrupted connections and compatible API migrations.</p>
+        <div class="case-note-tags"><span>Backend state</span><span>Session sync</span><span>OCPP</span></div>
+      </article>
+      <article class="case-note rv">
+        <div class="case-note-index"><span>02 / ESTIMATION</span><small>TELEMETRY · ROLLING POWER</small></div>
+        <h3>Estimate from live conditions.</h3>
+        <p>Remaining energy comes from target and current state of charge. Effective power comes from a rolling telemetry window, with guards for stale, paused, or disconnected sessions.</p>
+        <div class="case-note-tags"><span>SoC</span><span>Power window</span><span>Dynamic ETA</span></div>
+      </article>
+      <article class="case-note rv">
+        <div class="case-note-index"><span>03 / SEARCH</span><small>DEBOUNCE · CACHE · ROUTING</small></div>
+        <h3>Make every lookup deliberate.</h3>
+        <p>A three-character minimum and 500ms debounce reduce repeated requests. A bounded 100-entry cache with a five-minute TTL and UUID v4 session tokens controls Places usage; domain queries route to the internal datastore.</p>
+        <div class="case-note-tags"><span>500ms debounce</span><span>100-entry cache</span><span>UUID v4</span></div>
+      </article>
+      <article class="case-note rv">
+        <div class="case-note-index"><span>04 / TRANSACTIONS</span><small>PHONEPE · VERIFICATION · LEDGER</small></div>
+        <h3>Make the final balance a server decision.</h3>
+        <p>Payment moves through initiated, provider, pending, and server-verified states before the ledger updates. Interrupted flows recover from backend records instead of trusting a client callback alone.</p>
+        <div class="case-note-tags"><span>PhonePe SDK</span><span>Server verification</span><span>Ledger sync</span></div>
+      </article>
+    </div>
+  </section>
 
-  <!-- 02. INTERACTIVE PROJECTS & COMPUTATIONAL SIMULATIONS -->
+  <!-- 04. INTERACTIVE PLAYGROUND -->
   <section id="playground">
     <div class="sec-header">
-      <div class="sec-kicker"><svg class="ico"><use href="#i-orbit"/></svg><span>02 · Algorithmic Simulations &amp; State-Driven Systems</span></div>
-      <h2 class="rv">Interactive Engineering Playground</h2>
-      <p class="sub rv">Translating mathematical models, numerical time-stepping, and deterministic state machines into responsive, interactive software systems you can test directly in the browser.</p>
+      <div class="sec-kicker"><svg class="ico"><use href="#i-orbit"/></svg><span>PLAYGROUND <i>·</i> MODEL A SYSTEM</span></div>
+      <h2 class="rv">A different kind of engineering problem.</h2>
+      <p class="sub rv">The same curiosity about changing states, expressed as a numerical model instead of a shipped app. Adjust the conditions and watch the trajectory change.</p>
     </div>
 
     <div class="playground-stack">
@@ -2486,6 +2827,11 @@
               <span id="sling-frame-tag">BODY: CENTERED</span>
             </div>
             <canvas id="slingshot-canvas"></canvas>
+            <div class="orbit-stages" aria-hidden="true">
+              <span><i></i>Inbound</span>
+              <span><i></i>Periapsis</span>
+              <span><i></i>Outbound</span>
+            </div>
           </div>
 
           <!-- Controls & Real-Time Orbital Telemetry -->
@@ -2554,6 +2900,10 @@
             <h4>03. Frame Momentum Transfer</h4>
             <p>In the planet’s rest frame, approach and departure speeds remain symmetric; in the global coordinate frame, passing behind a moving body (<b>v_p &gt; 0</b>) transfers momentum for a net <b>+Δv</b> gain.</p>
           </div>
+          <div class="note-box">
+            <h4>04. Mission Readout</h4>
+            <p>The live readout tracks speed change, closest approach, and specific energy. Presets compare a flyby, a bound capture, and a retrograde pass using the same integrator.</p>
+          </div>
         </div>
       </article>
 
@@ -2613,97 +2963,7 @@
         </div>
       </article>
     </div>
-  </section>
 
-  <!-- 03. SYSTEMS & ARCHITECTURE CASE STUDIES + LIVE SANDBOXES -->
-  <section id="architecture">
-    <div class="sec-header">
-      <div class="sec-kicker"><svg class="ico"><use href="#i-cpu"/></svg><span>03 · Systems Design, Algorithms &amp; Trade-Offs</span></div>
-      <h2 class="rv">Systems &amp; Architecture</h2>
-      <p class="sub rv">How architectural bottlenecks, real-time synchronization, algorithmic estimation, and transactional consistency were solved across production systems.</p>
-    </div>
-
-    <div class="cases-grid">
-      <!-- Accomplishment 1 -->
-      <article class="case-card rv">
-        <div>
-          <div class="case-header">
-            <span class="case-index">01 · LOCATION-SEARCH PERFORMANCE ENGINEERING</span>
-            <span class="case-domain">places_service.dart · optimized_dual_search_service.dart</span>
-          </div>
-          <h3>Bounded Dual-Search &amp; Intent-Routing Cache Architecture</h3>
-          <div class="case-block">
-            <span class="case-label">Architectural Problem</span>
-            <p>Unthrottled autocomplete queries during user typing generated redundant external Places API requests, high network latency, and avoidable billing overhead.</p>
-          </div>
-          <div class="case-block">
-            <span class="case-label">System Design &amp; Trade-Offs</span>
-            <p>Decoupled search into dedicated service and provider layers with a <b>500ms debounce</b>, <b>3-character minimum threshold</b>, <b>UUID v4 session tokens</b>, a <b>5-minute in-memory TTL cache</b>, and a <b>bounded 100-entry cache</b> (preventing unbounded memory growth) while routing domain-specific queries straight to the internal datastore.</p>
-          </div>
-        </div>
-        <div class="case-formula">Query → [Len≥3] → [500ms Debounce] → [100-Cap / 5m TTL] → Internal DB | Places(UUIDv4)</div>
-      </article>
-
-      <!-- Accomplishment 2 -->
-      <article class="case-card rv" style="transition-delay:.08s">
-        <div>
-          <div class="case-header">
-            <span class="case-index">02 · ALGORITHM DESIGN FOR DYNAMIC ESTIMATION</span>
-            <span class="case-domain">Telemetry Windows · Taper Compensation</span>
-          </div>
-          <h3>Dynamic Completion-Time Estimation from Live Telemetry</h3>
-          <div class="case-block">
-            <span class="case-label">Architectural Problem</span>
-            <p>Static theoretical hardware ratings fail to predict real completion times because power delivery fluctuates with grid conditions, thermal limits, and battery charging taper at high SoC.</p>
-          </div>
-          <div class="case-block">
-            <span class="case-label">Algorithmic Solution</span>
-            <p>Designed a dynamic estimation algorithm evaluating remaining energy from live <b>currentSoc</b>, <b>targetSoc</b>, and <b>energyDeliveredKwh</b> against rolling observed power windows (<b>P_eff</b> over 1–2 minutes), with defensive guards for paused, disconnected, or stale telemetry.</p>
-          </div>
-        </div>
-        <div class="case-formula">E_rem = E_cap × (SOC_target − SOC_curr) / 100  |  T_rem = E_rem / P_eff(rolling)</div>
-      </article>
-
-      <!-- Accomplishment 3 -->
-      <article class="case-card rv" style="transition-delay:.16s">
-        <div>
-          <div class="case-header">
-            <span class="case-index">03 · TRANSACTION-ORIENTED APPLICATION ARCHITECTURE</span>
-            <span class="case-domain">Async State Machines · Ledger Reconciliation</span>
-          </div>
-          <h3>Transaction-Driven Workflows &amp; Cross-Platform Consistency</h3>
-          <div class="case-block">
-            <span class="case-label">Architectural Problem</span>
-            <p>Financial workflows require strict consistency across client UI state, asynchronous SDK callbacks, backend ledger records, and platform-specific Android/iOS payment constraints.</p>
-          </div>
-          <div class="case-block">
-            <span class="case-label">System Design &amp; Trade-Offs</span>
-            <p>Engineered deterministic client state machines (<b>Initiated → Gateway SDK → Pending → Backend Verified</b>) coordinating PhonePe SDK execution, backend transaction verification, interrupted-flow recovery, and wallet ledger updates without relying solely on client callbacks.</p>
-          </div>
-        </div>
-        <div class="case-formula">Client Intent → Backend Txn Ref → Gateway SDK → Server Verification → Ledger Sync</div>
-      </article>
-
-      <!-- Accomplishment 4 -->
-      <article class="case-card rv" style="transition-delay:.24s">
-        <div>
-          <div class="case-header">
-            <span class="case-index">04 · REAL-TIME APPLICATION STATE &amp; DISTRIBUTED SYNC</span>
-            <span class="case-domain">WebSockets · OCPP State · API Migrations</span>
-          </div>
-          <h3>Backend-Authoritative State &amp; Zero-Downtime API Migrations</h3>
-          <div class="case-block">
-            <span class="case-label">Architectural Problem</span>
-            <p>Distributed hardware sessions cannot treat local mobile memory as authoritative, and backend endpoint migrations risk breaking live app versions installed across 15,000+ user devices.</p>
-          </div>
-          <div class="case-block">
-            <span class="case-label">System Design &amp; Trade-Offs</span>
-            <p>Enforced backend-as-source-of-truth state synchronization over WebSockets for live session transitions and failure recovery, and executed backward-compatible API migrations and configuration transitions across live store releases.</p>
-          </div>
-        </div>
-        <div class="case-formula">Hardware Telemetry ⇄ Backend Session State ⇄ WebSocket Stream ⇄ Mobile UI State</div>
-      </article>
-    </div>
 
     <!-- Interactive Production Algorithm Sandboxes -->
     <div class="lab-grid">
@@ -2791,27 +3051,12 @@
     </div>
   </section>
 
-  <!-- 04. PRODUCTION ENGINEERING (5 REAL-WORLD APPLICATIONS) -->
-  <section id="work">
-    <div class="sec-header">
-      <div class="sec-kicker"><svg class="ico"><use href="#i-phone"/></svg><span>04 · Production Engineering &amp; Multi-Client Systems</span></div>
-      <h2 class="rv">Production Systems Delivered</h2>
-      <p class="sub rv">Five cross-platform Android &amp; iOS systems consuming shared backend infrastructure across consumer, partner, dealer, and field-operations domains. Click any system to inspect screens and architecture.</p>
-    </div>
-
-    <div class="filters" id="filter-bar">
-      <span id="filter-ind"></span>
-    </div>
-
-    <div class="apps-grid" id="apps-grid"></div>
-  </section>
-
-  <!-- 05. ENGINEERING WORKFLOW -->
+  <!-- 05. ABOUT / HOW I WORK -->
   <section id="flow">
     <div class="sec-header">
-      <div class="sec-kicker"><svg class="ico"><use href="#i-layers"/></svg><span>05 · End-to-End Engineering Process</span></div>
-      <h2 class="rv">How I Approach Systems</h2>
-      <p class="sub rv">From identifying architectural constraints and modeling state machines to shipping resilient, observable production software.</p>
+      <div class="sec-kicker"><svg class="ico"><use href="#i-layers"/></svg><span>ABOUT <i>·</i> HOW I WORK</span></div>
+      <h2 class="rv">I start with the hard part.</h2>
+      <p class="sub rv">I map the constraints first, make state transitions explicit, then build the smallest reliable path through the system.</p>
     </div>
 
     <div class="steps-wrap" id="steps-wrap">
@@ -2819,12 +3064,12 @@
     </div>
   </section>
 
-  <!-- 06. TECHNICAL CAPABILITIES & CREDENTIALS -->
+  <!-- 06. EXPERIENCE, SKILLS & RECOGNITION -->
   <section id="stack">
     <div class="sec-header">
-      <div class="sec-kicker"><svg class="ico"><use href="#i-shield"/></svg><span>06 · Core Capabilities &amp; Recognition</span></div>
-      <h2 class="rv">Technical Stack &amp; Recognition</h2>
-      <p class="sub rv">Hover or click any skill to morph the 3D particle sculpture into its dedicated symbol and trace where it operates across my production and experimental systems.</p>
+      <div class="sec-kicker"><svg class="ico"><use href="#i-shield"/></svg><span>ABOUT <i>·</i> EXPERIENCE &amp; TOOLS</span></div>
+      <h2 class="rv">The tools are only part of the work.</h2>
+      <p class="sub rv">A cross-platform engineer at Ecoplug Energy India, building customer, partner, analytics, and field products since March 2025. The skills below map back to systems in production.</p>
     </div>
 
     <div id="skill-groups"></div>
@@ -2861,12 +3106,12 @@
     </div>
   </section>
 
-  <!-- 07. FINAL CTA & CONTACT DOCK -->
+  <!-- 07. CONTACT -->
   <section id="cta">
-    <div class="sec-kicker"><svg class="ico"><use href="#i-rocket"/></svg><span>07 · Open to Software Engineering Roles</span></div>
-    <h2 class="rv">Let’s build systems that scale.</h2>
+    <div class="sec-kicker"><svg class="ico"><use href="#i-rocket"/></svg><span>GURUGRAM, INDIA <i>·</i> OPEN TO SOFTWARE ENGINEERING ROLES</span></div>
+    <h2 class="rv">Let’s make the hard part work.</h2>
     <p class="sub rv" style="margin:0 auto">
-      Gurugram, Haryana, India · Software Engineer — Full-Stack Mobile, Systems Design &amp; Algorithms
+      Tell me what you’re building. I’d like to hear about the interesting part.
     </p>
 
     <div class="dock">
@@ -2896,9 +3141,10 @@
 
   <!-- Slide-Over Architecture & Interactive Screen Drawer -->
   <div id="drawer-backdrop"></div>
-  <aside id="drawer" aria-hidden="true"></aside>
+  <aside id="drawer" aria-hidden="true" data-lenis-prevent></aside>
 
   <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -2907,6 +3153,9 @@
     const $ = (s, root = document) => root.querySelector(s);
     const $$ = (s, root = document) => [...root.querySelectorAll(s)];
     const rand = Math.random;
+    const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const cursorHalo = $('#cursor-halo');
+    const canUseCustomCursor = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches;
 
     /* =========================================================================
        1. FAILSAFE PRELOADER CURTAIN & MOBILE NAVIGATION DRAWER
@@ -2921,28 +3170,34 @@
       preFinished = true;
       if (preCountEl) preCountEl.textContent = '100';
       if (preBarEl) preBarEl.style.width = '100%';
-      setTimeout(() => {
+      const revealSite = () => {
         const preEl = $('#preloader');
         if (preEl) preEl.classList.add('done');
         document.body.classList.add('go');
-      }, 220);
+      };
+      if (prefersReducedMotion.matches) revealSite();
+      else setTimeout(revealSite, 220);
     }
 
-    const preTimer = setInterval(() => {
-      preCount = Math.min(100, preCount + 7 + (rand() * 14 | 0));
-      if (preCountEl) preCountEl.textContent = String(preCount).padStart(2, '0');
-      if (preBarEl) preBarEl.style.width = preCount + '%';
-      if (preCount >= 100) {
+    if (prefersReducedMotion.matches) {
+      finishPreloader();
+    } else {
+      const preTimer = setInterval(() => {
+        preCount = Math.min(100, preCount + 7 + (rand() * 14 | 0));
+        if (preCountEl) preCountEl.textContent = String(preCount).padStart(2, '0');
+        if (preBarEl) preBarEl.style.width = preCount + '%';
+        if (preCount >= 100) {
+          clearInterval(preTimer);
+          finishPreloader();
+        }
+      }, 45);
+
+      // Hard failsafe so the curtain never blocks any device
+      setTimeout(() => {
         clearInterval(preTimer);
         finishPreloader();
-      }
-    }, 45);
-
-    // Hard failsafe so the curtain never blocks any device
-    setTimeout(() => {
-      clearInterval(preTimer);
-      finishPreloader();
-    }, 1500);
+      }, 1500);
+    }
 
     const mobMenuBtn = $('#mob-menu-btn');
     const mobNavDrawer = $('#mobile-nav-drawer');
@@ -2973,9 +3228,9 @@
     $('#marquee-track').textContent = marqueeItems.repeat(4);
 
     /* =========================================================================
-       3. HIGH-DENSITY 3D PARTICLE ENGINE (SINGLE-SHELL SPHERE + 31 IDENTITIES)
+       3. HIGH-DENSITY 3D PARTICLE ENGINE (FORMING SYSTEM SHAPES)
        ========================================================================= */
-    const PARTICLE_COUNT = innerWidth < 768 ? 1900 : 3800;
+    const PARTICLE_COUNT = innerWidth < 768 ? 2800 : 9000;
     const vec3 = (x, y, z = 0) => [x, y, z];
 
     function sortPointsCleanly(pts) {
@@ -3121,6 +3376,21 @@
     }
 
     // 1. PURE SINGLE-SHELL FIBONACCI SPHERE (Zero inner concentric sphere)
+    function appendPointSphere(pts, center, radius, count, seedOffset = 0) {
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < count; i++) {
+        const y = 1 - 2 * ((i + 0.5) / Math.max(1, count));
+        const ringRadius = Math.sqrt(Math.max(0, 1 - y * y));
+        const theta = goldenAngle * (i + seedOffset);
+        const pointRadius = radius * (0.94 + rand() * 0.12);
+        pts.push([
+          center[0] + Math.cos(theta) * ringRadius * pointRadius,
+          center[1] + y * pointRadius,
+          center[2] + Math.sin(theta) * ringRadius * pointRadius
+        ]);
+      }
+    }
+
     function makeSphere() {
       const pts = [];
       const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -3129,7 +3399,13 @@
         const y = 1 - (i / Math.max(1, PARTICLE_COUNT - 1)) * 2;
         const rad = Math.sqrt(Math.max(0, 1 - y * y));
         const theta = goldenAngle * i;
-        pts.push([Math.cos(theta) * rad * R, y * R, Math.sin(theta) * rad * R]);
+        const shellJitter = 0.975 + rand() * 0.05;
+        const angleJitter = (rand() - 0.5) * 0.012;
+        pts.push([
+          Math.cos(theta + angleJitter) * rad * R * shellJitter,
+          y * R * shellJitter,
+          Math.sin(theta + angleJitter) * rad * R * shellJitter
+        ]);
       }
       return sortPointsCleanly(pts);
     }
@@ -3163,19 +3439,42 @@
 
     // 3. Smartphone
     function makePhone() {
-      const outer = roundedRectPoly(0, 0, 1.48, 2.74, 0.22);
-      const inner = roundedRectPoly(0, 0, 1.30, 2.52, 0.16);
-      const island = roundedRectPoly(0, 1.10, 0.36, 0.09, 0.04, 4);
-      const home = [[[-0.26, -1.14], [0.26, -1.14]]];
-      const card1 = roundedRectPoly(0, 0.48, 1.04, 0.56, 0.08, 4);
-      const card2 = roundedRectPoly(0, -0.32, 1.04, 0.68, 0.08, 4);
-      const pts = [
-        ...samplePolylines([outer], Math.floor(PARTICLE_COUNT * 0.34), 0.009),
-        ...samplePolylines([inner], Math.floor(PARTICLE_COUNT * 0.24), 0.009),
-        ...samplePolylines([island, ...home], Math.floor(PARTICLE_COUNT * 0.12), 0.008),
-        ...samplePolylines([card1, card2], PARTICLE_COUNT - Math.floor(PARTICLE_COUNT * 0.70), 0.01)
+      const atDepth = (poly, z) => poly.map(([x, y]) => [x, y, z]);
+      const outerFront = atDepth(roundedRectPoly(0, 0, 1.54, 2.86, 0.24, 8), 0.055);
+      const outerBack = atDepth(roundedRectPoly(0.025, -0.015, 1.54, 2.86, 0.24, 8), -0.075);
+      const bezel = atDepth(roundedRectPoly(0, 0, 1.38, 2.68, 0.18, 8), 0.075);
+      const display = roundedRectPoly(0, -0.025, 1.22, 2.34, 0.12, 8);
+      const displayEdge = atDepth(display, 0.095);
+      const notch = atDepth(roundedRectPoly(0, 1.075, 0.40, 0.09, 0.045, 6), 0.11);
+      const speaker = [[[-0.10, 1.075, 0.115], [0.10, 1.075, 0.115]]];
+      const homeBar = [[[-0.19, -1.22, 0.11], [0.19, -1.22, 0.11]]];
+      const corners = [0, 9, 18, 27];
+      const sideDepth = corners.map(index => [outerFront[index], outerBack[index]]);
+      const controls = [
+        [[-0.79, 0.62, 0.02], [-0.79, 0.38, 0.02]],
+        [[0.82, 0.72, 0.02], [0.82, 0.34, 0.02]],
+        [[0.82, 0.18, 0.02], [0.82, -0.04, 0.02]],
+        [[-0.12, -1.44, 0.015], [0.12, -1.44, 0.015]]
       ];
-      return padPoints(pts);
+
+      const cardTop = atDepth(roundedRectPoly(0, 0.25, 1.02, 0.54, 0.075, 6), 0.115);
+      const cardBottom = atDepth(roundedRectPoly(0, -0.48, 1.02, 0.58, 0.075, 6), 0.115);
+      const avatar = sampleArc(-0.34, 0.25, 0.12, 0.12, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.022), 0.004, 0.12);
+      const navIcons = [-0.34, 0, 0.34].flatMap((x, index) => sampleArc(x, -1.02, 0.055, 0.055, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.012), 0.003, 0.12 + index * 0.002));
+      const interfaceLines = [
+        [[-0.38, 0.88, 0.12], [-0.22, 0.88, 0.12]], [[0.23, 0.88, 0.12], [0.39, 0.88, 0.12]],
+        [[-0.38, 0.66, 0.12], [0.37, 0.66, 0.12]],
+        [[-0.16, 0.32, 0.12], [0.37, 0.32, 0.12]], [[-0.16, 0.19, 0.12], [0.20, 0.19, 0.12]],
+        [[-0.40, 0.02, 0.12], [0.38, 0.02, 0.12]],
+        [[-0.39, -0.22, 0.12], [0.18, -0.22, 0.12]], [[-0.39, -0.34, 0.12], [0.33, -0.34, 0.12]],
+        [[-0.40, -0.70, 0.12], [0.38, -0.70, 0.12]], [[-0.39, -0.84, 0.12], [0.15, -0.84, 0.12]]
+      ];
+      const fill = fillPolygonInterior(display, Math.floor(PARTICLE_COUNT * 0.06), 0.012)
+        .map(([x, y, z]) => [x, y, z + 0.105]);
+      const frame = samplePolylines([outerFront, outerBack, bezel, displayEdge, ...sideDepth, ...controls], Math.floor(PARTICLE_COUNT * 0.31), 0.004, 0.018);
+      const cards = samplePolylines([notch, ...speaker, ...homeBar, cardTop, cardBottom], Math.floor(PARTICLE_COUNT * 0.25), 0.004, 0.012);
+      const details = samplePolylines(interfaceLines, PARTICLE_COUNT - frame.length - cards.length - fill.length - avatar.length - navIcons.length, 0.004, 0.014);
+      return padPoints([...frame, ...cards, ...details, ...fill, ...avatar, ...navIcons]);
     }
 
     // 4. Transaction Card & Ledger
@@ -3492,9 +3791,135 @@
       return padPoints(samplePolylines([tri, ...cross], PARTICLE_COUNT, 0.01));
     }
 
+    // 32. Laptop workstation with a crisp screen, data rows, keyboard, and trackpad.
+    function makeLaptop() {
+      // A three-quarter laptop sketch with a raised display, visible shell depth, and a widening keyboard deck.
+      const screen = [[-0.90, -0.035, 0.00], [0.90, -0.035, 0.00], [0.72, 1.19, 0.14], [-0.72, 1.19, 0.14], [-0.90, -0.035, 0.00]];
+      const screenBack = [[-0.95, -0.085, -0.09], [0.95, -0.085, -0.09], [0.75, 1.20, 0.055], [-0.75, 1.20, 0.055], [-0.95, -0.085, -0.09]];
+      const screenInset = [[-0.78, 0.075, 0.035], [0.78, 0.075, 0.035], [0.625, 1.04, 0.15], [-0.625, 1.04, 0.15], [-0.78, 0.075, 0.035]];
+      const deck = [[-0.92, -0.09, 0.00], [0.92, -0.09, 0.00], [1.34, -0.57, 0.22], [-1.34, -0.57, 0.22], [-0.92, -0.09, 0.00]];
+      const deckLip = [[-1.34, -0.57, 0.22], [1.34, -0.57, 0.22], [1.28, -0.66, 0.18], [-1.28, -0.66, 0.18], [-1.34, -0.57, 0.22]];
+      const deckInset = [[-0.79, -0.15, 0.055], [0.79, -0.15, 0.055], [1.12, -0.50, 0.20], [-1.12, -0.50, 0.20], [-0.79, -0.15, 0.055]];
+      const hinge = [[[-0.84, -0.105, 0.018], [0.84, -0.105, 0.018]]];
+      const screenSideDepth = [0, 2, 4].map(index => [screen[index], screenBack[index]]);
+
+      const keyboard = [];
+      for (let row = 0; row < 3; row++) {
+        const y = -0.19 - row * 0.078;
+        const left = -0.66 - row * 0.095;
+        const span = 1.32 + row * 0.19;
+        const z = 0.075 + row * 0.038;
+        const keyGap = span * 0.018;
+        const keyWidth = (span - keyGap * 8) / 9;
+        for (let col = 0; col < 9; col++) {
+          const x = left + col * (keyWidth + keyGap);
+          const w = keyWidth * 0.88;
+          const h = 0.03 + row * 0.003;
+          keyboard.push([[x, y, z], [x + w, y, z], [x + w, y - h, z + 0.004], [x, y - h, z + 0.004], [x, y, z]]);
+        }
+      }
+      const spacebar = [[[-0.30, -0.405, 0.18], [0.30, -0.405, 0.18]]];
+      const trackpad = [[-0.27, -0.43, 0.17], [0.27, -0.43, 0.17], [0.36, -0.54, 0.21], [-0.36, -0.54, 0.21], [-0.27, -0.43, 0.17]];
+      const displayRows = [
+        [[-0.47, 0.82, 0.11], [0.08, 0.82, 0.11]], [[-0.51, 0.62, 0.125], [0.40, 0.62, 0.125]],
+        [[-0.54, 0.42, 0.14], [0.16, 0.42, 0.14]], [[-0.56, 0.22, 0.155], [0.34, 0.22, 0.155]]
+      ];
+      const screenFill = fillPolygonInterior(screenInset.map(([x, y]) => [x, y]), Math.floor(PARTICLE_COUNT * 0.055), 0.008)
+        .map(([x, y, z]) => [x, y, z + 0.105]);
+      const speakers = [];
+      for (let i = 0; i < 5; i++) {
+        const y = -0.23 - i * 0.045;
+        speakers.push([[-0.82 - i * 0.045, y, 0.10], [-0.74 - i * 0.045, y, 0.10]]);
+        speakers.push([[0.82 + i * 0.045, y, 0.10], [0.74 + i * 0.045, y, 0.10]]);
+      }
+      const ports = [[[-0.96, -0.25, 0.05], [-0.91, -0.31, 0.11]], [[0.96, -0.25, 0.05], [1.02, -0.31, 0.12]]];
+
+      const shell = samplePolylines([screen, screenBack, screenInset, ...screenSideDepth, deck, deckLip, deckInset, ...hinge, ...ports], Math.floor(PARTICLE_COUNT * 0.34), 0.004, 0.018);
+      const keys = samplePolylines([...keyboard, ...spacebar, ...speakers, trackpad], Math.floor(PARTICLE_COUNT * 0.31), 0.003, 0.012);
+      const screenUi = samplePolylines(displayRows, PARTICLE_COUNT - shell.length - keys.length - screenFill.length, 0.004, 0.012);
+      return padPoints([...shell, ...keys, ...screenUi, ...screenFill]);
+    }
+
+    // 33. Atomic nucleus: compact proton/neutron clusters surrounded by three electron paths.
+    function makeAtom() {
+      const pts = [];
+      const shellCount = Math.floor(PARTICLE_COUNT * 0.27);
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < shellCount; i++) {
+        const y = 1 - 2 * ((i + 0.5) / shellCount);
+        const ringRadius = Math.sqrt(1 - y * y);
+        const theta = goldenAngle * i;
+        const radius = 1.34 + (rand() - 0.5) * 0.025;
+        pts.push([Math.cos(theta) * ringRadius * radius, y * radius, Math.sin(theta) * ringRadius * radius]);
+      }
+      const orbitCount = Math.floor(PARTICLE_COUNT * 0.12);
+      for (let i = 0; i < orbitCount; i++) {
+        const t = (i / orbitCount) * Math.PI * 2;
+        const wobble = (rand() - 0.5) * 0.018;
+        const radius = 0.78;
+        pts.push([Math.cos(t) * radius, Math.sin(t) * radius, wobble]);
+        pts.push([Math.cos(t + 0.7) * radius * 0.94, wobble, Math.sin(t + 0.7) * radius * 0.94]);
+        const tilted = t + 0.2;
+        pts.push([Math.cos(tilted) * radius * 0.72, Math.sin(tilted) * radius * 0.72, Math.sin(tilted) * radius * 0.54]);
+      }
+      // Four small electron spheres sit directly on the lower orbit arcs so the atom reads as a complete orbital system.
+      const orbitSpheres = [
+        [-0.55, -0.55, 0.025], [0, -0.79, 0.025], [0.55, -0.55, 0.025], [0, -0.015, -0.91]
+      ];
+      const satelliteCount = Math.max(48, Math.floor(PARTICLE_COUNT * 0.022));
+      orbitSpheres.forEach((center, index) => appendPointSphere(pts, center, 0.115, satelliteCount, index * satelliteCount));
+
+      const centers = [[-0.14, 0.04, 0.08], [0.14, -0.04, -0.08], [0.02, 0.14, -0.04], [-0.02, -0.14, 0.04]];
+      const perCluster = Math.floor((PARTICLE_COUNT - pts.length) / centers.length);
+      centers.forEach(([cx, cy, cz], clusterIdx) => {
+        for (let i = 0; i < perCluster; i++) {
+          const y = 1 - 2 * ((i + 0.5) / perCluster);
+          const radius = Math.sqrt(Math.max(0, 1 - y * y)) * 0.19;
+          const theta = goldenAngle * (i + clusterIdx * perCluster);
+          pts.push([cx + Math.cos(theta) * radius, cy + y * 0.19, cz + Math.sin(theta) * radius]);
+        }
+      });
+      return padPoints(pts);
+    }
+
+    // 34. Laptop-to-network transmission: device, data pulses, routing nodes, and signal arcs.
+    function makeTransmission() {
+      const deviceScreen = roundedRectPoly(-0.58, -0.08, 0.82, 0.92, 0.08, 6);
+      const deviceBase = [[-1.1, -0.62], [-0.05, -0.62], [-0.19, -0.76], [-0.95, -0.76], [-1.1, -0.62]];
+      const deviceLines = [[[-0.86, 0.18], [-0.31, 0.18]], [[-0.86, -0.03], [-0.43, -0.03]], [[-0.86, -0.24], [-0.56, -0.24]]];
+      const route = [
+        [[-0.03, -0.08], [0.28, -0.08], [0.58, 0.52], [1.02, 0.52]],
+        [[0.28, -0.08], [0.58, -0.62], [1.02, -0.62]],
+        [[0.18, -0.08], [0.82, -0.08]]
+      ];
+      const upperNode = roundedRectPoly(1.03, 0.52, 0.42, 0.36, 0.08, 5);
+      const lowerNode = roundedRectPoly(1.03, -0.62, 0.42, 0.36, 0.08, 5);
+      const arcs = [];
+      for (const radius of [0.24, 0.43, 0.62]) {
+        const arc = [];
+        for (let i = 0; i <= 18; i++) {
+          const angle = -0.92 + (i / 18) * 1.84;
+          arc.push([0.16 + Math.cos(angle) * radius, -0.08 + Math.sin(angle) * radius]);
+        }
+        arcs.push(arc);
+      }
+      const pulses = [];
+      for (const [x, y] of [[0.21, -0.08], [0.53, 0.52], [0.53, -0.62]]) {
+        pulses.push(...sampleArc(x, y, 0.075, 0.075, 0, Math.PI * 2, Math.floor(PARTICLE_COUNT * 0.025), 0.004));
+      }
+      const staticPaths = [...route, ...arcs.map(arc => arc)];
+      return padPoints([
+        ...samplePolylines([deviceScreen, deviceBase, ...deviceLines, upperNode, lowerNode, ...staticPaths], PARTICLE_COUNT - pulses.length, 0.009, 0.05),
+        ...pulses
+      ]);
+    }
+
     const SHAPE_REGISTRY = {
       sphere:     { label: 'Systems Core', fn: makeSphere },
       orbit:      { label: 'Orbital Trajectory', fn: makeOrbitSlingshot },
+      laptop:     { label: 'Laptop Workstation', fn: makeLaptop },
+      atom:       { label: 'Proton & Neutron Core', fn: makeAtom },
+      transmission:{ label: 'Technology Transmission', fn: makeTransmission },
       mobile:     { label: 'Mobile Systems', fn: makePhone },
       payments:   { label: 'Transaction Ledger', fn: makePaymentCard },
       code:       { label: 'Algorithms', fn: makeCodeBrackets },
@@ -3527,12 +3952,47 @@
     };
 
     const SHAPE_CACHE = {};
+    // The hero cycle was composed by eye around its own anchor, so it keeps its original origin.
+    const HERO_SHAPE_KEYS = ['sphere', 'laptop', 'atom', 'transmission'];
+
+    // Every other shape is re-centred on the middle of its bounding box (x, y and z). Several symbols
+    // (Dart, Flutter, Stores, DSA, OOPs, Laptop…) were modelled 0.1–0.3 units off the origin, so they
+    // sat to one side of the screen centre and swung sideways whenever the object rotated.
+    function recenterShape(key, points) {
+      if (HERO_SHAPE_KEYS.includes(key)) return points;
+      const b = getShapeBounds(points);
+      // Horizontally, centre halfway between the outline and the visual mass (optical centring), so
+      // lopsided marks such as the Play triangle don't read as "pushed to one side".
+      let sumX = 0;
+      for (const p of points) sumX += p[0];
+      const cx = (b.center[0] + sumX / points.length) / 2;
+      const cy = b.center[1];
+      const cz = b.center[2];
+      if (Math.abs(cx) + Math.abs(cy) + Math.abs(cz) < 1e-4) return points;
+      return points.map(p => [p[0] - cx, p[1] - cy, p[2] - cz]);
+    }
+
     function getShapePoints(key) {
       if (!SHAPE_CACHE[key]) {
         const entry = SHAPE_REGISTRY[key] || SHAPE_REGISTRY.sphere;
-        SHAPE_CACHE[key] = entry.fn();
+        SHAPE_CACHE[key] = recenterShape(key, entry.fn());
       }
       return SHAPE_CACHE[key];
+    }
+
+    function getShapeBounds(points) {
+      const min = [Infinity, Infinity, Infinity];
+      const max = [-Infinity, -Infinity, -Infinity];
+      for (const point of points) {
+        for (let axis = 0; axis < 3; axis++) {
+          min[axis] = Math.min(min[axis], point[axis]);
+          max[axis] = Math.max(max[axis], point[axis]);
+        }
+      }
+      const center = min.map((value, axis) => (value + max[axis]) * 0.5);
+      let radius = 0;
+      for (const point of points) radius = Math.max(radius, Math.hypot(point[0] - center[0], point[1] - center[1], point[2] - center[2]));
+      return { min, max, center, radius: Math.max(0.12, radius) };
     }
 
     ['sphere', 'mobile', 'sysdesign', 'code'].forEach(getShapePoints);
@@ -3540,10 +4000,7 @@
     const APP_SHAPE_KEYS = ['bolt', 'bars', 'shield', 'cube', 'pin'];
 
     const HERO_PILLS = [
-      { key: 'sphere', label: '01 Systems Core', icon: 'i-sphere' },
-      { key: 'mobile', label: '02 Mobile', icon: 'i-phone' },
-      { key: 'sysdesign', label: '03 Architecture', icon: 'i-cube' },
-      { key: 'code', label: '04 Algorithms', icon: 'i-code' }
+      { key: 'sphere', label: 'Systems in motion', icon: 'i-sphere' }
     ];
 
     let activeHeroIdx = 0;
@@ -3566,9 +4023,6 @@
       $$('.pill', pillsWrap).forEach((p, j) => p.classList.toggle('on', j === idx));
     }
 
-    setInterval(() => {
-      if (autoCycleHero) setHeroShape((activeHeroIdx + 1) % HERO_PILLS.length);
-    }, 2600);
 
     // Pure white soft-glow sprite so Three.js material.color tints cleanly between Orange & Grey
     function createParticleGlowTexture() {
@@ -3590,6 +4044,7 @@
     let activeSkillShapeKey = null;
     let lockedSkillShapeKey = null;
     let streamRunning = false;
+    let renderReducedParticleState = () => {};
 
     if (window.THREE) {
       const bgCanvas = $('#bg-canvas');
@@ -3610,11 +4065,12 @@
       }
       geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
-      const ORANGE_COLOR = new THREE.Color(0xFF5C00);
+      const ORANGE_COLOR = new THREE.Color(0xFF4F1F);
+      const WHITE_COLOR = new THREE.Color(0xF1EEE9);
       const GREY_COLOR = new THREE.Color(0x9CA3AF);
 
       const pointsMaterial = new THREE.PointsMaterial({
-        size: innerWidth < 768 ? 0.056 : 0.052,
+        size: innerWidth < 768 ? 0.036 : 0.032,
         color: ORANGE_COLOR.clone(),
         map: createParticleGlowTexture(),
         transparent: true,
@@ -3626,12 +4082,67 @@
       const pointsMesh = new THREE.Points(geometry, pointsMaterial);
       scene.add(pointsMesh);
 
-      let mouseX = 0, mouseY = 0;
+      // Per-particle flow tables: each particle travels at its own pace so shapes are "drawn"
+      // as a flowing stream instead of one flat morph.
+      const pHash = new Float32Array(PARTICLE_COUNT);
+      const pEase = new Float32Array(PARTICLE_COUNT);
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const h = Math.abs(Math.sin(i * 91.3458 + 17.17) * 43758.5453) % 1;
+        pHash[i] = h;
+        pEase[i] = 0.048 + 0.092 * h;
+      }
+
+      // Far-field dust: a sparse second layer that parallaxes with scroll for depth.
+      const DUST_COUNT = innerWidth < 768 ? 260 : 720;
+      const dustPositions = new Float32Array(DUST_COUNT * 3);
+      for (let i = 0; i < DUST_COUNT; i++) {
+        dustPositions[i * 3] = (rand() - 0.5) * 17;
+        dustPositions[i * 3 + 1] = (rand() - 0.5) * 20;
+        dustPositions[i * 3 + 2] = -7 + rand() * 9;
+      }
+      const DUST_H = 16;
+      const dustBase = Float32Array.from(dustPositions);
+      const dustGeometry = new THREE.BufferGeometry();
+      dustGeometry.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+      const dustMaterial = new THREE.PointsMaterial({
+        size: 0.03,
+        color: 0xB9B4AE,
+        map: createParticleGlowTexture(),
+        transparent: true,
+        opacity: 0.0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const dustMesh = new THREE.Points(dustGeometry, dustMaterial);
+      scene.add(dustMesh);
+
+      let mouseX = 0, mouseY = 0, pointerActive = false;
+      const cursorHalo = $('#cursor-halo');
+      const cursorLocal = new THREE.Vector3();
+      const pointerNdc = new THREE.Vector2();
+      const cursorRaycaster = new THREE.Raycaster();
+      const cursorWorldToLocal = new THREE.Matrix4();
+      const cursorLocalRay = new THREE.Ray(new THREE.Vector3(), new THREE.Vector3(0, 0, -1));
+      const cursorShapeSphere = new THREE.Sphere(new THREE.Vector3(), 1);
+      let cursorShapeKey = '';
+      let cursorShapeBounds = null;
+      const canUseCursorField = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches;
       addEventListener('pointermove', (e) => {
         const w = Math.max(1, innerWidth);
         const h = Math.max(1, innerHeight);
         mouseX = (e.clientX / w) * 2 - 1;
         mouseY = -((e.clientY / h) * 2 - 1);
+        pointerActive = canUseCursorField;
+        if (cursorHalo && canUseCursorField) {
+          document.documentElement.classList.add('has-custom-cursor');
+          cursorHalo.style.setProperty('--cursor-x', `${e.clientX}px`);
+          cursorHalo.style.setProperty('--cursor-y', `${e.clientY}px`);
+          cursorHalo.classList.add('active');
+        }
+      });
+      addEventListener('pointerleave', () => {
+        pointerActive = false;
+        cursorHalo?.classList.remove('active');
       });
 
       function resizeThree() {
@@ -3642,115 +4153,296 @@
         camera.updateProjectionMatrix();
       }
       resizeThree();
-      addEventListener('resize', resizeThree);
+      addEventListener('resize', () => {
+        resizeThree();
+        renderReducedParticleState();
+      });
 
       const clock = new THREE.Clock();
       let burstImpulse = 0;
       let lastShapeStateKey = '';
       let scatterLevel = 0;
       let groupX = 0, groupY = 0, groupScale = 1;
+      let scrollVel = 0, lastScrollY = window.scrollY, spinKick = 0, zPush = 0, lastSecIdx = -1;
       let colorBlend = 0;
 
-      const trackedSections = ['hero', 'playground', 'architecture', 'work', 'flow', 'stack', 'cta'].map(id => document.getElementById(id));
-      const SECTION_NAMES = ['Profile', 'Simulations', 'Architecture', 'Production', 'Workflow', 'Stack', 'Contact'];
+      const trackedSections = ['hero', 'work', 'architecture', 'playground', 'flow', 'stack', 'cta'].map(id => document.getElementById(id));
+      const SECTION_NAMES = ['Profile', 'Selected Work', 'Systems', 'Playground', 'How I Work', 'About', 'Contact'];
+      const HERO_INTRO_SECONDS = 7.8;
+      const HERO_FORM_CYCLE = ['sphere', 'laptop', 'atom', 'transmission'];
+      const smooth01 = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 
-      (function animateThree() {
-        requestAnimationFrame(animateThree);
+      // One stage model for every section: the object always lives in the MIDDLE of the viewport
+      // (x = 0). Only the hero starts on the right beside the headline and glides to centre as you scroll.
+      function computeStage(secIdx, elapsed) {
+        const vh = Math.max(1, innerHeight);
+        const vw = Math.max(1, innerWidth);
+        const isMobile = vw < 768;
+        const st = { shapeKey: 'sphere', nx: 0, ny: 0, scale: 1, opacity: 0.3 };
+        const midScale = isMobile ? 0.6 : 1.22;
+
+        if (secIdx === 0) {
+          st.shapeKey = elapsed < HERO_INTRO_SECONDS
+            ? 'sphere'
+            : HERO_FORM_CYCLE[Math.floor((elapsed - HERO_INTRO_SECONDS) / 5.8) % HERO_FORM_CYCLE.length];
+          let hx = 0, hy = 0, hs = midScale;
+          const r = heroStage ? heroStage.getBoundingClientRect() : null;
+          if (r && r.width > 0 && r.height > 0) {
+            // Page-space position of the hero stage (independent of current scroll) so the glide to centre is smooth.
+            const cx = r.left + r.width / 2;
+            const cy = r.top + scrollY + r.height / 2;
+            hx = (cx / vw) * 2 - 1;
+            hy = -((cy / vh) * 2 - 1);
+            hs = isMobile
+              ? Math.max(0.56, Math.min(0.84, (r.height / vh) * 2.05))
+              : Math.max(0.62, Math.min(1.04, (r.height / vh) * 2.05));
+            const introMove = Math.min(1, Math.max(0, (elapsed - 2.25) / 1.15));
+            hx -= introMove * (isMobile ? 0.06 : 0.16);
+            hy += isMobile ? 0 : 0.50;
+          }
+          const p = smooth01(scrollY / (vh * 0.55));
+          st.nx = hx + (0 - hx) * p;
+          st.ny = hy + (0 - hy) * p;
+          st.scale = hs + (midScale - hs) * p;
+          st.opacity = 0.95 + ((isMobile ? 0.16 : 0.42) - 0.95) * p;
+        } else if (secIdx === 1) {
+          st.shapeKey = hoveredAppIdx >= 0 ? APP_SHAPE_KEYS[hoveredAppIdx] : 'mobile';
+          st.scale = midScale;
+          st.opacity = isMobile ? 0.17 : 0.44;
+        } else if (secIdx === 2) {
+          const notes = $$('.case-note');
+          let noteIdx = 0;
+          notes.forEach((note, idx) => { if (note.getBoundingClientRect().top < vh * 0.55) noteIdx = idx; });
+          st.shapeKey = ['websockets', 'eta', 'cache', 'payments'][noteIdx] || 'sysdesign';
+          st.scale = midScale;
+          st.opacity = isMobile ? 0.17 : 0.44;
+        } else if (secIdx === 3) {
+          st.shapeKey = streamRunning ? 'eta' : 'orbit';
+          st.scale = midScale;
+          st.opacity = isMobile ? 0.16 : 0.40;
+        } else if (secIdx === 4) {
+          const r = trackedSections[4].getBoundingClientRect();
+          const stepIdx = Math.min(3, Math.max(0, Math.floor(((vh * 0.72 - r.top - 90) / Math.max(120, r.height - 90)) * 4)));
+          st.shapeKey = ['sysdesign', 'websockets', 'cache', 'stores'][stepIdx];
+          st.scale = midScale;
+          st.opacity = isMobile ? 0.16 : 0.42;
+        } else if (secIdx === 5) {
+          st.shapeKey = activeSkillShapeKey || lockedSkillShapeKey || 'dart';
+          st.scale = midScale;
+          // spotlight: the symbol you are inspecting reads clearly, idle it stays a quiet backdrop
+          const skillActive = !!(activeSkillShapeKey || lockedSkillShapeKey);
+          st.opacity = isMobile ? (skillActive ? 0.32 : 0.17) : (skillActive ? 0.74 : 0.44);
+        } else if (secIdx === 6) {
+          st.shapeKey = 'sphere';
+          const titleRect = trackedSections[6]?.querySelector('h2')?.getBoundingClientRect();
+          if (titleRect?.width && titleRect.height) {
+            st.ny = -(((titleRect.top + titleRect.height / 2) / vh) * 2 - 1);
+          }
+          st.scale = isMobile ? 0.7 : 1.12;
+          st.opacity = isMobile ? 0.14 : 0.30;
+        } else {
+          st.scale = 0.42;
+          st.opacity = 0;
+        }
+        return st;
+      }
+
+      function currentSection() {
+        const vh = Math.max(1, innerHeight);
+        let secIdx = 0;
+        trackedSections.forEach((sec, idx) => {
+          if (sec && sec.getBoundingClientRect().top < vh * 0.48) secIdx = idx;
+        });
+        return secIdx;
+      }
+
+      renderReducedParticleState = () => {
+        if (!prefersReducedMotion.matches) return;
+        const isMobile = innerWidth < 768;
+        const frustumWidth = 4.55 * camera.aspect;
+        const secIdx = currentSection();
+        const st = computeStage(secIdx, 0);
+        const shapeKey = st.shapeKey;
+        const targetPoints = getShapePoints(shapeKey);
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const point = targetPoints[i];
+          positions[i * 3] = point[0];
+          positions[i * 3 + 1] = point[1];
+          positions[i * 3 + 2] = point[2];
+        }
+        pointsMesh.position.set(st.nx * (frustumWidth / 2), st.ny * 2.2, 0);
+        pointsMesh.scale.setScalar(st.scale);
+        pointsMesh.rotation.set(0, 0, 0);
+        dustMaterial.opacity = 0.18;
+        pointsMaterial.color.copy(ORANGE_COLOR);
+        pointsMaterial.size = shapeKey === 'sphere'
+          ? (isMobile ? 0.036 : 0.032)
+          : ((shapeKey === 'mobile' || shapeKey === 'laptop') ? (isMobile ? 0.027 : 0.022) : (isMobile ? 0.030 : 0.026));
+        pointsMaterial.opacity = st.opacity;
+        geometry.attributes.position.needsUpdate = true;
+        renderer.render(scene, camera);
+      };
+
+      let threeFrameId = 0;
+      let threeLoopActive = false;
+      function stopThreeLoop() {
+        if (threeFrameId) cancelAnimationFrame(threeFrameId);
+        threeFrameId = 0;
+        threeLoopActive = false;
+      }
+      function startThreeLoop() {
+        if (threeLoopActive || document.hidden || prefersReducedMotion.matches) return;
+        threeLoopActive = true;
+        threeFrameId = requestAnimationFrame(animateThree);
+      }
+      function animateThree() {
+        if (!threeLoopActive || document.hidden || prefersReducedMotion.matches) {
+          stopThreeLoop();
+          return;
+        }
+        threeFrameId = requestAnimationFrame(animateThree);
         const elapsed = clock.getElapsedTime();
         const vh = Math.max(1, innerHeight);
         const vw = Math.max(1, innerWidth);
         const isMobile = vw < 768;
         const frustumWidth = 4.55 * camera.aspect;
 
-        let secIdx = 0;
-        trackedSections.forEach((sec, idx) => {
-          if (sec && sec.getBoundingClientRect().top < vh * 0.48) secIdx = idx;
-        });
+        const secIdx = currentSection();
+        const stage = computeStage(secIdx, elapsed);
+        const shapeKey = stage.shapeKey;
+        const targetNormX = stage.nx;
+        const targetNormY = stage.ny;
+        const targetScale = stage.scale;
+        const targetOpacity = stage.opacity;
 
-        let shapeKey = HERO_PILLS[activeHeroIdx].key;
-        let targetNormX = 0;
-        let targetNormY = 0;
-        let targetScale = 1;
-        let targetOpacity = 0.94;
-
-        if (secIdx === 0) {
-          shapeKey = HERO_PILLS[activeHeroIdx].key;
-          const r = heroStage ? heroStage.getBoundingClientRect() : null;
-          if (r && r.width > 0 && r.height > 0) {
-            targetNormX = ((r.left + r.width / 2) / vw) * 2 - 1;
-            targetNormY = -(((r.top + r.height / 2) / vh) * 2 - 1);
-            targetScale = isMobile
-              ? Math.max(0.56, Math.min(0.84, (r.height / vh) * 2.05))
-              : Math.max(0.62, Math.min(1.04, (r.height / vh) * 2.05));
-          }
-          targetOpacity = 0.95;
-        } else if (secIdx === 1) {
-          shapeKey = 'orbit';
-          targetNormX = isMobile ? 0 : 0.68;
-          targetScale = 0.84;
-          targetOpacity = isMobile ? 0.14 : 0.34;
-        } else if (secIdx === 2) {
-          shapeKey = streamRunning ? 'eta' : 'cache';
-          targetNormX = isMobile ? 0 : -0.68;
-          targetScale = 0.84;
-          targetOpacity = isMobile ? 0.14 : 0.32;
-        } else if (secIdx === 3) {
-          shapeKey = hoveredAppIdx >= 0 ? APP_SHAPE_KEYS[hoveredAppIdx] : 'mobile';
-          targetNormX = isMobile ? 0 : 0.66;
-          targetScale = 0.86;
-          targetOpacity = isMobile ? 0.14 : 0.42;
-        } else if (secIdx === 4) {
-          const r = trackedSections[4].getBoundingClientRect();
-          const stepIdx = Math.min(3, Math.max(0, Math.floor(((vh * 0.72 - r.top - 90) / Math.max(120, r.height - 90)) * 4)));
-          const flowKeys = ['sysdesign', 'websockets', 'cache', 'stores'];
-          shapeKey = flowKeys[stepIdx];
-          targetNormY = 0.08;
-          targetScale = 0.82;
-          targetOpacity = 0.28;
-        } else if (secIdx === 5) {
-          shapeKey = activeSkillShapeKey || lockedSkillShapeKey || 'dart';
-          targetNormX = isMobile ? 0 : 0.68;
-          targetScale = 0.88;
-          targetOpacity = isMobile ? 0.18 : 0.56;
-        } else {
-          shapeKey = 'sphere';
-          targetScale = 1.32;
-          targetOpacity = 0.45;
-        }
+        // Scroll velocity drives the immersion: spin, depth push and a brief dispersal.
+        const sy = window.scrollY;
+        scrollVel += ((sy - lastScrollY) - scrollVel) * 0.14;
+        lastScrollY = sy;
+        const velAbs = Math.min(1, Math.abs(scrollVel) / 70);
+        // Scrolling twists the object, but the twist unwinds once the page stops, so flat symbols
+        // (Dart, Python, JS…) always settle face-on instead of freezing edge-on or mirrored.
+        spinKick = Math.max(-1.5, Math.min(1.5, (spinKick + scrollVel * 0.0042) * 0.92));
+        zPush += (velAbs * 0.55 - zPush) * 0.08;
 
         const targetPoints = getShapePoints(shapeKey);
         const shapeMeta = SHAPE_REGISTRY[shapeKey] || SHAPE_REGISTRY.sphere;
         const stateKey = secIdx + '-' + shapeKey;
 
-        if (stateKey !== lastShapeStateKey) {
-          lastShapeStateKey = stateKey;
-          burstImpulse = 1;
+        if (shapeKey !== cursorShapeKey) {
+          cursorShapeKey = shapeKey;
+          cursorShapeBounds = getShapeBounds(targetPoints);
+          cursorShapeSphere.center.set(...cursorShapeBounds.center);
+          cursorShapeSphere.radius = cursorShapeBounds.radius + 0.04;
         }
 
-        burstImpulse *= 0.93;
-        const scrollScatter = secIdx === 0 ? Math.max(burstImpulse, Math.min(scrollY / vh, 1)) : burstImpulse;
-        scatterLevel += (scrollScatter * 0.72 - scatterLevel) * 0.14;
+        if (stateKey !== lastShapeStateKey) {
+          lastShapeStateKey = stateKey;
+          burstImpulse = secIdx !== lastSecIdx ? 1 : 0.55;
+          lastSecIdx = secIdx;
+        }
 
-        groupX += (targetNormX * (frustumWidth / 2) - groupX) * 0.065;
-        groupY += (targetNormY * 2.2 - groupY) * 0.065;
-        groupScale += (targetScale - groupScale) * 0.065;
+        burstImpulse *= 0.955;
+        const scrollScatter = Math.max(burstImpulse * 0.85, velAbs * 0.55);
+        scatterLevel += (scrollScatter * 0.62 - scatterLevel) * 0.10;
 
-        pointsMesh.position.set(groupX, groupY, 0);
+        groupX += (targetNormX * (frustumWidth / 2) - groupX) * 0.07;
+        groupY += (targetNormY * 2.2 - groupY) * 0.07;
+        groupScale += (targetScale - groupScale) * 0.07;
+
+        pointsMesh.position.set(groupX, groupY, zPush);
         pointsMesh.scale.setScalar(groupScale);
         pointsMaterial.opacity += (targetOpacity - pointsMaterial.opacity) * 0.06;
+        const targetPointSize = shapeKey === 'sphere'
+          ? (isMobile ? 0.036 : 0.032)
+          : ((shapeKey === 'mobile' || shapeKey === 'laptop') ? (isMobile ? 0.027 : 0.022) : (isMobile ? 0.030 : 0.026));
+        pointsMaterial.size += (targetPointSize - pointsMaterial.size) * 0.12;
+
+        const baseSpin = (shapeKey === 'sphere' ? elapsed * 0.24 : Math.sin(elapsed * 0.55) * 0.20) + spinKick;
+        const mouseYaw = shapeKey === 'sphere' ? 0.32 : 0.22;
+        pointsMesh.rotation.y += (baseSpin + mouseX * mouseYaw - pointsMesh.rotation.y) * 0.06;
+        pointsMesh.rotation.x += (mouseY * 0.18 - pointsMesh.rotation.x) * 0.06;
+        pointsMesh.updateMatrixWorld(true);
+
+        // Depth dust parallaxes with the scroll. Each mote wraps inside a slab taller than the view,
+        // so there is always dust on screen however far down the page you are.
+        for (let i = 0; i < DUST_COUNT; i++) {
+          dustPositions[i * 3 + 1] = ((dustBase[i * 3 + 1] + sy * 0.0016 + DUST_H / 2) % DUST_H + DUST_H) % DUST_H - DUST_H / 2;
+        }
+        dustGeometry.attributes.position.needsUpdate = true;
+        dustMesh.rotation.y = elapsed * 0.018 + Math.sin(sy * 0.0004) * 0.3;
+        dustMaterial.opacity += ((isMobile ? 0.16 : 0.30) - dustMaterial.opacity) * 0.03;
+
+let pointerOverParticle = false;
+        if (pointerActive && canUseCursorField && !isMobile && pointsMaterial.opacity > 0.07 && cursorShapeBounds) {
+          pointerNdc.set(mouseX, mouseY);
+          cursorRaycaster.setFromCamera(pointerNdc, camera);
+          cursorWorldToLocal.copy(pointsMesh.matrixWorld).invert();
+          cursorLocalRay.origin.copy(cursorRaycaster.ray.origin).applyMatrix4(cursorWorldToLocal);
+          cursorLocalRay.direction.copy(cursorRaycaster.ray.direction).transformDirection(cursorWorldToLocal);
+          const shapeDepth = cursorShapeBounds.max[2] - cursorShapeBounds.min[2];
+          const hit = shapeDepth < 0.5
+            ? cursorLocalRay.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), -cursorShapeBounds.center[2]), cursorLocal)
+            : cursorLocalRay.intersectSphere(cursorShapeSphere, cursorLocal);
+          const margin = 0.16;
+          pointerOverParticle = !!hit
+            && cursorLocal.x >= cursorShapeBounds.min[0] - margin && cursorLocal.x <= cursorShapeBounds.max[0] + margin
+            && cursorLocal.y >= cursorShapeBounds.min[1] - margin && cursorLocal.y <= cursorShapeBounds.max[1] + margin;
+        }
+        if (cursorHalo) {
+          cursorHalo.classList.toggle('active', pointerActive && canUseCursorField);
+        }
 
         let totalDistSq = 0;
         const sampleStride = 16;
         let sampledCount = 0;
+        const swirlAmt = burstImpulse > 0.01 ? burstImpulse * 2.4 : 0;
 
         for (let i = 0; i < PARTICLE_COUNT; i++) {
           const target = targetPoints[i];
           const sx = Math.sin(i * 12.9898) * 3.8 * scatterLevel;
-          const sy = Math.cos(i * 78.233) * 3.8 * scatterLevel;
+          const sy2 = Math.cos(i * 78.233) * 3.8 * scatterLevel;
+          const sz = Math.sin(i * 37.719) * 2.4 * scatterLevel;
 
-          const tx = target[0] + sx;
-          const ty = target[1] + sy;
-          const tz = target[2];
+          let tx = target[0] + sx;
+          let ty = target[1] + sy2;
+          let tz = target[2] + sz;
+
+          // Particles sweep around the vertical axis while a new form is drawn, then settle.
+          if (swirlAmt) {
+            const ang = swirlAmt * (0.25 + pHash[i]);
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            const rx = tx * ca - tz * sa;
+            tz = tx * sa + tz * ca;
+            tx = rx;
+          }
+
+          // A 3D falloff pushes nearby points away from the cursor and gently curls the particle wake.
+          if (pointerOverParticle) {
+            const awayX = tx - cursorLocal.x;
+            const awayY = ty - cursorLocal.y;
+            const awayZ = tz - cursorLocal.z;
+            const cursorDistance = Math.hypot(awayX, awayY, awayZ);
+            const fieldRadius = 0.40;
+            if (cursorDistance < fieldRadius) {
+              const falloff = 1 - cursorDistance / fieldRadius;
+              const push = 0.34 * falloff * falloff;
+              if (cursorDistance > 0.001) {
+                const nx = awayX / cursorDistance;
+                const ny = awayY / cursorDistance;
+                const nz = awayZ / cursorDistance;
+                const curl = 0.035 * falloff;
+                tx += nx * push - ny * curl;
+                ty += ny * push + nx * curl;
+                tz += nz * push;
+              } else {
+                const seedAngle = i * 2.3999632297;
+                tx += Math.cos(seedAngle) * push;
+                ty += Math.sin(seedAngle) * push;
+                tz += Math.sin(seedAngle * 0.5) * push * 0.4;
+              }
+            }
+          }
 
           const dx = tx - positions[i * 3];
           const dy = ty - positions[i * 3 + 1];
@@ -3764,18 +4456,23 @@
           const distMag = Math.sqrt(dx * dx + dy * dy + dz * dz);
           const settleFactor = Math.min(1, distMag * 3.5);
           const breathe = (0.002 + 0.008 * settleFactor) * Math.sin(elapsed * 2.1 + i * 0.37);
+          const pace = pEase[i];
 
-          positions[i * 3] += dx * 0.088 + breathe;
-          positions[i * 3 + 1] += dy * 0.088 + breathe;
-          positions[i * 3 + 2] += dz * 0.088;
+          positions[i * 3] += dx * pace + breathe;
+          positions[i * 3 + 1] += dy * pace + breathe;
+          positions[i * 3 + 2] += dz * pace;
         }
 
-        // Color Rule: Orange (#FF5C00) during formation; transitions to Grey (#9CA3AF) once formed EXCEPT Sphere
+// Formation travels from orange through warm white to soft grey when the new identity settles.
         const avgDist = Math.sqrt(totalDistSq / Math.max(1, sampledCount));
         const isSettled = avgDist < 0.085 && scatterLevel < 0.14;
-        const targetColorBlend = (isSettled && shapeKey !== 'sphere') ? 1 : 0;
+        const targetColorBlend = (isSettled && shapeKey !== 'sphere' && !pointerOverParticle) ? 1 : 0;
         colorBlend += (targetColorBlend - colorBlend) * 0.065;
-        pointsMaterial.color.copy(ORANGE_COLOR).lerp(GREY_COLOR, colorBlend);
+        if (colorBlend < 0.62) {
+          pointsMaterial.color.copy(ORANGE_COLOR).lerp(WHITE_COLOR, colorBlend / 0.62);
+        } else {
+          pointsMaterial.color.copy(WHITE_COLOR).lerp(GREY_COLOR, (colorBlend - 0.62) / 0.38);
+        }
 
         const hudTag = $('#hud-tag');
         const hudText = $('#hud-text');
@@ -3787,14 +4484,31 @@
           hudText.textContent = `0${secIdx + 1} · ${SECTION_NAMES[secIdx]} — ${shapeMeta.label} [${stateLabel}]`;
         }
 
+        window.__stage = { secIdx, label: shapeMeta.label };
         geometry.attributes.position.needsUpdate = true;
 
-        const baseSpin = shapeKey === 'sphere' ? elapsed * 0.24 : Math.sin(elapsed * 0.55) * 0.20;
-        pointsMesh.rotation.y += (baseSpin + mouseX * 0.32 - pointsMesh.rotation.y) * 0.06;
-        pointsMesh.rotation.x += (mouseY * 0.22 - pointsMesh.rotation.x) * 0.06;
-
         renderer.render(scene, camera);
-      })();
+      }
+
+      if (prefersReducedMotion.matches) {
+        renderReducedParticleState();
+        addEventListener('scroll', renderReducedParticleState, { passive: true });
+      } else {
+        startThreeLoop();
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopThreeLoop();
+        else if (prefersReducedMotion.matches) renderReducedParticleState();
+        else startThreeLoop();
+      });
+      prefersReducedMotion.addEventListener?.('change', (event) => {
+        if (event.matches) {
+          stopThreeLoop();
+          renderReducedParticleState();
+        } else {
+          startThreeLoop();
+        }
+      });
     }
 
     /* =========================================================================
@@ -3806,7 +4520,7 @@
       const ctx = canvas.getContext('2d');
 
       const state = {
-        running: true,
+        running: !prefersReducedMotion.matches,
         mu: 2600,
         vp: 1.35,
         v0: 4.4,
@@ -3931,8 +4645,19 @@
         const { w, h } = getViewportBounds();
         const cx = w / 2;
         const cy = h / 2;
-
+        const orbitTime = performance.now() * 0.001;
         ctx.clearRect(0, 0, w, h);
+
+        // A restrained star field adds depth without competing with the trajectory.
+        for (let i = 0; i < 44; i++) {
+          const x = (i * 83 + 21) % w;
+          const y = (i * 137 + 47) % h;
+          const twinkle = 0.22 + (Math.sin(orbitTime * 0.8 + i * 1.7) + 1) * 0.13;
+          ctx.fillStyle = `rgba(220, 224, 232, ${twinkle})`;
+          ctx.beginPath();
+          ctx.arc(x, y, i % 7 === 0 ? 1.15 : 0.65, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
         // Background Cartesian grid centered on (cx, cy)
         ctx.strokeStyle = 'rgba(255,255,255,0.04)';
@@ -3958,16 +4683,25 @@
         [44, 78, 118].forEach((rad, i) => {
           ctx.beginPath();
           ctx.arc(px, py, rad, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(255, 92, 0, ${0.20 - i * 0.05})`;
-          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = `rgba(241, 238, 233, ${0.18 - i * 0.035})`;
+          ctx.setLineDash([3, 7]);
+          ctx.lineDashOffset = -orbitTime * (2 + i * 0.55);
           ctx.stroke();
           ctx.setLineDash([]);
+          const orbitAngle = orbitTime * (0.42 + i * 0.12) + i * 1.8;
+          ctx.fillStyle = i === 1 ? '#F1EEE9' : '#F15A3B';
+          ctx.shadowColor = i === 1 ? 'rgba(241,238,233,.55)' : 'rgba(241,90,59,.62)';
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(px + Math.cos(orbitAngle) * rad, py + Math.sin(orbitAngle) * rad, i === 1 ? 2.3 : 1.7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
         });
 
         // Planet inertial drift velocity vector arrow
         if (state.vp > 0.05) {
           const arrowLen = 28 + state.vp * 16;
-          ctx.strokeStyle = '#38BDF8';
+          ctx.strokeStyle = 'rgba(241,238,233,.7)';
           ctx.lineWidth = 1.8;
           ctx.beginPath();
           ctx.moveTo(px, py);
@@ -3979,25 +4713,52 @@
         }
 
         // Centered Massive Body
-        const pGrad = ctx.createRadialGradient(px - 6, py - 6, 3, px, py, state.planet.r);
+        ctx.save();
+        ctx.shadowColor = 'rgba(241,90,59,.64)';
+        ctx.shadowBlur = 28;
+        const pGrad = ctx.createRadialGradient(px - 7, py - 8, 2, px, py, state.planet.r + 3);
         pGrad.addColorStop(0, '#FF8A3D');
-        pGrad.addColorStop(0.7, '#FF5C00');
-        pGrad.addColorStop(1, '#7C2D12');
+        pGrad.addColorStop(0.66, '#F15A3B');
+        pGrad.addColorStop(1, '#742E29');
         ctx.fillStyle = pGrad;
         ctx.beginPath();
         ctx.arc(px, py, state.planet.r, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(241,238,233,.32)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(px, py, state.planet.r + 5 + Math.sin(orbitTime * 1.4) * 1.3, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(70,20,15,.35)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(px - 3, py + 1, 5, 2.9, 5.6);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(px + 7, py - 7, 2.8, 0.1, 2.7);
+        ctx.stroke();
 
         // Spacecraft trajectory trail
         if (state.trail.length > 1) {
           for (let i = 1; i < state.trail.length; i++) {
-            const alpha = (i / state.trail.length) * 0.85;
-            ctx.strokeStyle = `rgba(255, 92, 0, ${alpha})`;
-            ctx.lineWidth = 2;
+            const blend = i / state.trail.length;
+            const red = Math.round(151 + 90 * blend);
+            const green = Math.round(157 - 65 * blend);
+            const blue = Math.round(170 - 111 * blend);
+            const alpha = 0.12 + blend * 0.72;
+            ctx.strokeStyle = `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+            ctx.lineWidth = 0.8 + blend * 1.9;
+            if (blend > 0.76) {
+              ctx.shadowColor = 'rgba(241,90,59,.38)';
+              ctx.shadowBlur = 7;
+            }
             ctx.beginPath();
             ctx.moveTo(cx + state.trail[i - 1].x, cy + state.trail[i - 1].y);
             ctx.lineTo(cx + state.trail[i].x, cy + state.trail[i].y);
             ctx.stroke();
+            ctx.shadowBlur = 0;
           }
         }
 
@@ -4005,19 +4766,57 @@
         const sx = cx + state.ship.x;
         const sy = cy + state.ship.y;
 
-        ctx.strokeStyle = '#4ADE80';
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = 'rgba(241,238,233,.72)';
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(sx, sy);
         ctx.lineTo(sx + state.ship.vx * 0.34, sy + state.ship.vy * 0.34);
         ctx.stroke();
-
-        ctx.fillStyle = '#FFFFFF';
+        const velocityAngle = Math.atan2(state.ship.vy, state.ship.vx);
         ctx.beginPath();
-        ctx.arc(sx, sy, 6, 0, Math.PI * 2);
+        ctx.moveTo(sx + state.ship.vx * 0.34, sy + state.ship.vy * 0.34);
+        ctx.lineTo(sx + state.ship.vx * 0.34 - Math.cos(velocityAngle - 0.45) * 6, sy + state.ship.vy * 0.34 - Math.sin(velocityAngle - 0.45) * 6);
+        ctx.moveTo(sx + state.ship.vx * 0.34, sy + state.ship.vy * 0.34);
+        ctx.lineTo(sx + state.ship.vx * 0.34 - Math.cos(velocityAngle + 0.45) * 6, sy + state.ship.vy * 0.34 - Math.sin(velocityAngle + 0.45) * 6);
+        ctx.stroke();
+
+        // Detailed spacecraft icon, oriented along its current velocity.
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(velocityAngle);
+        const flame = ctx.createLinearGradient(-10, 0, -21, 0);
+        flame.addColorStop(0, 'rgba(255,196,122,.95)');
+        flame.addColorStop(1, 'rgba(241,90,59,0)');
+        ctx.fillStyle = flame;
+        ctx.beginPath();
+        ctx.moveTo(-9, -2.8); ctx.lineTo(-20, 0); ctx.lineTo(-9, 2.8); ctx.closePath();
         ctx.fill();
-        ctx.strokeStyle = '#FF5C00';
-        ctx.lineWidth = 2;
+        ctx.shadowColor = 'rgba(241,90,59,.72)';
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = '#F1EEE9';
+        ctx.strokeStyle = '#F15A3B';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(13, 0); ctx.lineTo(5, -4.2); ctx.lineTo(-8, -3.2);
+        ctx.lineTo(-11, 0); ctx.lineTo(-8, 3.2); ctx.lineTo(5, 4.2); ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#F15A3B';
+        ctx.beginPath();
+        ctx.moveTo(-5, -3); ctx.lineTo(-10, -7); ctx.lineTo(-8, -1); ctx.closePath();
+        ctx.moveTo(-5, 3); ctx.lineTo(-10, 7); ctx.lineTo(-8, 1); ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#46505F';
+        ctx.beginPath();
+        ctx.arc(4, 0, 1.9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(241,238,233,.34)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 10, 0, Math.PI * 2);
         ctx.stroke();
       }
 
@@ -4050,11 +4849,24 @@
 
       // Controls & Sliders
       const playBtn = $('#sl-play');
+      if (!state.running) {
+        playBtn.textContent = 'Resume';
+        playBtn.classList.remove('on');
+        $('#sling-status').textContent = 'PAUSED';
+      }
       playBtn.addEventListener('click', () => {
         state.running = !state.running;
         playBtn.textContent = state.running ? 'Pause' : 'Resume';
         playBtn.classList.toggle('on', state.running);
         $('#sling-status').textContent = state.running ? 'RUNNING' : 'PAUSED';
+      });
+      prefersReducedMotion.addEventListener?.('change', (event) => {
+        if (!event.matches) return;
+        state.running = false;
+        playBtn.textContent = 'Resume';
+        playBtn.classList.remove('on');
+        $('#sling-status').textContent = 'PAUSED';
+        drawOrbitScene();
       });
 
       $('#sl-step').addEventListener('click', () => {
@@ -4109,14 +4921,23 @@
       });
 
       resetSimulation();
-      (function orbitLoop() {
-        requestAnimationFrame(orbitLoop);
+      let orbitFrameId = 0;
+      function orbitLoop() {
+        if (document.hidden) {
+          orbitFrameId = 0;
+          return;
+        }
+        orbitFrameId = requestAnimationFrame(orbitLoop);
         if (state.running && !state.dragging) {
           stepPhysics(0.028);
           updateOrbitTelemetry();
         }
         drawOrbitScene();
-      })();
+      }
+      orbitFrameId = requestAnimationFrame(orbitLoop);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !orbitFrameId) orbitFrameId = requestAnimationFrame(orbitLoop);
+      });
     })();
 
     /* =========================================================================
@@ -4251,6 +5072,7 @@
       clearInterval(streamInterval);
       streamInterval = null;
       streamRunning = false;
+      renderReducedParticleState();
       $('#btn-stream').textContent = 'Open WebSocket Session';
       $('#ws-badge').textContent = 'IDLE';
       renderTelemetry();
@@ -4288,6 +5110,7 @@
       } else {
         streamInterval = setInterval(tickTelemetry, 500);
         streamRunning = true;
+        renderReducedParticleState();
         $('#btn-stream').textContent = 'Pause Stream';
         $('#ws-badge').textContent = 'STREAMING';
         logStream('handshake: backend_authoritative_ws_connected');
@@ -4411,14 +5234,19 @@
         name: 'Ecoplug — Consumer EV Charging Platform',
         shortTitle: 'Ecoplug Charging App',
         pkg: 'com.eeil.ecoplug',
-        scale: '15,000+ Users · Play & App Store',
+        scale: '50K+ Play Downloads · 8,590 App Store',
         cat: 'rt pay',
         icon: 'i-bolt',
+        iconSrc: 'assets/apps/ecoplug-play-icon.png',
+        previewImages: [
+          { src: 'assets/apps/ecoplug-user-station-map.png', alt: 'Ecoplug station map and nearby charger details' },
+          { src: 'assets/apps/ecoplug-user-charging-session.png', alt: 'Ecoplug live charging session and energy dashboard' }
+        ],
         featured: true,
         playUrl: 'https://play.google.com/store/apps/details?id=com.eeil.ecoplug',
-        appStoreUrl: 'https://apps.apple.com/in/app/ecoplug-charge-your-ev/id6478852414',
+        appStoreUrl: 'https://apps.apple.com/in/app/ecoplug/id6596806092',
         tags: ['Flutter', 'Dart', 'WebSockets', 'OCPP', 'Google Maps', 'Mapbox', 'PhonePe'],
-        summary: 'Cross-platform consumer platform with 15,000+ users synchronizing live OCPP hardware state over WebSockets, bounded dual-search station discovery, dynamic completion-time estimation, and cross-platform transaction workflows.',
+        summary: 'Cross-platform EV charging product with 50K+ Google Play downloads and 8,590 App Store downloads. It synchronizes live OCPP charger state over WebSockets and combines station discovery, charging estimates, and verified payment workflows.',
         bullets: [
           'Real-time WebSocket synchronization for connector status, energy delivery, power output, and session start/stop',
           '500ms-debounced, 100-entry bounded dual-search cache routing EV-station intent to internal datastore',
@@ -4426,25 +5254,28 @@
         ],
         screens: [
           {
-            tab: '01 Discovery & Dual-Search',
-            title: 'Bounded Dual-Search & Map Discovery',
+            tab: '01 Station Discovery',
+            title: 'Bounded Search & Map Discovery',
+            image: 'assets/apps/ecoplug-user-station-map.png',
+            alt: 'Ecoplug station map with a selected nearby charger',
             desc: 'Combines Google Maps, Mapbox, and Google Places with a 500ms debounce, UUID v4 session tokens, 5-minute TTL cache, and internal datastore routing.',
             metrics: ['100-Cap Cache', '500ms Debounce'],
-            bars: [78, 92, 65]
           },
           {
-            tab: '02 Live Session Telemetry',
-            title: 'Backend-Authoritative Session Sync',
-            desc: 'Synchronizes live OCPP charger state over WebSockets, displaying current SoC, active kW power output, delivered energy, and dynamic ETA.',
-            metrics: ['WebSocket Sync', 'Dynamic ETA'],
-            bars: [88, 74, 95]
+            tab: '02 Charging Flow',
+            title: 'Live Charging Session',
+            image: 'assets/apps/ecoplug-user-charging-session.png',
+            alt: 'Ecoplug charging session view with state of charge, power, and delivered energy',
+            desc: 'Shows live state of charge, power, delivered energy, charging time estimates, and the active charging controls in one session view.',
+            metrics: ['Live SoC', 'Energy Delivered'],
           },
           {
-            tab: '03 Wallet & Transactions',
-            title: 'Transaction State Machine & Ledger',
-            desc: 'Coordinates PhonePe payment initiation, backend transaction verification, wallet balance synchronization, and managed vehicles/RFID cards.',
-            metrics: ['PhonePe SDK', 'Verified Ledger'],
-            bars: [90, 84, 70]
+            tab: '03 Station Clusters',
+            title: 'Regional Station Map',
+            image: 'assets/apps/ecoplug-user-station-map-cluster.png',
+            alt: 'Ecoplug station map with clustered charger markers across a wider region',
+            desc: 'Shows the wider charging network and station clusters across the map, with charger markers and map controls visible at regional scale.',
+            metrics: ['Station Network', 'Map Discovery'],
           }
         ],
         archLayers: [
@@ -4465,8 +5296,13 @@
         scale: '~1-Week Delivery · Play & App Store',
         cat: 'pay rt',
         icon: 'i-chart',
+        iconSrc: 'assets/apps/insights-icon.jpg',
+        previewImages: [
+          { src: 'assets/apps/insights-screen-02.jpg', alt: 'EEIL Insights revenue analytics dashboard' },
+          { src: 'assets/apps/insights-screen-03.jpg', alt: 'EEIL Insights charging transactions' }
+        ],
         playUrl: 'https://play.google.com/store/apps/details?id=com.eeil.ecoplug_rent',
-        appStoreUrl: 'https://apps.apple.com/in/app/eeil-insights/id6745764964',
+        appStoreUrl: 'https://apps.apple.com/in/app/eeil-insight/id6754969032',
         tags: ['Flutter', 'Dart', 'REST APIs', 'Financial Workflows'],
         summary: 'Cross-platform business analytics and transactional ledger application built and shipped in approximately one week for charger owners to track daily utilization, revenue, and bank withdrawals.',
         bullets: [
@@ -4478,16 +5314,18 @@
           {
             tab: '01 Revenue Telemetry',
             title: 'Daily Earnings & Session Aggregation',
+            image: 'assets/apps/insights-screen-02.jpg',
+            alt: 'EEIL Insights revenue analytics dashboard',
             desc: 'Aggregates per-session energy dispensed and net revenue across owned charging assets.',
             metrics: ['Daily Logs', 'Asset Telemetry'],
-            bars: [82, 94, 76]
           },
           {
-            tab: '02 Payout & Transfers',
-            title: 'Bank Withdrawal & Wallet Transfers',
-            desc: 'Coordinates ledger balance validation with bank payout requests and wallet transfers.',
-            metrics: ['Bank Payouts', 'Ledger Audit'],
-            bars: [91, 80, 86]
+            tab: '02 Transactions',
+            title: 'Charging Records & Ledger',
+            image: 'assets/apps/insights-screen-03.jpg',
+            alt: 'EEIL Insights charging transactions screen',
+            desc: 'Shows charging sessions, completion states, revenue, and delivered energy across the selected period.',
+            metrics: ['Session Logs', 'Energy & Revenue'],
           }
         ],
         archLayers: [
@@ -4506,8 +5344,13 @@
         scale: '200+ API Endpoints · Play & App Store',
         cat: 'ops pay',
         icon: 'i-shield',
+        iconSrc: 'assets/apps/connect-icon.jpg',
+        previewImages: [
+          { src: 'assets/apps/connect-screen-03.jpg', alt: 'EEIL Connect partner analytics dashboard' },
+          { src: 'assets/apps/connect-screen-04.jpg', alt: 'EEIL Connect EV equipment marketplace' }
+        ],
         playUrl: 'https://play.google.com/store/apps/details?id=com.eeil.connect',
-        appStoreUrl: 'https://apps.apple.com/in/app/eeil-connect/id6744188055',
+        appStoreUrl: 'https://apps.apple.com/in/app/eeil-connect/id6757914704',
         tags: ['Flutter', 'REST APIs (200+)', 'Deep Linking', 'Auth & KYC'],
         summary: 'Large-scale B2B partner and sales application integrating 200+ backend API endpoints across OTP/Google authentication, referral deep linking, KYC pipelines, equipment marketplace, and dual wallets.',
         bullets: [
@@ -4517,18 +5360,20 @@
         ],
         screens: [
           {
-            tab: '01 Auth & Deep Links',
-            title: 'OTP / Google Auth & Referral Attribution',
-            desc: 'Handles secure sign-in flows and routes incoming referral deep links to partner onboarding.',
+            tab: '01 Partner Dashboard',
+            title: 'Partner Overview & Analytics',
+            image: 'assets/apps/connect-screen-03.jpg',
+            alt: 'EEIL Connect partner analytics dashboard',
+            desc: 'A live overview for partners, with business metrics and operational activity in one place.',
             metrics: ['200+ APIs', 'Deep Links'],
-            bars: [85, 79, 92]
           },
           {
-            tab: '02 KYC & Dual Wallets',
-            title: 'Verification Pipelines & Incentive Payouts',
-            desc: 'Manages multi-step KYC, bank verification, and EVCS/incentive wallet payout workflows.',
-            metrics: ['KYC Pipeline', 'Dual Wallets'],
-            bars: [90, 88, 74]
+            tab: '02 Equipment Marketplace',
+            title: 'Explore & Compare EV Chargers',
+            image: 'assets/apps/connect-screen-04.jpg',
+            alt: 'EEIL Connect EV equipment marketplace',
+            desc: 'Browse charging equipment, compare product details, and follow partner purchase workflows.',
+            metrics: ['Equipment Catalog', 'Partner Orders'],
           }
         ],
         archLayers: [
@@ -4543,12 +5388,17 @@
       {
         name: 'EEIL Associate — Dealer & Partner Operations',
         shortTitle: 'EEIL Associate',
-        pkg: 'com.eeil.associate',
+        pkg: 'com.ecoplug_business',
         scale: 'B2B Dealer Operations · Play & App Store',
         cat: 'ops',
         icon: 'i-cube',
-        playUrl: 'https://play.google.com/store/apps/details?id=com.eeil.connect',
-        appStoreUrl: 'https://apps.apple.com/in/developer/ecoplug-energy-india-limited/id1734394916',
+        iconSrc: 'assets/apps/associate-icon.jpg',
+        previewImages: [
+          { src: 'assets/apps/associate-screen-03.jpg', alt: 'EEIL Associate charging station list' },
+          { src: 'assets/apps/associate-screen-05.jpg', alt: 'EEIL Associate EV charging equipment catalog' }
+        ],
+        playUrl: 'https://play.google.com/store/apps/details?id=com.ecoplug_business',
+        appStoreUrl: 'https://apps.apple.com/in/app/eeil-associate/id6760645967',
         tags: ['Flutter', 'Dart', 'REST APIs', 'Order Workflows'],
         summary: 'Dedicated dealer and partner operations application streamlining onboarding, business request lifecycles, and B2B order management.',
         bullets: [
@@ -4558,18 +5408,20 @@
         ],
         screens: [
           {
-            tab: '01 Dealer Onboarding',
-            title: 'Partner Registration & Requests',
-            desc: 'Guides dealers through structured onboarding and operational request submission.',
-            metrics: ['Partner Flows', 'State Tracking'],
-            bars: [76, 89, 82]
+            tab: '01 Charging Stations',
+            title: 'Find Nearby Charging Stations',
+            image: 'assets/apps/associate-screen-03.jpg',
+            alt: 'EEIL Associate charging station list',
+            desc: 'Lists nearby charging stations with availability and search tools for partner operations.',
+            metrics: ['Station Inventory', 'Regional Search'],
           },
           {
-            tab: '02 Order Lifecycle',
-            title: 'Business Request & Order Tracking',
-            desc: 'Synchronizes order approval states and fulfillment updates from backend APIs.',
-            metrics: ['REST Sync', 'Order Audit'],
-            bars: [84, 91, 77]
+            tab: '02 Equipment Catalog',
+            title: 'Explore EV Charging Equipment',
+            image: 'assets/apps/associate-screen-05.jpg',
+            alt: 'EEIL Associate EV charging equipment catalog',
+            desc: 'Presents charging equipment and product details for partner catalog and order workflows.',
+            metrics: ['Product Catalog', 'Order Workflow'],
           }
         ],
         archLayers: [
@@ -4583,12 +5435,17 @@
       {
         name: 'EEIL Employee — Field Operations & Site Survey System',
         shortTitle: 'EEIL Employee',
-        pkg: 'com.ecoplug_business',
-        scale: 'Enterprise Field Ops · Play & App Store',
+        pkg: 'Not publicly listed',
+        scale: 'Enterprise Field Operations · App Store',
         cat: 'ops rt',
         icon: 'i-pin',
-        playUrl: 'https://play.google.com/store/apps/details?id=com.ecoplug_business',
-        appStoreUrl: 'https://apps.apple.com/in/app/eeil-employee/id6743248447',
+        iconSrc: 'assets/apps/employee-icon.jpg',
+        previewImages: [
+          { src: 'assets/apps/employee-screen-02.jpg', alt: 'EEIL Employee new site survey form' },
+          { src: 'assets/apps/employee-screen-04.jpg', alt: 'EEIL Employee field operations map' }
+        ],
+        playUrl: '',
+        appStoreUrl: 'https://apps.apple.com/in/app/eeil-employee/id6761712859',
         tags: ['Flutter', 'REST APIs', 'Location Services', 'Enterprise Ops'],
         summary: 'Internal enterprise operations and site-surveyor application supporting daily attendance reporting, installation site finalization, electricity connection feasibility, and government tender documentation.',
         bullets: [
@@ -4598,18 +5455,20 @@
         ],
         screens: [
           {
-            tab: '01 Site Survey Engine',
-            title: 'Installation Feasibility & Grid Specs',
+            tab: '01 Site Survey Setup',
+            title: 'New Site Survey Workflow',
+            image: 'assets/apps/employee-screen-02.jpg',
+            alt: 'EEIL Employee new site survey form',
             desc: 'Captures structured surveyor assessments, electricity connection requirements, and site coordinates.',
             metrics: ['Site Surveys', 'Grid Specs'],
-            bars: [87, 81, 93]
           },
           {
-            tab: '02 Tender & Reporting',
-            title: 'Government Tender Docs & Daily Logs',
-            desc: 'Supports tender documentation workflows and daily field activity reporting.',
-            metrics: ['Tender Docs', 'Daily Ops'],
-            bars: [80, 90, 85]
+            tab: '02 Field Locations',
+            title: 'Field Operations & Site Locations',
+            image: 'assets/apps/employee-screen-04.jpg',
+            alt: 'EEIL Employee field operations map',
+            desc: 'Maps field locations for survey teams and gives a geographic view of site operations.',
+            metrics: ['Site Locations', 'Field Ops'],
           }
         ],
         archLayers: [
@@ -4621,109 +5480,6 @@
         ]
       }
     ];
-
-    function renderAppCardCanvas(canvas, idx) {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      const w = 440, h = 230;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      const g = canvas.getContext('2d');
-      g.scale(dpr, dpr);
-
-      g.fillStyle = '#09090C';
-      g.fillRect(0, 0, w, h);
-
-      g.strokeStyle = 'rgba(255,255,255,0.035)';
-      g.lineWidth = 1;
-      for (let x = 24; x < w; x += 28) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
-      for (let y = 24; y < h; y += 28) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
-
-      const cardBox = (x, y, bw, bh, fill = '#131319', stroke = 'rgba(255,255,255,0.10)') => {
-        g.fillStyle = fill;
-        g.strokeStyle = stroke;
-        g.beginPath();
-        g.roundRect(x, y, bw, bh, 10);
-        g.fill();
-        g.stroke();
-      };
-
-      g.font = '600 10px "JetBrains Mono", monospace';
-
-      if (idx === 0) {
-        cardBox(22, 54, 185, 152);
-        g.strokeStyle = 'rgba(255,92,0,0.4)';
-        g.beginPath();
-        g.moveTo(42, 175); g.quadraticCurveTo(105, 118, 182, 84);
-        g.stroke();
-        [[64, 154], [116, 124], [164, 94]].forEach(([px, py], k) => {
-          g.fillStyle = k === 1 ? '#FF5C00' : '#E4E4E7';
-          g.beginPath(); g.arc(px, py, k === 1 ? 6 : 4.5, 0, Math.PI * 2); g.fill();
-        });
-        g.fillStyle = '#9E9EA9';
-        g.fillText('100-CAP BOUNDED CACHE', 34, 74);
-
-        cardBox(220, 54, 198, 152, '#14141A', 'rgba(255,92,0,0.36)');
-        g.strokeStyle = '#25252E';
-        g.lineWidth = 7;
-        g.beginPath(); g.arc(274, 126, 30, 0, Math.PI * 2); g.stroke();
-        g.strokeStyle = '#FF5C00';
-        g.beginPath(); g.arc(274, 126, 30, -Math.PI / 2, Math.PI * 0.85); g.stroke();
-        g.lineWidth = 1;
-        g.fillStyle = '#FFFFFF';
-        g.font = '700 13px Inter, sans-serif';
-        g.fillText('68%', 260, 131);
-        g.font = '600 10px "JetBrains Mono", monospace';
-        g.fillStyle = '#FF5C00';
-        g.fillText('WS STREAM · OCPP', 316, 86);
-        g.fillStyle = '#E4E4E7';
-        g.fillText('P_eff: 48.2 kW', 316, 112);
-        g.fillText('T_rem: 14 min', 316, 134);
-        g.fillStyle = '#4ADE80';
-        g.fillText('TXN: VERIFIED', 316, 160);
-      } else if (idx === 1) {
-        cardBox(22, 54, 240, 152);
-        [44, 72, 58, 96, 82, 112].forEach((bh, k) => {
-          g.fillStyle = k === 5 ? '#FF5C00' : 'rgba(255,255,255,0.16)';
-          g.beginPath(); g.roundRect(40 + k * 34, 188 - bh, 22, bh, 4); g.fill();
-        });
-        cardBox(276, 54, 142, 152, '#14141A', 'rgba(255,92,0,0.35)');
-        g.fillStyle = '#9E9EA9'; g.fillText('LEDGER PAYOUT', 290, 82);
-        g.fillStyle = '#FFFFFF'; g.font = '700 16px Inter, sans-serif';
-        g.fillText('₹48,920', 290, 112);
-        g.font = '600 10px "JetBrains Mono", monospace';
-        g.fillStyle = '#4ADE80'; g.fillText('IMPS SETTLEMENT', 290, 148);
-      } else if (idx === 2) {
-        cardBox(22, 54, 396, 152);
-        ['01 AUTH / OTP', '02 DEEP LINK', '03 KYC CHECK', '04 DUAL WALLET'].forEach((lbl, k) => {
-          const bx = 36 + k * 94;
-          cardBox(bx, 88, 84, 84, k === 2 ? 'rgba(255,92,0,0.14)' : '#181820', k === 2 ? '#FF5C00' : 'rgba(255,255,255,0.12)');
-          g.fillStyle = '#FFFFFF';
-          g.fillText(lbl.split(' ')[0], bx + 10, 112);
-          g.fillStyle = '#A1A1AA';
-          g.fillText(lbl.split(' ').slice(1).join(' '), bx + 10, 134);
-        });
-      } else if (idx === 3) {
-        cardBox(22, 54, 396, 152);
-        ['DEALER ONBOARDING', 'EQUIPMENT REQUESTS', 'ORDER STATE TRACKING'].forEach((row, k) => {
-          const ry = 72 + k * 42;
-          cardBox(38, ry, 364, 32, '#17171F');
-          g.fillStyle = '#E4E4E7'; g.fillText(row, 52, ry + 20);
-          g.fillStyle = k === 0 ? '#4ADE80' : '#FF5C00';
-          g.fillText(k === 0 ? 'VERIFIED' : 'SYNCED', 330, ry + 20);
-        });
-      } else {
-        cardBox(22, 54, 210, 152);
-        g.strokeStyle = 'rgba(255,92,0,0.45)';
-        g.beginPath(); g.arc(127, 130, 46, 0, Math.PI * 2); g.stroke();
-        g.beginPath(); g.arc(127, 130, 22, 0, Math.PI * 2); g.stroke();
-        g.fillStyle = '#FF5C00'; g.beginPath(); g.arc(127, 130, 5, 0, Math.PI * 2); g.fill();
-        cardBox(246, 54, 172, 152);
-        g.fillStyle = '#FF5C00'; g.fillText('SITE SURVEY', 262, 84);
-        g.fillStyle = '#E4E4E7'; g.fillText('Grid Load: OK', 262, 112);
-        g.fillText('Tender Docs: 04', 262, 136);
-        g.fillStyle = '#4ADE80'; g.fillText('Report Synced', 262, 164);
-      }
-    }
 
     const FILTER_TABS = [
       ['all', 'All Systems (5)'],
@@ -4789,16 +5545,16 @@
           <div style="font-family:var(--mono);font-size:11px;color:var(--dim)">${app.pkg} · ${app.scale}</div>
 
           <div class="store-links-row">
-            <a class="store-ext-btn" href="${app.playUrl}" target="_blank" rel="noopener">
+            ${app.playUrl ? `<a class="store-ext-btn" href="${app.playUrl}" target="_blank" rel="noopener">
               <svg class="ico" style="color:var(--acc)"><use href="#i-playstore"/></svg>
               <span>Google Play Store</span>
               <svg class="ico" style="width:13px;height:13px;color:var(--dim)"><use href="#i-ext"/></svg>
-            </a>
-            <a class="store-ext-btn" href="${app.appStoreUrl}" target="_blank" rel="noopener">
+            </a>` : ''}
+            ${app.appStoreUrl ? `<a class="store-ext-btn" href="${app.appStoreUrl}" target="_blank" rel="noopener">
               <svg class="ico" style="color:var(--acc)"><use href="#i-appstore"/></svg>
               <span>Apple App Store</span>
               <svg class="ico" style="width:13px;height:13px;color:var(--dim)"><use href="#i-ext"/></svg>
-            </a>
+            </a>` : ''}
           </div>
 
           <p style="font-size:14px;color:var(--mu);line-height:1.65">${app.summary}</p>
@@ -4811,32 +5567,8 @@
             </div>
 
             <div class="device-stage">
-              <div class="phone-mockup">
-                <div class="phone-island"></div>
-                <div class="phone-screen-body">
-                  <div>
-                    <div style="font-family:var(--mono);font-size:9.5px;color:var(--acc);margin-bottom:4px">${app.shortTitle.toUpperCase()}</div>
-                    <div style="font-size:12.5px;font-weight:700;color:#fff;line-height:1.3">${scr.title}</div>
-                  </div>
-
-                  <div style="display:flex;flex-direction:column;gap:8px;margin:10px 0">
-                    ${scr.bars.map((val, bi) => `
-                      <div style="background:#1A1A22;padding:7px;border-radius:8px;border:1px solid rgba(255,255,255,0.06)">
-                        <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:#A1A1AA;margin-bottom:4px">
-                          <span>MODULE 0${bi + 1}</span><span>${val}%</span>
-                        </div>
-                        <div style="height:5px;background:#0B0B0F;border-radius:99px;overflow:hidden">
-                          <div style="height:100%;width:${val}%;background:${bi === 0 ? '#FF5C00' : '#71717A'}"></div>
-                        </div>
-                      </div>
-                    `).join('')}
-                  </div>
-
-                  <div style="display:flex;gap:4px;flex-wrap:wrap">
-                    ${scr.metrics.map(m => `<span style="font-family:var(--mono);font-size:9px;padding:3px 6px;border-radius:5px;background:rgba(255,92,0,0.16);color:#FF5C00">${m}</span>`).join('')}
-                  </div>
-                </div>
-                <div class="phone-home"></div>
+              <div class="screen-real">
+                <img src="${scr.image}" alt="${scr.alt}" loading="lazy" decoding="async" />
               </div>
 
               <div class="screen-spec-box">
@@ -4882,10 +5614,15 @@
     }
 
     const appsGrid = $('#apps-grid');
+    const appsTrack = $('#apps-track');
+    const reelShell = $('.work-reel-shell');
     APPS.forEach((app, idx) => {
       const card = document.createElement('article');
       card.className = 'app-card rv' + (app.featured ? ' featured' : '');
       card.dataset.cat = app.cat;
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `Inspect ${app.shortTitle} screens and architecture`);
       card.style.transitionDelay = (idx * 0.08) + 's';
 
       card.innerHTML = `
@@ -4893,16 +5630,18 @@
           <div class="vis-topbar">
             <div class="app-emblem">
               <span class="app-emblem-mark" style="background:var(--acc)">
-                <svg class="ico" style="width:13px;height:13px"><use href="#${app.icon}"/></svg>
+                ${app.iconSrc ? `<img src="${app.iconSrc}" alt="" loading="lazy" decoding="async" />` : `<svg class="ico" style="width:13px;height:13px"><use href="#${app.icon}"/></svg>`}
               </span>
               <span>${app.shortTitle}</span>
             </div>
             <div class="store-pills">
-              <span class="store-pill"><svg class="ico" style="width:11px;height:11px;color:var(--acc)"><use href="#i-playstore"/></svg>Play</span>
-              <span class="store-pill"><svg class="ico" style="width:11px;height:11px;color:var(--acc)"><use href="#i-appstore"/></svg>iOS</span>
+              ${app.playUrl ? '<span class="store-pill"><svg class="ico" style="width:11px;height:11px;color:var(--acc)"><use href="#i-playstore"/></svg>Play</span>' : ''}
+              ${app.appStoreUrl ? '<span class="store-pill"><svg class="ico" style="width:11px;height:11px;color:var(--acc)"><use href="#i-appstore"/></svg>iOS</span>' : ''}
             </div>
           </div>
-          <canvas></canvas>
+          <div class="app-preview-pair" aria-label="${app.shortTitle} official app previews">
+            ${app.previewImages.map(img => `<img src="${img.src}" alt="${img.alt}" loading="lazy" decoding="async" />`).join('')}
+          </div>
         </div>
         <div class="app-body">
           <div>
@@ -4927,12 +5666,134 @@
         </div>
       `;
 
-      renderAppCardCanvas(card.querySelector('canvas'), idx);
-      card.addEventListener('mouseenter', () => { hoveredAppIdx = idx; });
-      card.addEventListener('mouseleave', () => { hoveredAppIdx = -1; });
+      card.addEventListener('pointerenter', () => {
+        hoveredAppIdx = idx;
+        if (canUseCustomCursor && cursorHalo) cursorHalo.classList.add('active');
+        renderReducedParticleState();
+      });
+      card.addEventListener('pointerleave', () => {
+        hoveredAppIdx = -1;
+        renderReducedParticleState();
+      });
       card.addEventListener('click', () => openAppDrawer(app));
-      appsGrid.appendChild(card);
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openAppDrawer(app); }
+      });
+      appsTrack.appendChild(card);
     });
+
+    const reelCount = $('#work-reel-count');
+    const reelPrev = $('#work-reel-prev');
+    const reelNext = $('#work-reel-next');
+    const reelCards = () => $$('.app-card:not(.hide)', appsTrack);
+    let reelScrollTrigger = null;
+
+    function updateReelState() {
+      const cards = reelCards();
+      if (!cards.length) return;
+      let currentIndex = 0;
+      if (reelScrollTrigger) {
+        currentIndex = Math.round(reelScrollTrigger.progress * (cards.length - 1));
+      } else {
+        const viewport = appsGrid.getBoundingClientRect();
+        const center = viewport.left + viewport.width / 2;
+        let nearestDistance = Infinity;
+        cards.forEach((card, index) => {
+          const rect = card.getBoundingClientRect();
+          const distance = Math.abs(rect.left + rect.width / 2 - center);
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            currentIndex = index;
+          }
+        });
+      }
+      if (reelCount) reelCount.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+      if (reelPrev) reelPrev.disabled = currentIndex === 0;
+      if (reelNext) reelNext.disabled = currentIndex === cards.length - 1;
+    }
+
+    function moveReel(direction, focusCard = false) {
+      const cards = reelCards();
+      if (!cards.length) return;
+      updateReelState();
+      const currentIndex = Math.max(0, parseInt((reelCount?.textContent || '01').split('/')[0], 10) - 1);
+      const targetIndex = Math.max(0, Math.min(cards.length - 1, currentIndex + direction));
+
+      if (reelScrollTrigger) {
+        const progress = targetIndex / Math.max(1, cards.length - 1);
+        const scrollTop = reelScrollTrigger.start + progress * (reelScrollTrigger.end - reelScrollTrigger.start);
+        window.scrollTo({ top: scrollTop, behavior: prefersReducedMotion.matches || focusCard ? 'auto' : 'smooth' });
+      } else {
+        const gridRect = appsGrid.getBoundingClientRect();
+        const cardRect = cards[targetIndex].getBoundingClientRect();
+        appsGrid.scrollTo({
+          left: appsGrid.scrollLeft + cardRect.left - gridRect.left,
+          behavior: prefersReducedMotion.matches || focusCard ? 'auto' : 'smooth'
+        });
+      }
+      if (focusCard) requestAnimationFrame(() => cards[targetIndex]?.focus({ preventScroll: true }));
+    }
+
+    appsGrid.addEventListener('scroll', () => requestAnimationFrame(updateReelState), { passive: true });
+    appsGrid.addEventListener('wheel', (event) => {
+      const horizontalDelta = event.deltaX || (event.shiftKey ? event.deltaY : 0);
+      if (!horizontalDelta || reelScrollTrigger) return;
+      appsGrid.scrollLeft += horizontalDelta;
+      event.preventDefault();
+    }, { passive: false });
+    appsGrid.addEventListener('keydown', (event) => {
+      if (!event.target.closest?.('.app-card') && event.target !== appsGrid) return;
+      if (event.key === 'ArrowLeft') { event.preventDefault(); moveReel(-1, true); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); moveReel(1, true); }
+    });
+    reelPrev?.addEventListener('click', () => moveReel(-1));
+    reelNext?.addEventListener('click', () => moveReel(1));
+    addEventListener('resize', () => {
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+      updateReelState();
+    });
+
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      const reelMotion = gsap.matchMedia();
+      reelMotion.add('(min-width: 1021px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)', () => {
+        const cards = reelCards();
+        if (cards.length < 2) return;
+
+        appsGrid.classList.add('is-pinned');
+        const getTravelDistance = () => Math.max(0, appsTrack.scrollWidth - appsGrid.clientWidth);
+        const tween = gsap.to(appsTrack, {
+          x: () => -getTravelDistance(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: reelShell,
+            start: 'top top+=76',
+            end: () => `+=${getTravelDistance()}`,
+            pin: reelShell,
+            scrub: 0.65,
+            snap: {
+              snapTo: 1 / (cards.length - 1),
+              duration: { min: 0.16, max: 0.42 },
+              ease: 'power1.inOut'
+            },
+            invalidateOnRefresh: true,
+            onUpdate: updateReelState,
+            onRefresh: updateReelState
+          }
+        });
+        reelScrollTrigger = tween.scrollTrigger;
+        requestAnimationFrame(updateReelState);
+        ScrollTrigger.refresh();
+
+        return () => {
+          reelScrollTrigger = null;
+          appsGrid.classList.remove('is-pinned');
+          gsap.set(appsTrack, { clearProps: 'transform' });
+          requestAnimationFrame(updateReelState);
+        };
+      });
+    }
+    requestAnimationFrame(updateReelState);
 
     /* =========================================================================
        9. ENGINEERING WORKFLOW (GSAP SCROLLTRIGGER)
@@ -4978,24 +5839,31 @@
 
     if (window.gsap && window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
-      gsap.to('#progress-line', {
-        scaleX: 1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '#steps-wrap',
-          start: 'top 75%',
-          end: 'bottom 60%',
-          scrub: 1
-        }
-      });
+      const workflowMotion = gsap.matchMedia();
+      workflowMotion.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.to('#progress-line', {
+          scaleX: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '#steps-wrap',
+            start: 'top 75%',
+            end: 'bottom 60%',
+            scrub: 1
+          }
+        });
 
-      gsap.from('.step-card', {
-        opacity: 0,
-        y: 36,
-        duration: 0.8,
-        stagger: 0.14,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '#steps-wrap', start: 'top 84%' }
+        gsap.from('.step-card', {
+          opacity: 0,
+          y: 36,
+          duration: 0.8,
+          stagger: 0.14,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '#steps-wrap', start: 'top 84%' }
+        });
+      });
+      workflowMotion.add('(prefers-reduced-motion: reduce)', () => {
+        gsap.set('#progress-line', { scaleX: 1 });
+        gsap.set('.step-card', { clearProps: 'opacity,transform' });
       });
     }
 
@@ -5113,6 +5981,7 @@
           $$('.skill-pills button').forEach(b => b.classList.remove('locked', 'hl', 'dim'));
           $$('.u-chip').forEach(ch => ch.classList.remove('hl'));
           $('#usage-headline').textContent = 'Select any skill above to inspect its engineering footprint and watch its high-density 3D symbol form.';
+          renderReducedParticleState();
           return;
         }
         lockedSkillShapeKey = btn.dataset.shape;
@@ -5129,6 +5998,7 @@
       const shapeKey = btn.dataset.shape;
       activeSkillShapeKey = shapeKey;
       const shapeLabel = (SHAPE_REGISTRY[shapeKey] || SHAPE_REGISTRY.code).label;
+      renderReducedParticleState();
 
       $$('.u-chip').forEach(ch => ch.classList.toggle('hl', footprint.includes(ch.dataset.sys)));
       $('#usage-headline').innerHTML = `
@@ -5143,6 +6013,7 @@
 
     skillGroupsEl.addEventListener('mouseleave', () => {
       activeSkillShapeKey = null;
+      renderReducedParticleState();
       if (!lockedSkillShapeKey) {
         $$('.skill-pills button').forEach(b => b.classList.remove('hl', 'dim'));
         $$('.u-chip').forEach(ch => ch.classList.remove('hl'));
@@ -5152,23 +6023,37 @@
     /* =========================================================================
        11. MASKED HEADLINE REVEALS, MAGNETIC BUTTONS & COPY EMAIL
        ========================================================================= */
-    const revealObserver = new IntersectionObserver((entries) => {
+    const revealObserver = prefersReducedMotion.matches ? null : new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          revealObserver.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
       });
-    }, { threshold: 0.14 });
+    }, { threshold: 0.14, rootMargin: '0px 0px -5% 0px' });
 
-    $$('.rv').forEach(el => revealObserver.observe(el));
+    if (revealObserver) $$('.rv').forEach(el => revealObserver.observe(el));
 
     $$('h2').forEach(h => {
       h.classList.remove('rv');
       h.innerHTML = h.textContent.trim().split(/\s+/).map((word, idx) =>
         `<span class="w-mask"><span style="transition-delay:${idx * 0.08}s">${word}</span></span>`
       ).join(' ');
-      revealObserver.observe(h);
+      if (prefersReducedMotion.matches) h.classList.add('in');
+      else revealObserver?.observe(h);
+    });
+
+    $$('.sec-header .sub').forEach(el => {
+      const parts = el.textContent.match(/\s+|[^\s]+/g) || [];
+      let wordIndex = 0;
+      el.classList.add('word-reveal');
+      el.replaceChildren(...parts.map(part => {
+        if (/^\s+$/.test(part)) return document.createTextNode(part);
+        const word = document.createElement('span');
+        word.className = 'scroll-word';
+        word.style.setProperty('--word-index', wordIndex++);
+        word.textContent = part;
+        return word;
+      }));
     });
 
     $$('.magnetic').forEach(btn => {
@@ -5203,6 +6088,88 @@
       setTimeout(() => btn.classList.remove('ok'), 1800);
     });
   </script>
+
+  <script>
+    /* =========================================================================
+       IMMERSION CONTROLLER — smooth scroll, section rail, progress, live clock
+       ========================================================================= */
+    (function immersion() {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      const $ = (s, r = document) => r.querySelector(s);
+      const ids = ['hero', 'work', 'architecture', 'playground', 'flow', 'stack', 'cta'];
+      const names = ['Profile', 'Selected Work', 'Systems', 'Playground', 'How I Work', 'About', 'Contact'];
+      const secs = ids.map(id => document.getElementById(id));
+
+      // Smooth, inertial scrolling (falls back to native scroll if Lenis fails to load or motion is reduced)
+      let lenis = null;
+      if (window.Lenis && !reduce.matches) {
+        lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, smoothWheel: true });
+        window.__lenis = lenis;
+        if (window.gsap && window.ScrollTrigger) {
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((t) => lenis.raf(t * 1000));
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+          requestAnimationFrame(raf);
+        }
+        document.addEventListener('click', (e) => {
+          const a = e.target.closest && e.target.closest('a[href^="#"]');
+          if (!a) return;
+          const hash = a.getAttribute('href');
+          if (!hash || hash.length < 2) return;
+          const target = document.querySelector(hash);
+          if (!target) return;
+          e.preventDefault();
+          lenis.scrollTo(target, { offset: -74, duration: 1.35, easing: (t) => 1 - Math.pow(1 - t, 4) });
+        });
+        // Pause page scroll while the slide-over drawer is open
+        const drawer = $('#drawer');
+        if (drawer) new MutationObserver(() => {
+          if (drawer.classList.contains('open')) lenis.stop(); else lenis.start();
+        }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      // Rail
+      const dotsWrap = $('#rail-dots');
+      if (dotsWrap) ids.forEach(() => dotsWrap.appendChild(document.createElement('span')));
+      const dots = dotsWrap ? [...dotsWrap.children] : [];
+      const cur = $('#rail-cur'), nameEl = $('#rail-name'), fill = $('#rail-fill'), bar = $('#top-progress'), formEl = $('#rail-shape');
+      let lastIdx = -1, lastLabel = '', ticking = false;
+
+      function update() {
+        ticking = false;
+        const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        const p = Math.min(1, Math.max(0, scrollY / max));
+        if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+        if (fill) fill.style.transform = 'scaleY(' + p.toFixed(4) + ')';
+        let idx = 0;
+        secs.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top < innerHeight * 0.48) idx = i; });
+        if (idx !== lastIdx) {
+          lastIdx = idx;
+          if (cur) cur.textContent = String(idx + 1).padStart(2, '0');
+          if (nameEl) nameEl.textContent = names[idx];
+          dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+        }
+        const label = (window.__stage && window.__stage.label) || '';
+        if (formEl && label && label !== lastLabel) { lastLabel = label; formEl.textContent = label; }
+      }
+      const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', queue);
+      setInterval(update, 400);
+      update();
+
+      // Live local clock
+      const clock = $('#local-clock');
+      function tick() {
+        if (!clock) return;
+        try {
+          clock.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date());
+        } catch (e) { clock.textContent = ''; }
+      }
+      tick(); setInterval(tick, 15000);
+    })();
+  </script>
 </body>
 </html>
-```
